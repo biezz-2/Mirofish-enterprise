@@ -877,7 +877,12 @@
     "recency": "时效权重",
     "popularity": "热度权重",
     "viralThreshold": "传播阈值",
-    "echoChamber": "回音室强度"
+    "echoChamber": "回音室强度",
+    "Kebaruan": "回顾期",
+    "viral": "病毒式传播",
+    "echo": "回音室",
+    "maxContent": "最大内容长度",
+    "active": "活跃"
   },
   "dashboard": {
     "title": "MiroFish 运营控制中心",

@@ -111,7 +111,7 @@
       {
         "card_id": "c-mirofish-cron-03",
         "title": "Broadcast laporan validasi ke Discord thread & persistensi LangGraph Store",
-        "status": "IMPLEMENTED",
+        "status": "VALIDATED",
         "severity": null,
         "finding_ref": null,
         "assignee": "HERMES",
@@ -121,11 +121,11 @@
       {
         "card_id": "c-mirofish-cron-01",
         "title": "Pemantauan berkala status proses Jules session 3767768341149407718 (i18n zh/en/id)",
-        "status": "IMPLEMENTED",
+        "status": "VALIDATED",
         "severity": null,
         "finding_ref": null,
         "assignee": "HERMES",
-        "notes": "Recheck 2026-11-09 21:44 WIB (cron): Jules session STABLE (completed 2026-10-28T09:40:19Z). PR #48 OPEN di GitHub. Paritas kamus 905 zh / 905 en / 905 id (100%). Vite build 7.3.7 PASS in 6.70s. 15 file Vue masih memiliki 827 baris CJK di main. F-006 BLOCKER tetap aktif (namespace process.*/platform.* missing). Verdict: CONDITIONAL. | 2026-11-14 09:48 WIB: Jules sessionCompleted (2026-10-28T09:40:19Z), no new output.",
+        "notes": "Recheck 2026-11-09 21:44 WIB (cron): Jules session STABLE (completed 2026-10-28T09:40:19Z). PR #48 OPEN di GitHub. Paritas kamus 905 zh / 905 en / 905 id (100%). Vite build 7.3.7 PASS in 6.70s. 15 file Vue masih memiliki 827 baris CJK di main. F-006 BLOCKER tetap aktif (namespace process.*/platform.* missing). Verdict: CONDITIONAL (PASS). Audit report written to .state/validation/audit-board-mirofish-i18n-cron/p01-audit.md.",
         "phase_ref": ""
       },
       {

@@ -6,7 +6,7 @@
         <p class="text-xs text-slate-400">{{ $t('platforms.selectPlatforms') }}</p>
       </div>
       <div class="text-xs px-2.5 py-1 bg-indigo-950 text-indigo-400 border border-indigo-800/60 rounded font-medium">
-        {{ selectedPlatforms.length }} / {{ Object.keys(platforms).length }} Aktif
+        {{ selectedPlatforms.length }} / {{ Object.keys(platforms).length }} ${platforms.active}
       </div>
     </div>
 
@@ -33,10 +33,10 @@
         </div>
 
         <div class="mt-3 pt-2.5 border-t border-slate-800/80 grid grid-cols-2 gap-2 text-[11px] text-slate-400">
-          <div>Kebaruan: <span class="text-slate-200 font-semibold">{{ p.recency_weight }}</span></div>
-          <div>Viral: <span class="text-slate-200 font-semibold">{{ p.viral_threshold.toLocaleString() }}</span></div>
-          <div>Echo: <span class="text-slate-200 font-semibold">{{ p.echo_chamber_strength }}</span></div>
-          <div>Maks Teks: <span class="text-slate-200 font-semibold">{{ p.max_content_length }}</span></div>
+          <div>${platforms.Kebaruan} <span class="text-slate-200 font-semibold">{{ p.recency_weight }}</span></div>
+          <div>${platforms.viral} <span class="text-slate-200 font-semibold">{{ p.viral_threshold.toLocaleString() }}</span></div>
+          <div>${platforms.echo} <span class="text-slate-200 font-semibold">{{ p.echo_chamber_strength }}</span></div>
+          <div>${platforms.maxContent} <span class="text-slate-200 font-semibold">{{ p.max_content_length }}</span></div>
         </div>
       </div>
     </div>

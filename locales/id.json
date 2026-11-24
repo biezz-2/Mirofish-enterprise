@@ -877,7 +877,12 @@
     "recency": "Bobot Kebaruan",
     "popularity": "Bobot Popularitas",
     "viralThreshold": "Ambang Viral",
-    "echoChamber": "Kekuatan Echo Chamber"
+    "echoChamber": "Kekuatan Echo Chamber",
+    "Kebaruan": "Período de Revisão",
+    "viral": "Viral",
+    "echo": "Eco",
+    "maxContent": "Conteúdo Máximo",
+    "active": "Ativo"
   },
   "dashboard": {
     "title": "Pusat Kendali Operasional MiroFish",
