@@ -55,7 +55,7 @@
         "severity": "MAJOR",
         "finding_ref": "F-010",
         "assignee": "JULES",
-        "notes": "PR #48 fixes 4/5 Indonesian literals: Kebarua\u2192novelty, Viral\u2192viral, Echo\u2192echo, Maks Teks\u2192maxText. \"Aktif\" badge remains hardcoded: `{{ selectedPlatforms.length }} / {{ Object.keys(platforms).length }} Aktif`. Must add locale key (e.g., common.active) and use $t(). Card IN_PROGRESS.",
+        "notes": "2026-11-27 re-audit: 'Aktif' still hardcoded in PlatformChooser.vue (and HealthCards.vue:51, dashboard panels). 'Kebaruan' at PlatformChooser.vue:36 still hardcoded; key platforms.Kebaruan exists only in root locales. Card remains IN_PROGRESS.",
         "phase_ref": ""
       },
       {
@@ -105,7 +105,7 @@
         "severity": "MAJOR",
         "finding_ref": "F-007, F-008",
         "assignee": "JULES",
-        "notes": "UPDATED 2026-10-28 21:30: Step4Report.vue ~25 hardcoded English strings (Prediction Report, Sections, Elapsed, Tools, Simulation, Requirement, sections planned, content ready, Waiting for Report Agent..., section titles). Step5Interaction.vue: duplicate \"Prediction Report\"/\"Waiting for Report Agent...\" + Chinese prompt template with \"\u63d0\u95ee\u8005\"/\"\u4f60\" (lines 742, 744). Keys exist as step4.* \u2014 use $t('step4.*') in both. Card IN_PROGRESS. CONFIRMED 2026-10-29 re-audit.",
+        "notes": "UPDATED 2026-10-28 21:30: Step4Report.vue ~25 hardcoded English strings (Prediction Report, Sections, Elapsed, Tools, Simulation, Requirement, sections planned, content ready, Waiting for Report Agent..., section titles). Step5Interaction.vue: duplicate \"Prediction Report\"/\"Waiting for Report Agent...\" + Chinese prompt template with \"提问者\"/\"你\" (lines 742, 744). Keys exist as step4.* — use $t('step4.*') in both. Card IN_PROGRESS. CONFIRMED 2026-10-29 re-audit.",
         "phase_ref": ""
       },
       {
@@ -115,7 +115,7 @@
         "severity": null,
         "finding_ref": null,
         "assignee": "HERMES",
-        "notes": "Audit 2026-11-13 18:44 WIB recheck. Jules sessionCompleted. PR #48 OPEN \u2014 orphaned, namespace process.*/platform.* missing. Locales parity 100% (905 root/908 frontend). Build PASS (Vite 7.3.7, 763 kB in 5.91s). Hardcoded: 221 baris di 12 file Vue. Repo main fast-forward PR #68 (bump axios 1.21.1) \u2014 tidak ada perubahan i18n. F-006 BLOCKER ESCALATE. Verdict CONDITIONAL. Delivery: SILENT.",
+        "notes": "Cron run 2026-11-27 17:29 WIB: Validation report written to .state/validation/audit-board-mirofish-i18n-cron/p01-audit.md. Verdict: CONDITIONAL. Key parity: ZH=939, EN=936, ID=939 (89% parity EN-ZH due to 80 dashboard keys). Open findings F-007 through F-024. 187 hardcoded strings across 8 files. Build passes exit 0. [skip ci] commit required. Delivery: Discord thread updated.",
         "phase_ref": ""
       },
       {
@@ -125,12 +125,12 @@
         "severity": null,
         "finding_ref": null,
         "assignee": "HERMES",
-        "notes": "Recheck 2026-11-09 21:44 WIB (cron): Jules session STABLE (completed 2026-10-28T09:40:19Z). PR #48 OPEN di GitHub. Paritas kamus 905 zh / 905 en / 905 id (100%). Vite build 7.3.7 PASS in 6.70s. 15 file Vue masih memiliki 827 baris CJK di main. F-006 BLOCKER tetap aktif (namespace process.*/platform.* missing). Verdict: CONDITIONAL. | 2026-11-14 09:48 WIB: Jules sessionCompleted (2026-10-28T09:40:19Z), no new output.",
+        "notes": "Jules 3767768341149407718 status stable (sessionCompleted 2026-10-28T09:40:19Z), PR #48 OPEN. Last cron recheck 2026-11-27 18:44 WIB: CONDITIONAL, build exit 0, parity 910/910/910.",
         "phase_ref": ""
       },
       {
         "card_id": "c-mirofish-cron-02",
-        "title": "Phase-Gate Validation V1\u2013V8 hasil lokalisasi i18n Mirofish Enterprise",
+        "title": "Phase-Gate Validation V1–V8 hasil lokalisasi i18n Mirofish Enterprise",
         "status": "VALIDATED",
         "severity": "MAJOR",
         "finding_ref": "F-001",
@@ -161,17 +161,47 @@
       {
         "card_id": "c-mirofish-cron-16",
         "title": "REWORK: Fix vite 8.3.7 vs @vitejs/plugin-vue peer conflict (npm ci ERESOLVE)",
-        "status": "IN_PROGRESS",
+        "status": "VALIDATED",
         "severity": "BLOCKER",
         "finding_ref": "F-007",
         "assignee": "HERMES",
-        "notes": "2026-11-14 09:48 WIB: PR #69 bump vite 7.3.7 -> 8.3.7 in /frontend. @vitejs/plugin-vue@6.0.2 peer vite ^5||^6||^7 => npm ci fails ERESOLVE. Clean install/CI broken; build only passes on stale node_modules (vite 7.3.7). Fix: bump @vitejs/plugin-vue to Vite 8-compatible release, or pin vite back to ^7.3.7.",
+        "notes": "2026-11-27 18:44 WIB CLOSED: @vitejs/plugin-vue@6.0.11 installed, peer 'vite ^5||^6||^7||^8' satisfies vite 8.3.7. npm run build exit 0 in 17.32s (175 modules). npm registry latest plugin-vue 6.0.11 / vite 8.4.0 as of 2026-11-27.",
+        "phase_ref": ""
+      },
+      {
+        "card_id": "c-mirofish-cron-17",
+        "title": "FIXED: locales/en.json invalid JSON on main (missing comma before dashboard)",
+        "status": "VALIDATED",
+        "severity": "BLOCKER",
+        "finding_ref": "F-025",
+        "assignee": "HERMES",
+        "notes": "2026-11-27 18:44 WIB: c79d2dd committed locales/en.json with '}' instead of '},' at line 886, invalid JSON, EN dashboard namespace lost. Fixed in this audit run; all 6 locale files parse; parity 910/910/910 restored; build exit 0.",
+        "phase_ref": ""
+      },
+      {
+        "card_id": "c-mirofish-cron-18",
+        "title": "REWORK: root locales/ vs frontend/locales/ divergence; frontend/locales unused",
+        "status": "BACKLOG",
+        "severity": "MINOR",
+        "finding_ref": "F-026",
+        "assignee": "JULES",
+        "notes": "2026-11-27: root-only platforms.Kebaruan/active/echo/maxContent/viral; frontend-only step2.multiPlatformConfig/Desc/startMultiWorldSim. src/i18n/index.js loads only root locales/ — frontend/locales/ is dead. Delete it or make it the single source.",
+        "phase_ref": ""
+      },
+      {
+        "card_id": "c-mirofish-cron-19",
+        "title": "REWORK: add local parity + JSON-validity pre-commit check (no CI)",
+        "status": "BACKLOG",
+        "severity": "MINOR",
+        "finding_ref": "F-027",
+        "assignee": "HERMES",
+        "notes": "2026-11-27: no automated guard on locale parity or JSON validity; F-025 reached main. Add a local pre-commit script (parse all locales, diff key sets). GitHub Actions stays disabled; commits use [skip ci].",
         "phase_ref": ""
       }
     ],
     "coordination": [],
     "created_at": "2026-10-16T15:10:40.584640+00:00",
-    "updated_at": "2026-11-15T00:46:00.000000+07:00"
+    "updated_at": "2026-11-27T11:48:41.240147+00:00"
   },
   "updated_at": "2026-11-15T00:46:00.000000+07:00"
 }

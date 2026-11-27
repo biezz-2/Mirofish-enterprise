@@ -883,7 +883,7 @@
     "echo": "Echo",
     "maxContent": "Max Content",
     "active": "Active"
-}
+  },
   "dashboard": {
     "title": "MiroFish Operational Control Center",
     "health": "System Health Status",

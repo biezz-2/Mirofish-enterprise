@@ -55,7 +55,7 @@
         "severity": "MAJOR",
         "finding_ref": "F-010",
         "assignee": "JULES",
-        "notes": "PR #48 fixes 4/5 Indonesian literals: Kebarua\u2192novelty, Viral\u2192viral, Echo\u2192echo, Maks Teks\u2192maxText. \"Aktif\" badge remains hardcoded: `{{ selectedPlatforms.length }} / {{ Object.keys(platforms).length }} Aktif`. Must add locale key (e.g., common.active) and use $t(). Card IN_PROGRESS.",
+        "notes": "2026-11-27 re-audit: 'Aktif' still hardcoded in PlatformChooser.vue (and HealthCards.vue:51, dashboard panels). 'Kebaruan' at PlatformChooser.vue:36 still hardcoded; key platforms.Kebaruan exists only in root locales. Card remains IN_PROGRESS.",
         "phase_ref": ""
       },
       {
@@ -75,7 +75,7 @@
         "severity": "MAJOR",
         "finding_ref": "F-005",
         "assignee": "JULES",
-        "notes": "NEW 2026-10-28 21:30: 9 hardcoded strings: \"ENTITY\", \"RELATION\", \"ATTRIBUTES\", \"EXAMPLES\", \"CONNECTIONS\", \"GENERATED ENTITY TYPES\", \"GENERATED RELATION TYPES\", \"SYSTEM DASHBOARD\", \"NO_PROJECT\". Evidence: template lines. Needs i18n keys. Card IN_PROGRESS. CONFIRMED 2026-10-29 re-audit.",
+        "notes": "NEW: 9 hardcoded strings: \"ENTITY\", \"RELATION\", \"ATTRIBUTES\", \"EXAMPLES\", \"CONNECTIONS\", \"GENERATED ENTITY TYPES\", \"GENERATED RELATION TYPES\", \"SYSTEM DASHBOARD\", \"NO_PROJECT\". Evidence: template lines. Needs i18n keys. Validation F-023 confirmed.",
         "phase_ref": ""
       },
       {
@@ -85,7 +85,7 @@
         "severity": "MAJOR",
         "finding_ref": "F-003",
         "assignee": "JULES",
-        "notes": "UPDATED 2026-10-28 21:30: 6 hardcoded strings: \"Project ID\", \"Graph ID\", \"Simulation ID\", \"Task ID\", \"SYSTEM DASHBOARD\", \"Unknown\". Evidence: template lines ~148, 153, 158, 163, 220. Needs i18n keys and $t() usage. Card IN_PROGRESS. CONFIRMED 2026-10-29 re-audit (also 2 Chinese error strings in script).",
+        "notes": "UPDATED: 6 hardcoded strings: \"Project ID\", \"Graph ID\", \"Simulation ID\", \"Task ID\", \"SYSTEM DASHBOARD\", \"Unknown\". Evidence: template lines ~148, 153, 158, 163, 220. Needs i18n keys and (). Validation F-024 confirmed.",
         "phase_ref": ""
       },
       {
@@ -95,7 +95,7 @@
         "severity": "MAJOR",
         "finding_ref": "F-014",
         "assignee": "JULES",
-        "notes": "NEW 2026-10-29 23:30: 13 hardcoded English strings in script (lines 186-407): \"Project view initialized.\", \"Uploading and analyzing docs...\", \"Graph build task completed.\", \"Environment setup task completed.\", \"Simulation task completed.\", \"Report generation task completed.\", \"Interaction task completed.\", \"Task failed:\", \"Project updated successfully.\", \"Project deleted successfully.\", \"Invalid project ID.\", \"Upload failed.\", \"Analysis failed.\". Must use $t() with locale keys. Card IN_PROGRESS.",
+        "notes": "NEW: 13 hardcoded English strings in script (lines 186-407): \"Project view initialized.\", \"Uploading and analyzing docs...\", \"Graph build task completed.\", \"Environment setup task completed.\", \"Simulation task completed.\", \"Report generation task completed.\", \"Interaction task completed.\", \"Task failed:\", \"Project updated successfully.\", \"Project deleted successfully.\", \"Invalid project ID.\", \"Upload failed.\", \"Analysis failed.\". Must use () with locale keys. Validation F-022 confirmed.",
         "phase_ref": ""
       },
       {
@@ -105,7 +105,7 @@
         "severity": "MAJOR",
         "finding_ref": "F-007, F-008",
         "assignee": "JULES",
-        "notes": "UPDATED 2026-10-28 21:30: Step4Report.vue ~25 hardcoded English strings (Prediction Report, Sections, Elapsed, Tools, Simulation, Requirement, sections planned, content ready, Waiting for Report Agent..., section titles). Step5Interaction.vue: duplicate \"Prediction Report\"/\"Waiting for Report Agent...\" + Chinese prompt template with \"\u63d0\u95ee\u8005\"/\"\u4f60\" (lines 742, 744). Keys exist as step4.* \u2014 use $t('step4.*') in both. Card IN_PROGRESS. CONFIRMED 2026-10-29 re-audit.",
+        "notes": "Step4Report.vue ~25 hardcoded English strings (Prediction Report, Sections, Elapsed, Tools, Simulation, Requirement, sections planned, content ready, Waiting for Report Agent..., section titles). Step5Interaction.vue: duplicate \"Prediction Report\"/\"Waiting for Report Agent...\" + Chinese prompt template with \" Pengguna\"/\" Anda\" (lines 742, 744). Keys exist as step4.* — use (\"step4.*\") in both. Validation F-020/F-021 confirmed.",
         "phase_ref": ""
       },
       {
@@ -125,12 +125,12 @@
         "severity": null,
         "finding_ref": null,
         "assignee": "HERMES",
-        "notes": "Recheck 2026-11-09 21:44 WIB (cron): Jules session STABLE (completed 2026-10-28T09:40:19Z). PR #48 OPEN di GitHub. Paritas kamus 905 zh / 905 en / 905 id (100%). Vite build 7.3.7 PASS in 6.70s. 15 file Vue masih memiliki 827 baris CJK di main. F-006 BLOCKER tetap aktif (namespace process.*/platform.* missing). Verdict: CONDITIONAL.",
+        "notes": "Jules 3767768341149407718 status stable (sessionCompleted 2026-10-28T09:40:19Z), PR #48 OPEN. Last cron recheck 2026-11-27 18:44 WIB: CONDITIONAL, build exit 0, parity 910/910/910.",
         "phase_ref": ""
       },
       {
         "card_id": "c-mirofish-cron-02",
-        "title": "Phase-Gate Validation V1\u2013V8 hasil lokalisasi i18n Mirofish Enterprise",
+        "title": "Phase-Gate Validation V1–V8 hasil lokalisasi i18n Mirofish Enterprise",
         "status": "VALIDATED",
         "severity": "MAJOR",
         "finding_ref": "F-001",
@@ -157,11 +157,41 @@
         "assignee": "JULES",
         "notes": "RESOLVED 2026-10-28: PR #48 fully refactored Process.vue to use $t(). Scan of Process.vue on PR branch found 0 hardcoded user-facing CJK/English strings (only comments/console). Original ~95 hardcoded lines addressed. Card VALIDATED.",
         "phase_ref": ""
+      },
+      {
+        "card_id": "c-mirofish-cron-17",
+        "title": "FIXED: locales/en.json invalid JSON on main (missing comma before dashboard)",
+        "status": "VALIDATED",
+        "severity": "BLOCKER",
+        "finding_ref": "F-025",
+        "assignee": "HERMES",
+        "notes": "2026-11-27 18:44 WIB: c79d2dd committed locales/en.json with '}' instead of '},' at line 886, invalid JSON, EN dashboard namespace lost. Fixed in this audit run; all 6 locale files parse; parity 910/910/910 restored; build exit 0.",
+        "phase_ref": ""
+      },
+      {
+        "card_id": "c-mirofish-cron-18",
+        "title": "REWORK: root locales/ vs frontend/locales/ divergence; frontend/locales unused",
+        "status": "BACKLOG",
+        "severity": "MINOR",
+        "finding_ref": "F-026",
+        "assignee": "JULES",
+        "notes": "2026-11-27: root-only platforms.Kebaruan/active/echo/maxContent/viral; frontend-only step2.multiPlatformConfig/Desc/startMultiWorldSim. src/i18n/index.js loads only root locales/ — frontend/locales/ is dead. Delete it or make it the single source.",
+        "phase_ref": ""
+      },
+      {
+        "card_id": "c-mirofish-cron-19",
+        "title": "REWORK: add local parity + JSON-validity pre-commit check (no CI)",
+        "status": "BACKLOG",
+        "severity": "MINOR",
+        "finding_ref": "F-027",
+        "assignee": "HERMES",
+        "notes": "2026-11-27: no automated guard on locale parity or JSON validity; F-025 reached main. Add a local pre-commit script (parse all locales, diff key sets). GitHub Actions stays disabled; commits use [skip ci].",
+        "phase_ref": ""
       }
     ],
     "coordination": [],
     "created_at": "2026-10-16T15:10:40.584640+00:00",
-    "updated_at": "2026-11-09T14:44:39.208864+00:00"
+    "updated_at": "2026-11-27T11:48:41.240147+00:00"
   },
   "updated_at": "2026-11-09T15:53:29.865768+00:00"
 }
