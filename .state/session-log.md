@@ -999,8 +999,10 @@
 2026-11-15T00:09:00.000000+07:00 | cron-audit: mirofish-i18n recheck completed. Jules stable (sessionCompleted). PR #48 OPEN. Parity root 905 / fe 908 (100% zh/en/id). Vite build exit 0 in 11.85s. Hardcoded CJK: 221 baris / 12 file. F-006 BLOCKER ESCALATE, F-007 BLOCKER (vite 8 peer conflict) unchanged. Verdict CONDITIONAL. Delivery: [SILENT].
 2026-11-15T00:46:00.000000+07:00 | cron-audit: mirofish-i18n recheck completed. Jules stable (sessionCompleted). PR #48 OPEN. Parity root 905 / fe 908 (100% zh/en/id). Vite build exit 0 in 6.49s. Hardcoded CJK: 221 baris / 12 file. F-006 BLOCKER ESCALATE, F-007 BLOCKER (vite 8 peer conflict) unchanged. Verdict CONDITIONAL. Delivery: [SILENT].
 
-## 2026-11-27 18:44 WIB — cron audit mirofish-i18n
-- Jules 3767768341149407718: stable / sessionCompleted (2026-10-28T09:40:19Z), PR #48 open.
-- Verdict CONDITIONAL. Fixed F-025 (locales/en.json invalid JSON, BLOCKER) and closed F-007 (plugin-vue 6.0.11 peer supports vite 8).
-- Parity 910/910/910 (root), 908/908/908 (frontend/locales, dead copy). Build exit 0 in 17.32s, chunk 629.12 kB.
-- Open: F-016..F-024 (3 MAJOR, 6 MINOR) + F-026, F-027 new.
+## 2026-11-28 13:31 WIB — cron audit i18n (audit-board-mirofish-i18n-cron)
+- Jules 3767768341149407718: status `stable`, lastActivity sessionCompleted 2026-10-28T09:40:19Z, PR #48 OPEN (unmerged 31 hari).
+- Target audit: origin/main @ f5bfe95. Root locales 905/905/905 valid, parity 100%. frontend/locales 908/908/908 (salinan mati, drift 3 key).
+- Hardcoded CJK template: 154 baris / 12 file (Process.vue 64, HistoryDatabase.vue 22, Step2EnvSetup.vue 21).
+- Build lokal npm run build (vite 8.3.7): exit 0, 2.01s, chunk 629.12 kB (warning >500 kB). Worktree /tmp dihapus setelah audit.
+- V4: vue 3.5.46 current; vue-i18n 11.4.23 vs 11.4.24; vite 8.3.7 vs 8.4.0.
+- Verdict: CONDITIONAL. Findings baru: F-026 (salinan mati frontend/locales), F-027 (__dirname), F-028 (lockfile lag). Card c-mirofish-cron-16/17/18 BACKLOG.
