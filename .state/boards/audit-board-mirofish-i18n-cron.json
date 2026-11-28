@@ -125,7 +125,7 @@
         "severity": null,
         "finding_ref": null,
         "assignee": "HERMES",
-        "notes": "Jules 3767768341149407718 status stable (sessionCompleted 2026-10-28T09:40:19Z), PR #48 OPEN. Last cron recheck 2026-11-27 18:44 WIB: CONDITIONAL, build exit 0, parity 910/910/910.",
+        "notes": "Jules 3767768341149407718 status stable (sessionCompleted 2026-10-28T09:40:19Z), PR #48 OPEN @51d6439. Last cron recheck 2026-11-28 14:05 WIB: CONDITIONAL, parity 910/910/910, build exit 0 in 3.21s, 154 CJK lines/12 files. Delta nihil.",
         "phase_ref": ""
       },
       {
@@ -135,7 +135,7 @@
         "severity": "MAJOR",
         "finding_ref": "F-001",
         "assignee": "critic-subagent",
-        "notes": "Verdict: CONDITIONAL @ 2026-11-09 21:44 WIB (cron re-check). Jules 3767768341149407718 stable (PR #48 open). Paritas kamus 905 leaf keys 100% zh/en/id. Vite build PASS in 6.70s. F-001 & F-002 MAJOR open (PR #48 pending review/merge). F-006 BLOCKER (namespace process.*/platform.* missing di locales main, git orphaned root). Report: .state/validation/audit-board-mirofish-i18n-cron/p01-audit.md. | 2026-11-14 09:48 WIB: verdict CONDITIONAL; parity 905/908 100%; 221 hardcoded/12 files; new F-007 BLOCKER (vite 8 peer conflict).",
+        "notes": "Verdict: CONDITIONAL @ 2026-11-09 21:44 WIB (cron re-check). Jules 3767768341149407718 stable (PR #48 open). Paritas kamus 905 leaf keys 100% zh/en/id. Vite build PASS in 6.70s. F-001 & F-002 MAJOR open (PR #48 pending review/merge). F-006 BLOCKER (namespace process.*/platform.* missing di locales main, git orphaned root). Report: .state/validation/audit-board-mirofish-i18n-cron/p01-audit.md. | 2026-11-14 09:48 WIB: verdict CONDITIONAL; parity 905/908 100%; 221 hardcoded/12 files; new F-007 BLOCKER (vite 8 peer conflict). | 2026-11-28 14:05 WIB: CONDITIONAL; parity 910/910/910; 154 CJK lines/12 files; build exit 0 (3.21s, 629 kB); F-006 MAJOR open, F-013/F-026/F-027/F-028 MINOR; push GitHub gagal (tanpa kredensial).",
         "phase_ref": ""
       },
       {
@@ -201,7 +201,7 @@
     ],
     "coordination": [],
     "created_at": "2026-10-16T15:10:40.584640+00:00",
-    "updated_at": "2026-11-27T11:48:41.240147+00:00"
+    "updated_at": "2026-11-28T14:05:00+07:00"
   },
-  "updated_at": "2026-11-15T00:46:00.000000+07:00"
+  "updated_at": "2026-11-28T14:05:00+07:00"
 }
