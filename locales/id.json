@@ -878,11 +878,11 @@
     "popularity": "Bobot Popularitas",
     "viralThreshold": "Ambang Viral",
     "echoChamber": "Kekuatan Echo Chamber",
-    "Kebaruan": "Período de Revisão",
+    "Kebaruan": "Periode Tinjauan",
     "viral": "Viral",
-    "echo": "Eco",
-    "maxContent": "Conteúdo Máximo",
-    "active": "Ativo"
+    "echo": "Gema",
+    "maxContent": "Konten Maksimum",
+    "active": "Aktif"
   },
   "dashboard": {
     "title": "Pusat Kendali Operasional MiroFish",

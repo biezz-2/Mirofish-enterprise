@@ -1008,3 +1008,5 @@
 - Verdict: CONDITIONAL. Findings baru: F-026 (salinan mati frontend/locales), F-027 (__dirname), F-028 (lockfile lag). Card c-mirofish-cron-16/17/18 BACKLOG.
 
 - 2026-11-28 14:05 WIB [audit-mirofish-i18n] Jules stable/sessionCompleted (2026-10-28), PR #48 OPEN @51d6439. Parity 910/910/910, build exit 0 (3.21s), 154 CJK/12 files. Verdict CONDITIONAL, delta nihil. Push gagal (no creds).
+
+- 2026-11-29 08:00 WIB [audit-mirofish-i18n] Jules stable/sessionCompleted (2026-10-28), PR #48 OPEN @51d6439 (1 commit, 32 hari idle). Parity 910/910/910. Build exit 0 (vite 8.3.7, 629.12 kB). Temuan baru: F-029 MAJOR 5 komponen Vue dead code (Process.vue, PlatformChooser, HealthCards, Step0DeepResearch, JobRecoveryTable), F-030 MAJOR string hardcoded di 6 komponen live (bukti bundle), F-031 MINOR 4 key locale hilang (common.waiting, step2.multiPlatformConfig*). Fixed run ini: F-032 literal ${platforms.*} (regresi c79d2dd), F-033 4 nilai Portugis id.json. F-003 CLOSED (sanitasi v-html). Verdict CONDITIONAL.
