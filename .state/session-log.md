@@ -1237,3 +1237,15 @@ Jules session 3767768341149407718: stable (lastActivity 2026-10-28T09:40:19Z, se
 - dist dihapus setelah verifikasi; tanpa GitHub Actions; push gagal (kredensial absen)
 - Card audit-board-mirofish-i18n-cron: IN_VALIDATION
 - Laporan: .state/validation/audit-board-mirofish-i18n-cron/p01-audit.md (+ arsip p01-audit-20261130-0803.md)
+
+### Cron audit mirofish-i18n — 2026-11-30 08:38 WIB (UTC+07:00)
+- Jules 3767768341149407718: STABLE (sessionCompleted 2026-10-28T09:40:19Z), PR #48 OPEN 33 hari
+- Verdict: **FAIL** (F-029, F-030 MAJOR open; rework 3/3 habis -> ESCALATED ke owner). Koreksi F-037: run sebelumnya salah label CONDITIONAL padahal MAJOR open.
+- Metode dipin ke satu skrip: ~/.hermes/cache/scratch/mirofish_i18n_verify.py (parity leaf dot-path incl. [i]; hardcoded = reachability dulu, lalu template text + attr tak-terikat + script CJK)
+- Parity: 917/917/917, symmetric diff 0. frontend/locales (mati): 912x3.
+- Hardcoded: 306 string (28 CJK) di 23 komponen reachable. Terburuk Panel4WebhookManager 37, Panel6AuditSecurity 34, Panel2GraphExplorer 33, Panel1CalibrationMatrix 28, Step4Report 23.
+- Dead code: 5 .vue (HealthCards, JobRecoveryTable, PlatformChooser, Step0DeepResearch, views/Process) - stabil.
+- Build lokal: Vite 8.3.7 exit 0, 2.39s, 175 modul, 629.12 kB / gzip 189.38 kB, hash index-DL-bvcfn.js IDENTIK run 08:03 (sumber tidak berubah). dist dihapus setelah verifikasi.
+- V4 registry 2026-11-30: vite 8.4.0 (2026-11-26, features-only), vue 3.5.46, vue-i18n 11.4.24; lock: vite 8.3.7, vue 3.5.45, vue-i18n 11.4.18 (lag -> F-028).
+- Card baru: c-mirofish-cron-19..24 (F-029, F-030, F-035, F-036, F-037, F-038). Card fase c-mirofish-cron-02: IN_VALIDATION.
+- Tanpa GitHub Actions; push gagal (kredensial absen).
