@@ -16,10 +16,10 @@
       "type": "AUDIT",
       "parent": "",
       "owner_agent": "HERMES",
-      "status": "IN_VALIDATION",
+      "status": "ACTIVE",
       "coordination": [],
       "path": "/home/biezz/.state/boards/audit-board-mirofish-i18n-cron.json",
-      "updated_at": "2026-12-01T02:38:07.451001+00:00"
+      "updated_at": "2026-12-01T10:20:00+07:00"
     },
     "project-mirofish-epistemic-mitigation": {
       "board_id": "project-mirofish-epistemic-mitigation",
@@ -155,7 +155,7 @@
     },
     "board-1792124334979": {
       "board_id": "board-1792124334979",
-      "name": "Mirofish Enterprise v3.1 \u2014 20 Subagents Swarm",
+      "name": "Mirofish Enterprise v3.1 — 20 Subagents Swarm",
       "type": "PROJECT",
       "parent": "",
       "owner_agent": "HERMES",
@@ -320,7 +320,7 @@
     },
     "board-1792308870182": {
       "board_id": "board-1792308870182",
-      "name": "LangGraph Enterprise \u2014 Architecture Assessment",
+      "name": "LangGraph Enterprise — Architecture Assessment",
       "type": "PROJECT",
       "parent": "",
       "owner_agent": "HERMES",
