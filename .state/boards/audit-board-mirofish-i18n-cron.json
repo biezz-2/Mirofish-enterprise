@@ -9,43 +9,45 @@
     "status": "ACTIVE",
     "cards": [
       {
-        "card_id": "c-mirofish-cron-14",
-        "title": "REWORK: Migrate Vue I18n to lazy-loading (eager-load bundle 760KB)",
-        "status": "IN_PROGRESS",
-        "severity": "MINOR",
-        "finding_ref": "F-013",
-        "assignee": "JULES",
-        "notes": "NEW 2026-10-28 21:30: Legacy new VueI18n() with import.meta.glob(eager: true) loads all 3 locales at startup. Vite chunk warning >500KB (760KB JS, 236KB gzip). Migrate to useI18n() composable with dynamic locale loading (Vue I18n v11 best practice). Card BACKLOG.",
+        "status": "IN_VALIDATION",
+        "severity": null,
+        "finding_ref": "F-001,F-003,F-008,F-029,F-030,F-031,F-036,F-037",
+        "assignee": "HERMES",
+        "notes": "Phase-gate validation V1-V8 cron run 2026-12-01 09:31 WIB. Verdict: FAIL. Tree tersinkron (pull 2 commit: vue-router 5.5.3, zep-cloud 4.2.0), build Vite 8.4.0 exit 0 (632.04 kB/190.71 gzip), npm audit 0 vuln. Parity root 913/913/913, frontend 908/908/908. Reachability 25/30 (5 dead). Hardcoded 343 string/23 komponen (aturan baru i18n_strings.py; CJK 0). F-029 MAJOR escalated + F-030 MAJOR tetap terbuka, Jules stable 34 hari, PR #48 beku. Temuan baru: F-041 metrik non-reprodusibel, F-042 node_modules basi (vue-router 5.5.1 vs 5.5.3), F-043 464/913 key unreferenced. Laporan: .state/validation/audit-board-mirofish-i18n-cron/p01-audit.md",
+        "phase_ref": "",
+        "card_id": "c-mirofish-cron-01",
+        "title": "Pemantauan berkala status proses Jules session 3767768341149407718 (i18n zh/en/id)",
+        "updated_at": "2026-12-01T03:30:00+07:00"
+      },
+      {
+        "card_id": "c-mirofish-cron-02",
+        "title": "Phase-Gate Validation V1–V8 hasil lokalisasi i18n Mirofish Enterprise [CONDITIONAL]",
+        "status": "REWORK",
+        "severity": "MAJOR",
+        "finding_ref": "F-001,F-029,F-030,F-031,F-036,F-037",
+        "assignee": "critic-subagent",
+        "notes": "Verdict: FAIL (2026-12-01 09:31, run kedua hari ini). F-029 MAJOR (5 dead components, 3/3 cycles, escalated). F-030 MAJOR: 343 hardcoded user-facing strings, 23 reachable components (new pinned rule, CJK 0). F-036 MINOR: frontend/locales/ confirmed unreferenced dead tree. F-037 MOOT. F-041/F-042/F-043 NEW MINOR. Build Vite 8.4.0 exit 0, 632.04 kB. Jules stable 34d, PR #48 frozen. No further rework cycles — owner decision required.",
+        "phase_ref": "",
+        "updated_at": "2026-12-01T03:30:00+07:00"
+      },
+      {
+        "card_id": "c-mirofish-cron-03",
+        "title": "Broadcast laporan validasi ke Discord thread & persistensi LangGraph Store",
+        "status": "VALIDATED",
+        "severity": null,
+        "finding_ref": "F-001,F-003,F-008",
+        "assignee": "HERMES",
+        "notes": "VALIDATED 2026-11-27 15:06 WIB. Validation report published to .state/validation/audit-board-mirofish-i18n-cron/p01-audit.md. Verdict: CONDITIONAL. Findings F-001 (MAJOR: 37 hardcoded strings), F-003 (MINOR: v-html XSS), F-008 (MINOR: languages.json 8 lang tapi hanya 3 punya file) remaining. F-002 and F-007 SOLVED. Ready for next phase or strategic escalation.",
         "phase_ref": ""
       },
       {
-        "card_id": "c-mirofish-cron-09",
-        "title": "REWORK: Audit DocsView.vue for hardcoded strings",
-        "status": "IN_PROGRESS",
-        "severity": "MINOR",
-        "finding_ref": "F-011",
-        "assignee": "JULES",
-        "notes": "CONFIRMED 2026-11-30: DocsView.vue reachable (25/30), 18 string hardcoded user-facing terverifikasi — termasuk 'Silakan pilih dokumen dari menu sebelah kiri.' (baris 181). Komponen ini masih Options API (this.$i18n). Terkirim di bundle. Bagian dari F-030.",
-        "phase_ref": ""
-      },
-      {
-        "card_id": "c-mirofish-cron-11",
-        "title": "REWORK: Fix Step3Simulation.vue hardcoded UI labels & PLATFORMS_META",
+        "card_id": "c-mirofish-cron-04",
+        "title": "REWORK: Fix Process.vue hardcoded CJK/English strings",
         "status": "IN_PROGRESS",
         "severity": "MAJOR",
-        "finding_ref": "F-006",
+        "finding_ref": "F-003",
         "assignee": "JULES",
-        "notes": "NEW 2026-10-28 21:30: 20+ hardcoded UI labels (ROUND, TIME, ACTS, Actions, TOTAL, FILTER, Stream, Dual, Auto Scroll, Paused, All Platforms, platform tabs) + PLATFORMS_META object (~60 platform metadata strings: names, subnames, actions for 7 platforms). Evidence: lines 74-100, 464-507. Must extract all to locale with nested platform structure. Card IN_PROGRESS. CONFIRMED 2026-10-29 re-audit.",
-        "phase_ref": ""
-      },
-      {
-        "card_id": "c-mirofish-cron-13",
-        "title": "REWORK: Fix Home.vue \"Docs\" hardcoded",
-        "status": "VALIDATED",
-        "severity": "MINOR",
-        "finding_ref": "F-015",
-        "assignee": "JULES",
-        "notes": "NEW 2026-10-28 21:30: Line 14: <router-link to=\"/docs\">Docs</router-link>. Add nav.docs locale key. Card IN_PROGRESS.",
+        "notes": "RESOLVED 2026-10-28: PR #48 fully refactored Process.vue to use $t(). Scan of Process.vue on PR branch found 0 hardcoded user-facing CJK/English strings (only comments/console). Original ~95 hardcoded lines addressed. Card VALIDATED.",
         "phase_ref": ""
       },
       {
@@ -59,6 +61,26 @@
         "phase_ref": ""
       },
       {
+        "card_id": "c-mirofish-cron-06",
+        "title": "REWORK: Fix Step4Report.vue & Step5Interaction.vue hardcoded English/Chinese strings",
+        "status": "IN_PROGRESS",
+        "severity": "MAJOR",
+        "finding_ref": "F-007, F-008",
+        "assignee": "JULES",
+        "notes": "UPDATED 2026-10-28 21:30: Step4Report.vue ~25 hardcoded English strings (Prediction Report, Sections, Elapsed, Tools, Simulation, Requirement, sections planned, content ready, Waiting for Report Agent..., section titles). Step5Interaction.vue: duplicate \"Prediction Report\"/\"Waiting for Report Agent...\" + Chinese prompt template with \"提问者\"/\"你\" (lines 742, 744). Keys exist as step4.* — use $t('step4.*') in both. Card IN_PROGRESS. CONFIRMED 2026-10-29 re-audit.",
+        "phase_ref": ""
+      },
+      {
+        "card_id": "c-mirofish-cron-07",
+        "title": "REWORK: Sync root locales/ with frontend/locales/ (parity verified 905 keys each)",
+        "status": "IN_PROGRESS",
+        "severity": "MINOR",
+        "finding_ref": "F-001",
+        "assignee": "HERMES",
+        "notes": "VERIFIED 2026-10-28: Both root locales/ and frontend/locales/ on main branch have 905 keys each (zh/en/id). PR #48 branch has 1024 keys each. Parity achieved on both branches. Card VALIDATED.",
+        "phase_ref": ""
+      },
+      {
         "card_id": "c-mirofish-cron-08",
         "title": "REWORK: Update languages.json to match supported locales (3 of 8)",
         "status": "IN_PROGRESS",
@@ -69,13 +91,13 @@
         "phase_ref": ""
       },
       {
-        "card_id": "c-mirofish-cron-12",
-        "title": "REWORK: Fix Step1GraphBuild.vue hardcoded strings",
+        "card_id": "c-mirofish-cron-09",
+        "title": "REWORK: Audit DocsView.vue for hardcoded strings",
         "status": "IN_PROGRESS",
-        "severity": "MAJOR",
-        "finding_ref": "F-005",
+        "severity": "MINOR",
+        "finding_ref": "F-011",
         "assignee": "JULES",
-        "notes": "NEW 2026-10-28 21:30: 9 hardcoded strings: \"ENTITY\", \"RELATION\", \"ATTRIBUTES\", \"EXAMPLES\", \"CONNECTIONS\", \"GENERATED ENTITY TYPES\", \"GENERATED RELATION TYPES\", \"SYSTEM DASHBOARD\", \"NO_PROJECT\". Evidence: template lines. Needs i18n keys. Card IN_PROGRESS. CONFIRMED 2026-10-29 re-audit.",
+        "notes": "CONFIRMED 2026-11-30: DocsView.vue reachable (25/30), 18 string hardcoded user-facing terverifikasi — termasuk 'Silakan pilih dokumen dari menu sebelah kiri.' (baris 181). Komponen ini masih Options API (this.$i18n). Terkirim di bundle. Bagian dari F-030.",
         "phase_ref": ""
       },
       {
@@ -89,6 +111,46 @@
         "phase_ref": ""
       },
       {
+        "card_id": "c-mirofish-cron-11",
+        "title": "REWORK: Fix Step3Simulation.vue hardcoded UI labels & PLATFORMS_META",
+        "status": "IN_PROGRESS",
+        "severity": "MAJOR",
+        "finding_ref": "F-006",
+        "assignee": "JULES",
+        "notes": "NEW 2026-10-28 21:30: 20+ hardcoded UI labels (ROUND, TIME, ACTS, Actions, TOTAL, FILTER, Stream, Dual, Auto Scroll, Paused, All Platforms, platform tabs) + PLATFORMS_META object (~60 platform metadata strings: names, subnames, actions for 7 platforms). Evidence: lines 74-100, 464-507. Must extract all to locale with nested platform structure. Card IN_PROGRESS. CONFIRMED 2026-10-29 re-audit.",
+        "phase_ref": ""
+      },
+      {
+        "card_id": "c-mirofish-cron-12",
+        "title": "REWORK: Fix Step1GraphBuild.vue hardcoded strings",
+        "status": "IN_PROGRESS",
+        "severity": "MAJOR",
+        "finding_ref": "F-005",
+        "assignee": "JULES",
+        "notes": "NEW 2026-10-28 21:30: 9 hardcoded strings: \"ENTITY\", \"RELATION\", \"ATTRIBUTES\", \"EXAMPLES\", \"CONNECTIONS\", \"GENERATED ENTITY TYPES\", \"GENERATED RELATION TYPES\", \"SYSTEM DASHBOARD\", \"NO_PROJECT\". Evidence: template lines. Needs i18n keys. Card IN_PROGRESS. CONFIRMED 2026-10-29 re-audit.",
+        "phase_ref": ""
+      },
+      {
+        "card_id": "c-mirofish-cron-13",
+        "title": "REWORK: Fix Home.vue \"Docs\" hardcoded",
+        "status": "VALIDATED",
+        "severity": "MINOR",
+        "finding_ref": "F-015",
+        "assignee": "JULES",
+        "notes": "NEW 2026-10-28 21:30: Line 14: <router-link to=\"/docs\">Docs</router-link>. Add nav.docs locale key. Card IN_PROGRESS.",
+        "phase_ref": ""
+      },
+      {
+        "card_id": "c-mirofish-cron-14",
+        "title": "REWORK: Migrate Vue I18n to lazy-loading (eager-load bundle 760KB)",
+        "status": "IN_PROGRESS",
+        "severity": "MINOR",
+        "finding_ref": "F-013",
+        "assignee": "JULES",
+        "notes": "NEW 2026-10-28 21:30: Legacy new VueI18n() with import.meta.glob(eager: true) loads all 3 locales at startup. Vite chunk warning >500KB (760KB JS, 236KB gzip). Migrate to useI18n() composable with dynamic locale loading (Vue I18n v11 best practice). Card BACKLOG.",
+        "phase_ref": ""
+      },
+      {
         "card_id": "c-mirofish-cron-15",
         "title": "REWORK: Fix MainView.vue hardcoded English toast/notification strings",
         "status": "IN_PROGRESS",
@@ -96,68 +158,6 @@
         "finding_ref": "F-014",
         "assignee": "JULES",
         "notes": "NEW 2026-10-29 23:30: 13 hardcoded English strings in script (lines 186-407): \"Project view initialized.\", \"Uploading and analyzing docs...\", \"Graph build task completed.\", \"Environment setup task completed.\", \"Simulation task completed.\", \"Report generation task completed.\", \"Interaction task completed.\", \"Task failed:\", \"Project updated successfully.\", \"Project deleted successfully.\", \"Invalid project ID.\", \"Upload failed.\", \"Analysis failed.\". Must use $t() with locale keys. Card IN_PROGRESS.",
-        "phase_ref": ""
-      },
-      {
-        "card_id": "c-mirofish-cron-06",
-        "title": "REWORK: Fix Step4Report.vue & Step5Interaction.vue hardcoded English/Chinese strings",
-        "status": "IN_PROGRESS",
-        "severity": "MAJOR",
-        "finding_ref": "F-007, F-008",
-        "assignee": "JULES",
-        "notes": "UPDATED 2026-10-28 21:30: Step4Report.vue ~25 hardcoded English strings (Prediction Report, Sections, Elapsed, Tools, Simulation, Requirement, sections planned, content ready, Waiting for Report Agent..., section titles). Step5Interaction.vue: duplicate \"Prediction Report\"/\"Waiting for Report Agent...\" + Chinese prompt template with \"提问者\"/\"你\" (lines 742, 744). Keys exist as step4.* — use $t('step4.*') in both. Card IN_PROGRESS. CONFIRMED 2026-10-29 re-audit.",
-        "phase_ref": ""
-      },
-      {
-        "status": "IN_PROGRESS",
-        "severity": null,
-        "finding_ref": null,
-        "assignee": "HERMES",
-        "notes": "Card rusak tanpa card_id/title, diperbaiki saat audit 2026-12-01 08:11 WIB.",
-        "phase_ref": "",
-        "card_id": "c-mirofish-cron-01",
-        "title": "Phase-Gate audit run (legacy card, repaired 2026-12-01)"
-      },
-      {
-        "card_id": "c-mirofish-cron-19",
-        "title": "Pemantauan berkala status proses Jules session 3767768341149407718",
-        "status": "REWORK",
-        "severity": "MAJOR",
-        "finding_ref": "F-029;F-030;F-031;F-036;F-037;F-039;F-040;F-013;F-034;F-035",
-        "assignee": "HERMES",
-        "notes": "Run 2026-12-01 08:11 WIB. Jules stable (lastActivity sessionCompleted 2026-10-28T09:40:19Z, lastAgentMessage 2026-10-15). PR #48 OPEN 1 commit, updatedAt 2026-10-28T09:40:40Z, tanpa perubahan 34 hari. Local main TERTINGGAL 23 commit dari origin/main; push ditolak -> merge -X theirs origin/main (PR #77-#86, 55 file, bump vue 3.5.46 / vue-i18n 11.4.23 / vue-router 5.5.1 / vite 8.3.8), lalu audit diulang pada tree hasil merge. Build post-merge exit 0: 632.16 kB / 190.88 kB gzip. Parity root 913/913/913, frontend 908/908/908 (equal antar-bahasa). Root-only 6 keys (common.waiting + 5 platforms.*), frontend-only 1. Reachability 25/30, 5 dead. Shipped hardcoded terkonfirmasi di bundle baru (8 string khas). VERDICT FAIL (kode i18n tidak berubah, hanya deps). F-038 CLOSED (script dipin ke .state/tools). F-039 NEW: deps 1 minor/patch di belakang registry. F-040 NEW: audit sebelumnya jalan di HEAD stale -> wajib fetch + cek behind sebelum klaim \"unchanged\". gh auth VALID (biezz-2), laporan di-push dengan [skip ci].",
-        "phase_ref": "",
-        "updated_at": "2026-12-01T04:07:00+07:00"
-      },
-      {
-        "card_id": "c-mirofish-cron-02",
-        "title": "Phase-Gate Validation V1–V8 hasil lokalisasi i18n Mirofish Enterprise",
-        "status": "VALIDATED",
-        "severity": "MAJOR",
-        "finding_ref": "F-029,F-030,F-031,F-013",
-        "assignee": "critic-subagent",
-        "notes": "CRON 2026-11-29 08:00 WIB. Phase-gate V1-V8: Verdict CONDITIONAL. F-029 MAJOR: 5 komponen Vue dead code - views/Process.vue, components/PlatformChooser.vue, HealthCards.vue, Step0DeepResearch.vue, JobRecoveryTable.vue tidak diimpor siapa pun (router /process memakai MainView.vue alias). Audit sebelumnya mengukur dead code; 38 baris CJK template di Process.vue tidak masuk bundle. F-030 MAJOR: string hardcoded terkirim di Step3Simulation.vue:333 (Waiting for agent actions...), Step4Report.vue:11 + Step5Interaction.vue (Prediction Report), Panel1CalibrationMatrix.vue:233-236 (500/1,000/2,000/5,000 agen), Panel3SwarmConsole.vue:249-267, Panel7SystemHealth.vue:125-130 & 414. F-031 MINOR: key hilang di root locales - common.waiting, step2.multiPlatformConfig, step2.multiPlatformConfigDesc, step2.startMultiWorldSim (3 terakhir hanya di salinan mati frontend/locales). FIXED run ini: F-032 literal ${platforms.*} di PlatformChooser.vue (regresi commit c79d2dd), F-033 4 nilai Portugis di id.json (Ativo/Periode Revisao/Contenudo Maximo/Eco). F-003 CLOSED: sanitizeHtml/sanitizeUrl terverifikasi pada semua v-html. Paritas 937/937/937, build exit 0 (629.12 kB, F-013). Push GitHub masih gagal (kredensial absen). Validation report persisted at .state/validation/audit-board-mirofish-i18n-cron/p01-audit.md.",
-        "phase_ref": "",
-        "updated_at": "2026-11-29T08:00:00+07:00"
-      },
-      {
-        "card_id": "c-mirofish-cron-07",
-        "title": "REWORK: Sync root locales/ with frontend/locales/ (parity verified 905 keys each)",
-        "status": "IN_PROGRESS",
-        "severity": "MINOR",
-        "finding_ref": "F-001",
-        "assignee": "HERMES",
-        "notes": "VERIFIED 2026-10-28: Both root locales/ and frontend/locales/ on main branch have 905 keys each (zh/en/id). PR #48 branch has 1024 keys each. Parity achieved on both branches. Card VALIDATED.",
-        "phase_ref": ""
-      },
-      {
-        "card_id": "c-mirofish-cron-04",
-        "title": "REWORK: Fix Process.vue hardcoded CJK/English strings",
-        "status": "IN_PROGRESS",
-        "severity": "MAJOR",
-        "finding_ref": "F-003",
-        "assignee": "JULES",
-        "notes": "RESOLVED 2026-10-28: PR #48 fully refactored Process.vue to use $t(). Scan of Process.vue on PR branch found 0 hardcoded user-facing CJK/English strings (only comments/console). Original ~95 hardcoded lines addressed. Card VALIDATED.",
         "phase_ref": ""
       },
       {
@@ -191,6 +191,17 @@
         "phase_ref": ""
       },
       {
+        "card_id": "c-mirofish-cron-19",
+        "title": "Pemantauan berkala status proses Jules session 3767768341149407718",
+        "status": "REWORK",
+        "severity": "MAJOR",
+        "finding_ref": "F-029;F-030;F-031;F-036;F-037;F-039;F-040;F-013;F-034;F-035",
+        "assignee": "HERMES",
+        "notes": "Run 2026-12-01 08:11 WIB. Jules stable (lastActivity sessionCompleted 2026-10-28T09:40:19Z, lastAgentMessage 2026-10-15). PR #48 OPEN 1 commit, updatedAt 2026-10-28T09:40:40Z, tanpa perubahan 34 hari. Local main TERTINGGAL 23 commit dari origin/main; push ditolak -> merge -X theirs origin/main (PR #77-#86, 55 file, bump vue 3.5.46 / vue-i18n 11.4.23 / vue-router 5.5.1 / vite 8.3.8), lalu audit diulang pada tree hasil merge. Build post-merge exit 0: 632.16 kB / 190.88 kB gzip. Parity root 913/913/913, frontend 908/908/908 (equal antar-bahasa). Root-only 6 keys (common.waiting + 5 platforms.*), frontend-only 1. Reachability 25/30, 5 dead. Shipped hardcoded terkonfirmasi di bundle baru (8 string khas). VERDICT FAIL (kode i18n tidak berubah, hanya deps). F-038 CLOSED (script dipin ke .state/tools). F-039 NEW: deps 1 minor/patch di belakang registry. F-040 NEW: audit sebelumnya jalan di HEAD stale -> wajib fetch + cek behind sebelum klaim \"unchanged\". gh auth VALID (biezz-2), laporan di-push dengan [skip ci].",
+        "phase_ref": "",
+        "updated_at": "2026-12-01T04:07:00+07:00"
+      },
+      {
         "card_id": "c-mirofish-cron-20",
         "title": "REWORK: Pin metode hitung audit i18n (script dipersist)",
         "status": "VALIDATED",
@@ -219,11 +230,37 @@
         "assignee": "JULES",
         "notes": "Terpasang: vue-i18n 11.4.23, vite 8.3.8, vue-router 5.5.1. Registry latest (2026-12-01): 11.4.24 / 8.4.0 / 5.6.0. Dependabot sudah aktif di repo (#77-#86); biarkan bot menaikkan, jangan intervensi manual.",
         "phase_ref": ""
+      },
+      {
+        "card_id": "c-mirofish-cron-23",
+        "title": "FIX: i18n metric reproducible — deprecate hardcoded block in i18n_verify.py, use i18n_strings.py",
+        "status": "BACKLOG",
+        "severity": "MINOR",
+        "finding_ref": "F-041",
+        "assignee": "HERMES",
+        "notes": "NEW 2026-12-01 09:31: counts diverged 306 (carry-forward) / 7531 (i18n_verify.py) / 8298 (audit_check.py) / 343 (i18n_strings.py template-aware). Cause: legacy regex scans <script> and CSS classes. Fix: i18n_strings.py is the only hardcoded-string source; mark old block deprecated. Baseline now 343 strings / 23 reachable components / CJK 0."
+      },
+      {
+        "card_id": "c-mirofish-cron-24",
+        "title": "FIX: npm ci before audit build — node_modules stale vs lock (vue-router 5.5.1 vs 5.5.3)",
+        "status": "BACKLOG",
+        "severity": "MINOR",
+        "finding_ref": "F-042",
+        "assignee": "HERMES",
+        "notes": "NEW 2026-12-01 09:31: installed vue-router 5.5.1 while package.json/lock at 5.5.3. Build passed on stale tree, so V2/V6 evidence did not represent the lock. Fix: run npm ci in frontend before the audit build."
+      },
+      {
+        "card_id": "c-mirofish-cron-25",
+        "title": "FIX: delete dead locale tree frontend/locales/ (unreferenced, 4 files, 908 keys)",
+        "status": "BACKLOG",
+        "severity": "MINOR",
+        "finding_ref": "F-036,F-037",
+        "assignee": "HERMES",
+        "notes": "CONFIRMED 2026-12-01 09:31: grep -rn 'locales' frontend/src returns only i18n/index.js using ../../../locales/ (root). frontend/locales/ has zero importers -> dead tree (en/zh/id/languages.json, 908 keys each). Deleting it closes F-036 and moots F-037 (only consumer was dead PlatformChooser.vue)."
       }
     ],
     "coordination": [],
     "created_at": "2026-10-16T15:10:40.584640+00:00",
-    "updated_at": "2026-12-01T08:35:00+07:00"
-  },
-  "updated_at": "2026-11-30T04:07:05+07:00"
+    "updated_at": "2026-12-01T02:31:00+00:00"
+  }
 }

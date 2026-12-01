@@ -1,272 +1,344 @@
 {
- "boards": {
-  "task-board-mirofish-i18n-jules": {
-   "board_id": "task-board-mirofish-i18n-jules",
-   "name": "task-board-mirofish-i18n-jules",
-   "type": "PROJECT",
-   "parent": "",
-   "owner_agent": "HERMES",
-   "status": "ACTIVE",
-   "coordination": [],
-   "path": "/home/biezz/.state/boards/task-board-mirofish-i18n-jules.json",
-   "updated_at": "2026-10-16T15:22:40.437143+00:00"
-  },
-  "audit-board-mirofish-i18n-cron": {
-   "board_id": "audit-board-mirofish-i18n-cron",
-   "type": "AUDIT",
-   "parent": "",
-   "owner_agent": "HERMES",
-   "status": "ACTIVE",
-   "coordination": [],
-   "path": "/home/biezz/.state/boards/audit-board-mirofish-i18n-cron.json",
-   "updated_at": "2026-11-30T08:42:05+07:00"
-  },
-  "project-mirofish-epistemic-mitigation": {
-   "board_id": "project-mirofish-epistemic-mitigation",
-   "name": "project-mirofish-epistemic-mitigation",
-   "type": "PROJECT",
-   "parent": "",
-   "owner_agent": "HERMES",
-   "status": "ACTIVE",
-   "coordination": [],
-   "path": "/home/biezz/.state/boards/project-mirofish-epistemic-mitigation.json",
-   "updated_at": "2026-10-16T15:22:40.437143+00:00"
-  },
-  "project-mirofish-supabase-migration": {
-   "board_id": "project-mirofish-supabase-migration",
-   "name": "project-mirofish-supabase-migration",
-   "type": "PROJECT",
-   "parent": "",
-   "owner_agent": "HERMES",
-   "status": "ACTIVE",
-   "coordination": [],
-   "path": "/home/biezz/.state/boards/project-mirofish-supabase-migration.json",
-   "updated_at": "2026-10-16T15:22:40.437143+00:00"
-  },
-  "project-mirofish-security-audit": {
-   "board_id": "project-mirofish-security-audit",
-   "name": "project-mirofish-security-audit",
-   "type": "PROJECT",
-   "parent": "",
-   "owner_agent": "HERMES",
-   "status": "ACTIVE",
-   "coordination": [],
-   "path": "/home/biezz/.state/boards/project-mirofish-security-audit.json",
-   "updated_at": "2026-10-16T15:22:40.437143+00:00"
-  },
-  "project-web-ide-collab": {
-   "board_id": "project-web-ide-collab",
-   "name": "project-web-ide-collab",
-   "type": "PROJECT",
-   "parent": "",
-   "owner_agent": "HERMES",
-   "status": "ACTIVE",
-   "coordination": [],
-   "path": "/home/biezz/.state/boards/project-web-ide-collab.json",
-   "updated_at": "2026-10-16T15:22:40.437143+00:00"
-  },
-  "project-osis-website-sync-supabase": {
-   "board_id": "project-osis-website-sync-supabase",
-   "name": "project-osis-website-sync-supabase",
-   "type": "PROJECT",
-   "parent": "",
-   "owner_agent": "HERMES",
-   "status": "ACTIVE",
-   "coordination": [],
-   "path": "/home/biezz/.state/boards/project-osis-website-sync-supabase.json",
-   "updated_at": "2026-10-16T15:22:40.437143+00:00"
-  },
-  "project-osis-manual-guidebook": {
-   "board_id": "project-osis-manual-guidebook",
-   "name": "project-osis-manual-guidebook",
-   "type": "PROJECT",
-   "parent": "",
-   "owner_agent": "HERMES",
-   "status": "ACTIVE",
-   "coordination": [],
-   "path": "/home/biezz/.state/boards/project-osis-manual-guidebook.json",
-   "updated_at": "2026-10-16T15:22:40.437143+00:00"
-  },
-  "board-1791787866961": {
-   "board_id": "board-1791787866961",
-   "name": "Autonomous Coding Agent Platform (Jules-style)",
-   "type": "PROJECT",
-   "parent": "",
-   "owner_agent": "HERMES",
-   "status": "ACTIVE",
-   "coordination": [],
-   "path": "/home/biezz/.state/boards/board-1791787866961.json",
-   "updated_at": "2026-10-16T15:22:40.437143+00:00"
-  },
-  "board-1791789035974": {
-   "board_id": "board-1791789035974",
-   "name": "LGP v2.0 - LangGraph Enterprise Migration",
-   "type": "PROJECT",
-   "parent": "",
-   "owner_agent": "HERMES",
-   "status": "ACTIVE",
-   "coordination": [],
-   "path": "/home/biezz/.state/boards/board-1791789035974.json",
-   "updated_at": "2026-10-16T15:22:40.437143+00:00"
-  },
-  "board-1791996401991": {
-   "board_id": "board-1791996401991",
-   "name": "Mirofish Enterprise - Full UI Localization & Release v3.3.0",
-   "type": "PROJECT",
-   "parent": "",
-   "owner_agent": "HERMES",
-   "status": "ACTIVE",
-   "coordination": [],
-   "path": "/home/biezz/.state/boards/board-1791996401991.json",
-   "updated_at": "2026-10-16T15:22:40.437143+00:00"
-  },
-  "board-1792047362103": {
-   "board_id": "board-1792047362103",
-   "name": "project-mirofish-supabase-migration",
-   "type": "PROJECT",
-   "parent": "",
-   "owner_agent": "HERMES",
-   "status": "ACTIVE",
-   "coordination": [],
-   "path": "/home/biezz/.state/boards/board-1792047362103.json",
-   "updated_at": "2026-10-16T15:22:40.437143+00:00"
-  },
-  "board-1792059973647": {
-   "board_id": "board-1792059973647",
-   "name": "LangGraph-Graphiti-FalkorDB-NeuronPlatform",
-   "type": "PROJECT",
-   "parent": "",
-   "owner_agent": "HERMES",
-   "status": "ACTIVE",
-   "coordination": [],
-   "path": "/home/biezz/.state/boards/board-1792059973647.json",
-   "updated_at": "2026-10-16T15:22:40.437143+00:00"
-  },
-  "board-1792083811802": {
-   "board_id": "board-1792083811802",
-   "name": "mcp-langgraph-secure-ingress",
-   "type": "PROJECT",
-   "parent": "",
-   "owner_agent": "HERMES",
-   "status": "ACTIVE",
-   "coordination": [],
-   "path": "/home/biezz/.state/boards/board-1792083811802.json",
-   "updated_at": "2026-10-16T15:22:40.437143+00:00"
-  },
-  "board-1792124334979": {
-   "board_id": "board-1792124334979",
-   "name": "Mirofish Enterprise v3.1 — 20 Subagents Swarm",
-   "type": "PROJECT",
-   "parent": "",
-   "owner_agent": "HERMES",
-   "status": "ACTIVE",
-   "coordination": [],
-   "path": "/home/biezz/.state/boards/board-1792124334979.json",
-   "updated_at": "2026-10-16T15:22:40.437143+00:00"
-  },
-  "board-1792160551590": {
-   "board_id": "board-1792160551590",
-   "name": "OSIS SMAIT FI Manual Guidebook & Figma Design",
-   "type": "PROJECT",
-   "parent": "",
-   "owner_agent": "HERMES",
-   "status": "ACTIVE",
-   "coordination": [],
-   "path": "/home/biezz/.state/boards/board-1792160551590.json",
-   "updated_at": "2026-10-16T15:22:40.437143+00:00"
-  },
-  "project-mirofish-enterprise-notion": {
-   "board_id": "project-mirofish-enterprise-notion",
-   "name": "project-mirofish-enterprise-notion",
-   "type": "PROJECT",
-   "parent": "",
-   "owner_agent": "HERMES",
-   "status": "ACTIVE",
-   "coordination": [],
-   "path": "/home/biezz/.state/boards/project-mirofish-enterprise-notion.json",
-   "updated_at": "2026-10-16T15:22:40.437143+00:00"
-  },
-  "project-mirofish-github-url-migration": {
-   "board_id": "project-mirofish-github-url-migration",
-   "type": "PROJECT",
-   "parent": null,
-   "phase_ref": null,
-   "owner_agent": "HERMES",
-   "status": "CLOSED",
-   "cards": [
-    {
-     "card_id": "c-project-mirofish-github-url-migration-01",
-     "title": "Analisis seluruh project Mirofish Enterprise via MCP",
-     "status": "VALIDATED",
-     "severity": null,
-     "finding_ref": null,
-     "assignee": "HERMES",
-     "notes": "14 project triase: 6 graph_completed, 3 ontology_generated, 5 failed (LLM HTTP 410/426/503). Topik dominan: deteksi fraud klaim BPJS (Aegis-JKN, MHGSL) + ekosistem produk MiroFish/GraphRAG. Credibility research tertinggi 0.91 (proj_bf4738b6d5af)."
+  "boards": {
+    "task-board-mirofish-i18n-jules": {
+      "board_id": "task-board-mirofish-i18n-jules",
+      "name": "task-board-mirofish-i18n-jules",
+      "type": "PROJECT",
+      "parent": "",
+      "owner_agent": "HERMES",
+      "status": "ACTIVE",
+      "coordination": [],
+      "path": "/home/biezz/.state/boards/task-board-mirofish-i18n-jules.json",
+      "updated_at": "2026-11-30T11:40:57.638131+00:00"
     },
-    {
-     "card_id": "c-project-mirofish-github-url-migration-02",
-     "title": "Migrasi URL repo-target di repo utama ke biezz-2/Mirofish-enterprise",
-     "status": "VALIDATED",
-     "severity": null,
-     "finding_ref": null,
-     "assignee": "HERMES",
-     "notes": "11 file dipatch (backend, docs, frontend, scripts, .github metadata+workflow, 2 test). SVG star-history diregenerasi. Sisa 666ghj/MiroFish hanya di baris atribusi legal (README, README-ID, NOTICE, CHANGELOG)."
+    "audit-board-mirofish-i18n-cron": {
+      "board_id": "audit-board-mirofish-i18n-cron",
+      "type": "AUDIT",
+      "parent": "",
+      "owner_agent": "HERMES",
+      "status": "IN_VALIDATION",
+      "coordination": [],
+      "path": "/home/biezz/.state/boards/audit-board-mirofish-i18n-cron.json",
+      "updated_at": "2026-12-01T02:38:07.451001+00:00"
     },
-    {
-     "card_id": "c-project-mirofish-github-url-migration-03",
-     "title": "Migrasi Next15 + clone /home/biezz/Mirofish-enterprise",
-     "status": "VALIDATED",
-     "severity": null,
-     "finding_ref": null,
-     "assignee": "HERMES",
-     "notes": "10 file dipatch per tree; workflow: EXPECTED_REPOSITORY, actor '666ghj' -> 'biezz-2', hard-coded actor id 110395318 dihapus. star_history.py check exit 0 di kedua tree. Perubahan BELUM di-commit di kedua tree. | RESOLVED 2026-10-21: commit 53ad33f di Next15 (branch feat/next15-dashboard-migration di-push ke origin), clone /home/biezz/Mirofish-enterprise sync ke origin/main (HEAD 2aaf5ca)."
+    "project-mirofish-epistemic-mitigation": {
+      "board_id": "project-mirofish-epistemic-mitigation",
+      "name": "project-mirofish-epistemic-mitigation",
+      "type": "PROJECT",
+      "parent": "",
+      "owner_agent": "HERMES",
+      "status": "ACTIVE",
+      "coordination": [],
+      "path": "/home/biezz/.state/boards/project-mirofish-epistemic-mitigation.json",
+      "updated_at": "2026-11-30T11:40:57.638131+00:00"
     },
-    {
-     "card_id": "c-project-mirofish-github-url-migration-04",
-     "title": "Phase-gate validation V1-V8",
-     "status": "VALIDATED",
-     "severity": null,
-     "finding_ref": null,
-     "assignee": "critic-subagent",
-     "notes": "Verdict CONDITIONAL -> semua 3 temuan MINOR ditutup 2026-10-21. F-001 diperbaiki commit 2aaf5ca (SVG star-history di-commit). F-002 diperbaiki commit 53ad33f (Next15) + push/sync clone. F-003 diperbaiki: contracts/DELIVERABLE-AGENT-20.md disinkronkan ke secondary-fallback/local-fallback dan tests/test_agent_20_devops_vault.py -> 10 passed. Commit state: 2aaf5ca, a0815bf (repo utama, pushed)."
+    "project-mirofish-supabase-migration": {
+      "board_id": "project-mirofish-supabase-migration",
+      "name": "project-mirofish-supabase-migration",
+      "type": "PROJECT",
+      "parent": "",
+      "owner_agent": "HERMES",
+      "status": "ACTIVE",
+      "coordination": [],
+      "path": "/home/biezz/.state/boards/project-mirofish-supabase-migration.json",
+      "updated_at": "2026-11-30T11:40:57.638131+00:00"
+    },
+    "project-mirofish-security-audit": {
+      "board_id": "project-mirofish-security-audit",
+      "name": "project-mirofish-security-audit",
+      "type": "PROJECT",
+      "parent": "",
+      "owner_agent": "HERMES",
+      "status": "ACTIVE",
+      "coordination": [],
+      "path": "/home/biezz/.state/boards/project-mirofish-security-audit.json",
+      "updated_at": "2026-11-30T11:40:57.638131+00:00"
+    },
+    "project-web-ide-collab": {
+      "board_id": "project-web-ide-collab",
+      "name": "project-web-ide-collab",
+      "type": "PROJECT",
+      "parent": "",
+      "owner_agent": "HERMES",
+      "status": "ACTIVE",
+      "coordination": [],
+      "path": "/home/biezz/.state/boards/project-web-ide-collab.json",
+      "updated_at": "2026-11-30T11:40:57.638131+00:00"
+    },
+    "project-osis-website-sync-supabase": {
+      "board_id": "project-osis-website-sync-supabase",
+      "name": "project-osis-website-sync-supabase",
+      "type": "PROJECT",
+      "parent": "",
+      "owner_agent": "HERMES",
+      "status": "ACTIVE",
+      "coordination": [],
+      "path": "/home/biezz/.state/boards/project-osis-website-sync-supabase.json",
+      "updated_at": "2026-11-30T11:40:57.638131+00:00"
+    },
+    "project-osis-manual-guidebook": {
+      "board_id": "project-osis-manual-guidebook",
+      "name": "project-osis-manual-guidebook",
+      "type": "PROJECT",
+      "parent": "",
+      "owner_agent": "HERMES",
+      "status": "ACTIVE",
+      "coordination": [],
+      "path": "/home/biezz/.state/boards/project-osis-manual-guidebook.json",
+      "updated_at": "2026-11-30T11:40:57.638131+00:00"
+    },
+    "board-1791787866961": {
+      "board_id": "board-1791787866961",
+      "name": "Autonomous Coding Agent Platform (Jules-style)",
+      "type": "PROJECT",
+      "parent": "",
+      "owner_agent": "HERMES",
+      "status": "ACTIVE",
+      "coordination": [],
+      "path": "/home/biezz/.state/boards/board-1791787866961.json",
+      "updated_at": "2026-11-30T11:40:57.638131+00:00"
+    },
+    "board-1791789035974": {
+      "board_id": "board-1791789035974",
+      "name": "LGP v2.0 - LangGraph Enterprise Migration",
+      "type": "PROJECT",
+      "parent": "",
+      "owner_agent": "HERMES",
+      "status": "ACTIVE",
+      "coordination": [],
+      "path": "/home/biezz/.state/boards/board-1791789035974.json",
+      "updated_at": "2026-11-30T11:40:57.638131+00:00"
+    },
+    "board-1791996401991": {
+      "board_id": "board-1791996401991",
+      "name": "Mirofish Enterprise - Full UI Localization & Release v3.3.0",
+      "type": "PROJECT",
+      "parent": "",
+      "owner_agent": "HERMES",
+      "status": "ACTIVE",
+      "coordination": [],
+      "path": "/home/biezz/.state/boards/board-1791996401991.json",
+      "updated_at": "2026-11-30T11:40:57.638131+00:00"
+    },
+    "board-1792047362103": {
+      "board_id": "board-1792047362103",
+      "name": "project-mirofish-supabase-migration",
+      "type": "PROJECT",
+      "parent": "",
+      "owner_agent": "HERMES",
+      "status": "ACTIVE",
+      "coordination": [],
+      "path": "/home/biezz/.state/boards/board-1792047362103.json",
+      "updated_at": "2026-11-30T11:40:57.638131+00:00"
+    },
+    "board-1792059973647": {
+      "board_id": "board-1792059973647",
+      "name": "LangGraph-Graphiti-FalkorDB-NeuronPlatform",
+      "type": "PROJECT",
+      "parent": "",
+      "owner_agent": "HERMES",
+      "status": "ACTIVE",
+      "coordination": [],
+      "path": "/home/biezz/.state/boards/board-1792059973647.json",
+      "updated_at": "2026-11-30T11:40:57.638131+00:00"
+    },
+    "board-1792083811802": {
+      "board_id": "board-1792083811802",
+      "name": "mcp-langgraph-secure-ingress",
+      "type": "PROJECT",
+      "parent": "",
+      "owner_agent": "HERMES",
+      "status": "ACTIVE",
+      "coordination": [],
+      "path": "/home/biezz/.state/boards/board-1792083811802.json",
+      "updated_at": "2026-11-30T11:40:57.638131+00:00"
+    },
+    "board-1792124334979": {
+      "board_id": "board-1792124334979",
+      "name": "Mirofish Enterprise v3.1 \u2014 20 Subagents Swarm",
+      "type": "PROJECT",
+      "parent": "",
+      "owner_agent": "HERMES",
+      "status": "ACTIVE",
+      "coordination": [],
+      "path": "/home/biezz/.state/boards/board-1792124334979.json",
+      "updated_at": "2026-11-30T11:40:57.638131+00:00"
+    },
+    "board-1792160551590": {
+      "board_id": "board-1792160551590",
+      "name": "OSIS SMAIT FI Manual Guidebook & Figma Design",
+      "type": "PROJECT",
+      "parent": "",
+      "owner_agent": "HERMES",
+      "status": "ACTIVE",
+      "coordination": [],
+      "path": "/home/biezz/.state/boards/board-1792160551590.json",
+      "updated_at": "2026-11-30T11:40:57.638131+00:00"
+    },
+    "project-mirofish-enterprise-notion": {
+      "board_id": "project-mirofish-enterprise-notion",
+      "name": "project-mirofish-enterprise-notion",
+      "type": "PROJECT",
+      "parent": "",
+      "owner_agent": "HERMES",
+      "status": "ACTIVE",
+      "coordination": [],
+      "path": "/home/biezz/.state/boards/project-mirofish-enterprise-notion.json",
+      "updated_at": "2026-11-30T11:40:57.638131+00:00"
+    },
+    "validation-seven-platforms-direct-upgrade-p01": {
+      "board_id": "validation-seven-platforms-direct-upgrade-p01",
+      "name": "validation-seven-platforms-direct-upgrade-p01",
+      "type": "PROJECT",
+      "parent": "",
+      "owner_agent": "HERMES",
+      "status": "ACTIVE",
+      "coordination": [],
+      "path": "/home/biezz/.state/boards/validation-seven-platforms-direct-upgrade-p01.json",
+      "updated_at": "2026-11-30T11:40:57.638131+00:00"
+    },
+    "project-global-vuln-remediation": {
+      "board_id": "project-global-vuln-remediation",
+      "name": "project-global-vuln-remediation",
+      "type": "PROJECT",
+      "parent": "",
+      "owner_agent": "HERMES",
+      "status": "ACTIVE",
+      "coordination": [],
+      "path": "/home/biezz/.state/boards/project-global-vuln-remediation.json",
+      "updated_at": "2026-11-30T11:40:57.638131+00:00"
+    },
+    "phase-board-mirofish-i18n-cron-p01": {
+      "board_id": "phase-board-mirofish-i18n-cron-p01",
+      "name": "phase-board-mirofish-i18n-cron-p01",
+      "type": "PROJECT",
+      "parent": "",
+      "owner_agent": "HERMES",
+      "status": "ACTIVE",
+      "coordination": [],
+      "path": "/home/biezz/.state/boards/phase-board-mirofish-i18n-cron-p01.json",
+      "updated_at": "2026-11-30T11:40:57.638131+00:00"
+    },
+    "b1": {
+      "board_id": "b1",
+      "name": "B1",
+      "type": "PROJECT",
+      "parent": "",
+      "owner_agent": "HERMES",
+      "status": "ACTIVE",
+      "coordination": [],
+      "path": "/home/biezz/.state/boards/b1.json",
+      "updated_at": "2026-11-30T11:40:57.638131+00:00"
+    },
+    "project-seven-platforms-direct-upgrade": {
+      "board_id": "project-seven-platforms-direct-upgrade",
+      "name": "project-seven-platforms-direct-upgrade",
+      "type": "PROJECT",
+      "parent": "",
+      "owner_agent": "HERMES",
+      "status": "ACTIVE",
+      "coordination": [],
+      "path": "/home/biezz/.state/boards/project-seven-platforms-direct-upgrade.json",
+      "updated_at": "2026-11-30T11:40:57.638131+00:00"
+    },
+    "project-mirofish-i18n-cron": {
+      "board_id": "project-mirofish-i18n-cron",
+      "name": "project-mirofish-i18n-cron",
+      "type": "PROJECT",
+      "parent": "",
+      "owner_agent": "HERMES",
+      "status": "ACTIVE",
+      "coordination": [],
+      "path": "/home/biezz/.state/boards/project-mirofish-i18n-cron.json",
+      "updated_at": "2026-11-30T11:40:57.638131+00:00"
+    },
+    "board-1792319540371": {
+      "board_id": "board-1792319540371",
+      "name": "Embedding Atlas Visualizer & Supabase Ingress Tokens",
+      "type": "PROJECT",
+      "parent": "",
+      "owner_agent": "HERMES",
+      "status": "ACTIVE",
+      "coordination": [],
+      "path": "/home/biezz/.state/boards/board-1792319540371.json",
+      "updated_at": "2026-11-30T11:40:57.638131+00:00"
+    },
+    "project-fix-kpt-vscode-reconnect": {
+      "board_id": "project-fix-kpt-vscode-reconnect",
+      "name": "project-fix-kpt-vscode-reconnect",
+      "type": "PROJECT",
+      "parent": "",
+      "owner_agent": "HERMES",
+      "status": "ACTIVE",
+      "coordination": [],
+      "path": "/home/biezz/.state/boards/project-fix-kpt-vscode-reconnect.json",
+      "updated_at": "2026-11-30T11:40:57.638131+00:00"
+    },
+    "phase-seven-platforms-direct-upgrade-p01": {
+      "board_id": "phase-seven-platforms-direct-upgrade-p01",
+      "name": "phase-seven-platforms-direct-upgrade-p01",
+      "type": "PROJECT",
+      "parent": "",
+      "owner_agent": "HERMES",
+      "status": "ACTIVE",
+      "coordination": [],
+      "path": "/home/biezz/.state/boards/phase-seven-platforms-direct-upgrade-p01.json",
+      "updated_at": "2026-11-30T11:40:57.638131+00:00"
+    },
+    "board-1794035497990": {
+      "board_id": "board-1794035497990",
+      "name": "Musico All-in-One Discord Bot",
+      "type": "PROJECT",
+      "parent": "",
+      "owner_agent": "HERMES",
+      "status": "ACTIVE",
+      "coordination": [],
+      "path": "/home/biezz/.state/boards/board-1794035497990.json",
+      "updated_at": "2026-11-30T11:40:57.638131+00:00"
+    },
+    "board-1792310133354": {
+      "board_id": "board-1792310133354",
+      "name": "Parallel Multi-Provider Embedding Fabric",
+      "type": "PROJECT",
+      "parent": "",
+      "owner_agent": "HERMES",
+      "status": "ACTIVE",
+      "coordination": [],
+      "path": "/home/biezz/.state/boards/board-1792310133354.json",
+      "updated_at": "2026-11-30T11:40:57.638131+00:00"
+    },
+    "project-dataset-komentar-sosmed": {
+      "board_id": "project-dataset-komentar-sosmed",
+      "name": "project-dataset-komentar-sosmed",
+      "type": "PROJECT",
+      "parent": "",
+      "owner_agent": "HERMES",
+      "status": "ACTIVE",
+      "coordination": [],
+      "path": "/home/biezz/.state/boards/project-dataset-komentar-sosmed.json",
+      "updated_at": "2026-11-30T11:40:57.638131+00:00"
+    },
+    "board-1792308870182": {
+      "board_id": "board-1792308870182",
+      "name": "LangGraph Enterprise \u2014 Architecture Assessment",
+      "type": "PROJECT",
+      "parent": "",
+      "owner_agent": "HERMES",
+      "status": "ACTIVE",
+      "coordination": [],
+      "path": "/home/biezz/.state/boards/board-1792308870182.json",
+      "updated_at": "2026-11-30T11:40:57.638131+00:00"
+    },
+    "validation-mirofish-i18n-cron-p01": {
+      "board_id": "validation-mirofish-i18n-cron-p01",
+      "name": "validation-mirofish-i18n-cron-p01",
+      "type": "PROJECT",
+      "parent": "",
+      "owner_agent": "HERMES",
+      "status": "ACTIVE",
+      "coordination": [],
+      "path": "/home/biezz/.state/boards/validation-mirofish-i18n-cron-p01.json",
+      "updated_at": "2026-11-30T11:40:57.638131+00:00"
     }
-   ],
-   "coordination": [
-    {
-     "edge": "VALIDATES",
-     "board_id": "validation-mirofish-github-url-migration"
-    }
-   ],
-   "created_at": "2026-10-21T00:00:00+07:00",
-   "updated_at": "2026-10-21T08:30:00+07:00"
-  },
-  "validation-mirofish-github-url-migration": {
-   "board_id": "validation-mirofish-github-url-migration",
-   "type": "VALIDATION",
-   "parent": "project-mirofish-github-url-migration",
-   "phase_ref": "p04",
-   "owner_agent": "HERMES",
-   "status": "CLOSED",
-   "cards": [
-    {
-     "card_id": "c-validation-mirofish-github-url-migration-01",
-     "title": "Phase-gate validation V1-V8 of p04",
-     "status": "VALIDATED",
-     "severity": null,
-     "finding_ref": "p04",
-     "assignee": "critic-subagent",
-     "notes": "Verdict CONDITIONAL. 3 MINOR findings: F-001 SVG desync in commit 12df828, F-002 next15/clone changes uncommitted, F-003 contract provider names drift. No BLOCKER/MAJOR."
-    }
-   ],
-   "coordination": [
-    {
-     "edge": "VALIDATES",
-     "board_id": "project-mirofish-github-url-migration"
-    }
-   ],
-   "created_at": "2026-10-21T00:00:00+07:00",
-   "updated_at": "2026-10-21T00:00:00+07:00"
   }
- },
- "updated_at": "2026-11-14T02:56:08.757465+00:00"
 }

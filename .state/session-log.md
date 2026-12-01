@@ -1,3 +1,11 @@
+## Cron Run — i18n Audit (2026-12-01 00:09 WIB)
+- **Verdict**: CONDITIONAL
+- **Jules session**: 3767768341149407718 — status , completed 2026-10-28
+- **Findings**: F-029 (MAJOR, escalated, max 3 rework cycles), F-030 (MAJOR, 290+ hardcoded strings), F-036 (MINOR, divergent locale trees root 913 vs frontend 908), F-037 (MINOR, missing platforms.active in frontend locales), F-031 (MINOR, 6 keys in working tree)
+- **Phase board**: card c-phase-board-mirofish-i18n-cron-p01-01 set to REWORK
+- **Audit board**: card c-mirofish-cron-02 notes updated
+- **Action required**: Owner decision on F-029/F-030 scope; F-036/F-037 remediation required before PASS
+
 - Cron audit i18n Mirofish Enterprise 2026-11-30 01:58 WIB
   - Jules session 3767768341149407718: STABLE (sessionCompleted 2026-10-28)
   - Verdict: CONDITIONAL (F-029/F-030 MAJOR carried-forward REWORK)
@@ -1238,6 +1246,56 @@ Jules session 3767768341149407718: stable (lastActivity 2026-10-28T09:40:19Z, se
 - Card audit-board-mirofish-i18n-cron: IN_VALIDATION
 - Laporan: .state/validation/audit-board-mirofish-i18n-cron/p01-audit.md (+ arsip p01-audit-20261130-0803.md)
 
+
+### Cron audit mirofish-i18n — 2026-11-30 20:20 WIB (UTC+07:00)
+- Session Jules 3767768341149407718: STABLE (sessionCompleted 2026-10-28T09:40:19Z), PR #48 OPEN
+- Verdict: CONDITIONAL — no further rework cycles (F-029 escalated, F-030 scope decision needed)
+- Metode penghitungan dipin (dilanjut dari run sebelumnya):
+  * paritas = json.load recursive leaf dot-path, array sebagai [i] → 917/912/917 root vs 912/912/912 frontend; 5 keys hanya di root (common.waiting, platforms.Kebaruan, platforms.active, platforms.echo, platforms.maxContent), 3 keys hanya di frontend (step2.multiPlatformConfig, step2.multiPlatformConfigDesc, step2.startMultiWorldSim)
+  * hardcoded = import-graph reachability dari main.js dulu, lalu text node + attr tak-terikat, exclude $t()/{}/API path/ternary
+- F-029 MAJOR: 5 dead .vue (escalated, max 3 rework cycles exceeded, no further cycles)
+- F-030 MAJOR: 290 string hardcoded di 23 komponen reachable (31 CJK); scope meliputi dashboard panels dan DocsView di luar PR #48 scope
+- F-036 MINOR NEW: divergent locale trees (root 917 kunci ×3 vs frontend 912 kunci ×3)
+- F-037 MINOR NEW: PlatformChooser.vue $t('platforms.active') key missing dari frontend locale files
+- F-013 MINOR: eager locale glob → 629.12 kB chunk (>500 kB warning)
+- F-034 MINOR: INEFFECTIVE_DYNAMIC_IMPORT on store/pendingUpload.js
+- F-003 CLOSED (5 v-html escape sebelum markdown), F-002 CLOSED (paritas), F-007 CLOSED (Vite 8 peer)
+- Build: Vite 8.3.7 exit 0, 175 modul, 4.47s (build artifact dibersihkan setelah), tanpa GitHub Actions
+- Card audit-board-mirofish-i18n-cron: IN_VALIDATION (disederhanaktinya dari VALIDATED)
+- Laporan: .state/validation/audit-board-mirofish-i18n-cron/p01-audit.md
+
+=== 2026-12-01 03:30 WIB: i18n cron audit run ===
+Verdict: FAIL. Key findings: F-029 (5 dead Vue components, escalated, max 3 rework cycles), F-030 (290+ hardcoded strings), F-036 (divergent locale trees root vs frontend), F-037 (missing platforms.active key in frontend locales). Owner action required: decide remediation strategy before phase can reach PASS.
+
+## 2026-12-01 08:11 WIB — audit-mirofish-i18n-cron (cron, run harian)
+- Jules 3767768341149407718: `stable`, lastActivity `sessionCompleted` @ 2026-10-28T09:40:19Z; PR #48 OPEN, 1 commit, tidak bergerak 34 hari.
+- Sumber tidak berubah (HEAD 7e9a0c5; build `index-DL-bvcfn.js` 629.12 kB / 189.38 kB gzip byte-identik dengan run 06:51).
+- Parity root 913/913/913, frontend 908/908/908; root-only 6 keys, frontend-only 1; reachability 25/30 (5 dead).
+- Shipped hardcoded strings terkonfirmasi di bundle; `dist/` dihapus setelah cek.
+- **Verdict FAIL** (tidak berubah). Temuan baru F-038 (MINOR, metode hitung tidak dipersist) — langsung ditutup dengan mem-pin script ke `.state/tools/`.
+- Board: c-mirofish-cron-19 → REWORK/MAJOR; c-mirofish-cron-20 (F-038) VALIDATED; card rusak tanpa card_id diperbaiki → c-mirofish-cron-01.
+- `gh auth` VALID (biezz-2): laporan di-commit + push dengan `[skip ci]`.
+
+### 2026-12-01 08:35 WIB — audit-mirofish-i18n-cron (lanjutan run 08:11)
+- Push ditolak: local main tertinggal 23 commit dari origin/main. Dilakukan `git merge -X theirs origin/main` (PR #77-#86, 55 file, bump vue 3.5.46 / vue-i18n 11.4.23 / vue-router 5.5.1 / vite 8.3.8).
+- Audit diulang pada tree hasil merge: `npm install` OK, build exit 0 632.16 kB / 190.88 kB gzip; parity 913/908 tidak berubah; shipped strings identik.
+- Verdict tetap FAIL. F-038 CLOSED (script dipin). F-039 NEW (deps drift). F-040 NEW (audit di HEAD stale) -> pitfall ditambahkan ke skill phase-gate-orchestrator.
+- Board: 21 cards; c-mirofish-cron-21 (F-040) VALIDATED, c-mirofish-cron-22 (F-039) BACKLOG.
+- Commit + push ke origin/main dengan `[skip ci]`.
+
+### 2026-12-01 09:31 WIB — audit-mirofish-i18n-cron (run 09:31)
+- Jules `3767768341149407718`: `stable`, `lastActivity` `sessionCompleted` 2026-10-28T09:40:19Z (34 hari idle), PR #48 OPEN 1 commit, `updatedAt` 2026-10-28T09:40:40Z. Tidak ada kerja baru.
+- Repo: local `main` 2 commit di belakang + `frontend/package-lock.json` kotor → stash + `git pull --ff-only` (PR #88 vue-router 5.5.3, #87 zep-cloud 4.2.0), `HEAD..origin/main` = 0 sebelum audit. HEAD `7656095`.
+- Build lokal (`vite build`, tanpa CI): exit 0, Vite 8.4.0, 183 modul, 2.00s, 632.04 kB / gzip 190.71 kB. `npm audit --omit=dev` 0 vuln. `dist/` dihapus.
+- Parity root 913/913/913, frontend 908/908/908; root-only 6, frontend-only 1; reachability 25/30 (5 dead).
+- Metrik hardcoded baru dipin (`i18n_strings.py`, template-aware): **343 string / 23 komponen, CJK 0**; metode lama (7531/8298) dinyatakan noise → F-041.
+- Konfirmasi baru: `frontend/locales/` nol importer (hanya `locales/` root dipakai) → F-036 punya fix satu baris; F-037 jadi moot.
+- **Verdict FAIL** (tidak berubah). Temuan baru: F-041 metrik, F-042 `node_modules` basi (vue-router 5.5.1 vs 5.5.3), F-043 464/913 key unreferenced. F-039/F-040 CLOSED.
+- Board: c-mirofish-cron-01 IN_VALIDATION, c-mirofish-cron-02 REWORK/MAJOR, card baru c-mirofish-cron-23/24/25 (BACKLOG).
+- Laporan: `.state/validation/audit-board-mirofish-i18n-cron/p01-audit.md` (run 08:11 diarsipkan `p01-audit-2026-12-01-0811.md`). Commit + push `[skip ci]`.
+
+---
+### Entri yang tidak ada di workspace — dipulihkan dari repo .state (2026-12-01 09:31)
 ### Cron audit mirofish-i18n — 2026-11-30 08:38 WIB (UTC+07:00)
 - Jules 3767768341149407718: STABLE (sessionCompleted 2026-10-28T09:40:19Z), PR #48 OPEN 33 hari
 - Verdict: **FAIL** (F-029, F-030 MAJOR open; rework 3/3 habis -> ESCALATED ke owner). Koreksi F-037: run sebelumnya salah label CONDITIONAL padahal MAJOR open.
