@@ -125,18 +125,18 @@
         "severity": null,
         "finding_ref": "F-001,F-003,F-008",
         "assignee": "HERMES",
-        "notes": "VALIDATED 2026-12-02 10:49 WIB. Delta: git fetch 0/0 (HEAD 42ca9bc), tree bersih, commit source terakhir dc97bba 2026-12-01 08:57. Parity 913/913/913 root, 908/908/908 frontend; reachable 25/30; hardcoded 343 di 23 file (CJK 0). Build DIJALANKAN ULANG dari npm ci: exit 0, 186 modul, 632.29 kB / 190.78 kB gzip (hash index-XPU72gSc.js identik); dist 1.8 MB dihapus. Delta vs 10:10: nol kode, hanya drift vite 8.4.1. Verdict FAIL: F-029 (MAJOR 3/3) + F-030 (MAJOR 3/3) terbuka; Jules idle 35 hari; PR #48 CONFLICTING/DIRTY.",
+        "notes": "VALIDATED 2026-12-02 11:25 WIB. Delta: git fetch 0/0 (HEAD 8a5c5e1), tree bersih, diff frontend/backend/locales sejak 42ca9bc kosong. Parity 913/913/913 root, 908/908/908 frontend (set identik, 7-key beda: root-only common.waiting + platforms.{Kebaruan,active,echo,maxContent,viral}, frontend-only step2.startMultiWorldSim); reachable 25/30; hardcoded 343 di 23 file (CJK 0). Build lokal dijalankan ulang: exit 0, 186 modul, 632.29 kB / 190.78 kB gzip (hash index-XPU72gSc.js identik); dist dihapus. npm latest tak berubah (vite 8.4.1, vue-router 5.6.0, plugin-vue 6.1.0). Jules stable/sessionCompleted 2026-10-28T09:40:19Z, PR #48 OPEN CONFLICTING/DIRTY. Verdict FAIL (F-029 + F-030 MAJOR 3/3 terbuka, menunggu keputusan owner).",
         "phase_ref": "",
         "updated_at": "2026-12-02T09:40:00+07:00"
       },
       {
         "card_id": "c-mirofish-cron-02",
         "title": "Phase-Gate Validation V1\u2013V8 hasil lokalisasi i18n Mirofish Enterprise",
-        "status": "VALIDATED",
+        "status": "REWORK",
         "severity": "MAJOR",
         "finding_ref": "F-029,F-030,F-013",
         "assignee": "critic-subagent",
-        "notes": "CRON 2026-12-02 10:49 WIB. Phase-gate V1-V8 rerun (fresh cron context): V1 PARTIAL (parity MET 913/908, build MET, PR NOT MET), V2 CONDITIONAL, V3 PASS, V4 CONDITIONAL (vite 8.4.0 vs 8.4.1, vue-router 5.5.3 vs 5.6.0, plugin-vue 6.0.11 vs 6.1.0), V5 FAIL (chunk 632.29 kB eager glob), V6 PASS (nol regresi, hash bundle identik dari npm ci), V7 FAIL (5 dead code, 343 hardcoded/23 file, 0 CJK), V8 CONDITIONAL. Verdict FAIL, report .state/validation/audit-board-mirofish-i18n-cron/p01-audit.md. Delta vs 10:10: nol kode; drift vite 8.4.1 baru.",
+        "notes": "CRON 2026-12-02 11:25 WIB. Phase-gate V1-V8 rerun (fresh cron context): V1 PARTIAL (parity MET 913/913 root & 908/908 frontend; build MET; cakupan PR NOT MET), V2 CONDITIONAL, V3 PASS, V4 CONDITIONAL (vite 8.4.0 vs latest 8.4.1, vue-router 5.5.3 vs 5.6.0, plugin-vue 6.0.11 vs 6.1.0), V5 FAIL (chunk 632.29 kB eager glob), V6 PASS (diff frontend/backend/locales kosong; hash bundle identik), V7 FAIL (5 dead code, 343 hardcoded/23 file, CJK 0), V8 CONDITIONAL. Verdict FAIL. Delta vs 10:49: NOL (HEAD 8a5c5e1 = commit audit; Jules idle 35 hari; PR #48 tetap CONFLICTING/DIRTY). Report .state/validation/audit-board-mirofish-i18n-cron/p01-audit.md. Status VALIDATED->REWORK sesuai verdict FAIL.",
         "phase_ref": "",
         "updated_at": "2026-12-02T09:40:00+07:00"
       },
@@ -267,7 +267,7 @@
     ],
     "coordination": [],
     "created_at": "2026-10-16T15:10:40.584640+00:00",
-    "updated_at": "2026-12-02T03:52:19.418924+00:00"
+    "updated_at": "2026-12-02T04:27:32.986863+00:00"
   },
   "updated_at": "2026-12-02T09:40:00+07:00"
 }
