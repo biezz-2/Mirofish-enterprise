@@ -25,7 +25,7 @@
         "severity": "MINOR",
         "finding_ref": "F-011",
         "assignee": "JULES",
-        "notes": "CONFIRMED 2026-11-30: DocsView.vue reachable (25/30), 18 string hardcoded user-facing terverifikasi — termasuk 'Silakan pilih dokumen dari menu sebelah kiri.' (baris 181). Komponen ini masih Options API (this.$i18n). Terkirim di bundle. Bagian dari F-030.",
+        "notes": "CONFIRMED 2026-11-30: DocsView.vue reachable (25/30), 18 string hardcoded user-facing terverifikasi \u2014 termasuk 'Silakan pilih dokumen dari menu sebelah kiri.' (baris 181). Komponen ini masih Options API (this.$i18n). Terkirim di bundle. Bagian dari F-030.",
         "phase_ref": ""
       },
       {
@@ -55,7 +55,7 @@
         "severity": "MAJOR",
         "finding_ref": "F-010",
         "assignee": "JULES",
-        "notes": "PR #48 fixes 4/5 Indonesian literals: Kebarua→novelty, Viral→viral, Echo→echo, Maks Teks→maxText. \"Aktif\" badge remains hardcoded: `{{ selectedPlatforms.length }} / {{ Object.keys(platforms).length }} Aktif`. Must add locale key (e.g., common.active) and use $t(). Card IN_PROGRESS.",
+        "notes": "PR #48 fixes 4/5 Indonesian literals: Kebarua\u2192novelty, Viral\u2192viral, Echo\u2192echo, Maks Teks\u2192maxText. \"Aktif\" badge remains hardcoded: `{{ selectedPlatforms.length }} / {{ Object.keys(platforms).length }} Aktif`. Must add locale key (e.g., common.active) and use $t(). Card IN_PROGRESS.",
         "phase_ref": ""
       },
       {
@@ -105,7 +105,7 @@
         "severity": "MAJOR",
         "finding_ref": "F-007, F-008",
         "assignee": "JULES",
-        "notes": "UPDATED 2026-10-28 21:30: Step4Report.vue ~25 hardcoded English strings (Prediction Report, Sections, Elapsed, Tools, Simulation, Requirement, sections planned, content ready, Waiting for Report Agent..., section titles). Step5Interaction.vue: duplicate \"Prediction Report\"/\"Waiting for Report Agent...\" + Chinese prompt template with \"提问者\"/\"你\" (lines 742, 744). Keys exist as step4.* — use $t('step4.*') in both. Card IN_PROGRESS. CONFIRMED 2026-10-29 re-audit.",
+        "notes": "UPDATED 2026-10-28 21:30: Step4Report.vue ~25 hardcoded English strings (Prediction Report, Sections, Elapsed, Tools, Simulation, Requirement, sections planned, content ready, Waiting for Report Agent..., section titles). Step5Interaction.vue: duplicate \"Prediction Report\"/\"Waiting for Report Agent...\" + Chinese prompt template with \"\u63d0\u95ee\u8005\"/\"\u4f60\" (lines 742, 744). Keys exist as step4.* \u2014 use $t('step4.*') in both. Card IN_PROGRESS. CONFIRMED 2026-10-29 re-audit.",
         "phase_ref": ""
       },
       {
@@ -125,18 +125,18 @@
         "severity": null,
         "finding_ref": "F-001,F-003,F-008",
         "assignee": "HERMES",
-        "notes": "VALIDATED 2026-12-02 09:35 WIB. Re-verifikasi delta: git fetch 0/0 behind/ahead, working tree bersih, nol commit source sejak 88cb87f (2026-11-30). Parity 913/913/913 root, 908/908/908 frontend; reachable 25/30; hardcoded 343 di 23 file (CJK 0). Build DIJALANKAN ULANG: exit 0, 186 modul, 632.29 kB / 190.78 kB gzip; dist 617.5 kB dihapus. Verdict FAIL: F-029 (MAJOR 3/3 escalated) + F-030 (MAJOR) tetap terbuka; Jules idle 35 hari. Baru: PR #48 mergeable CONFLICTING (F-031 naik).",
+        "notes": "VALIDATED 2026-12-02 10:10 WIB. Re-verifikasi delta: git fetch 0/0 behind/ahead (HEAD 9caf042), working tree bersih, nol commit source sejak 88cb87f (2026-11-30). Parity 913/913/913 root, 908/908/908 frontend; reachable 25/30; hardcoded 343 di 23 file (CJK 0). Build DIJALANKAN ULANG: exit 0, 186 modul, 632.29 kB / 190.78 kB gzip (hash index-XPU72gSc.js identik); dist 1.8 MB dihapus. Verdict FAIL: F-029 (MAJOR 3/3 escalated) + F-030 (MAJOR) tetap terbuka; Jules idle 35 hari; PR #48 CONFLICTING/DIRTY. Delta vs run 09:35: nol.",
         "phase_ref": "",
         "updated_at": "2026-12-02T09:40:00+07:00"
       },
       {
         "card_id": "c-mirofish-cron-02",
-        "title": "Phase-Gate Validation V1–V8 hasil lokalisasi i18n Mirofish Enterprise",
+        "title": "Phase-Gate Validation V1\u2013V8 hasil lokalisasi i18n Mirofish Enterprise",
         "status": "VALIDATED",
         "severity": "MAJOR",
         "finding_ref": "F-029,F-030,F-013",
         "assignee": "critic-subagent",
-        "notes": "CRON 2026-12-02 09:35 WIB. Phase-gate V1-V8 rerun: V1 PARTIAL (parity MET, build MET, PR NOT MET), V2 CONDITIONAL, V3 PASS, V4 CONDITIONAL (plugin-vue 6.1.0, vue-router 5.6.0 drift), V5 FAIL (chunk 632.29 kB eager glob), V6 PASS (nol regresi), V7 FAIL (5 dead code, 343 hardcoded), V8 CONDITIONAL. Verdict FAIL, report di .state/validation/audit-board-mirofish-i18n-cron/p01-audit.md.",
+        "notes": "CRON 2026-12-02 10:10 WIB. Phase-gate V1-V8 rerun (fresh cron context): V1 PARTIAL (parity MET 913/908, build MET, PR NOT MET), V2 CONDITIONAL, V3 PASS, V4 CONDITIONAL (plugin-vue 6.1.0, vue-router 5.6.0 drift; doc vite/vue-i18n dibaca run ini), V5 FAIL (chunk 632.29 kB eager glob), V6 PASS (nol regresi, hash bundle identik), V7 FAIL (5 dead code, 343 hardcoded di 23 file, 0 CJK), V8 CONDITIONAL. Verdict FAIL, report .state/validation/audit-board-mirofish-i18n-cron/p01-audit.md. Delta vs 09:35: nol.",
         "phase_ref": "",
         "updated_at": "2026-12-02T09:40:00+07:00"
       },
@@ -177,7 +177,7 @@
         "severity": "MAJOR",
         "finding_ref": "F-029",
         "assignee": "JULES",
-        "notes": "views/Process.vue, components/PlatformChooser.vue, HealthCards.vue, Step0DeepResearch.vue, JobRecoveryTable.vue tidak diimpor. Router memakai MainView.vue untuk /process/:projectId. Hapus, atau sambungkan bila memang dibutuhkan. ESCALATED 2026-11-30 cycle 3/3 — tidak ada remediasi; perlu keputusan owner: hapus atau sambungkan. UPDATE 2026-12-02 09:35: keputusan makin mendesak — PR #48 kini CONFLICTING, jadi jalur dead-code + i18n lewat PR itu sudah tertutup.",
+        "notes": "views/Process.vue, components/PlatformChooser.vue, HealthCards.vue, Step0DeepResearch.vue, JobRecoveryTable.vue tidak diimpor. Router memakai MainView.vue untuk /process/:projectId. Hapus, atau sambungkan bila memang dibutuhkan. ESCALATED 2026-11-30 cycle 3/3 \u2014 tidak ada remediasi; perlu keputusan owner: hapus atau sambungkan. UPDATE 2026-12-02 09:35: keputusan makin mendesak \u2014 PR #48 kini CONFLICTING, jadi jalur dead-code + i18n lewat PR itu sudah tertutup.",
         "phase_ref": "",
         "updated_at": "2026-12-02T09:40:00+07:00"
       },
@@ -188,7 +188,7 @@
         "severity": "MAJOR",
         "finding_ref": "F-030",
         "assignee": "JULES",
-        "notes": "REWORK: Ekstrak string user-facing hardcoded di komponen live - Step3Simulation.vue:333 \"Waiting for agent actions...\", Step4Report.vue:11 + Step5Interaction.vue (Prediction Report), dashboard/Panel1CalibrationMatrix.vue:233-236 \"500/1,000/2,000/5,000 agen\", Panel3SwarmConsole.vue:249-267 \"Agen Swarm Aktif (OASIS)\"/\"Persona\"/\"Total Aksi\", Panel7SystemHealth.vue:125-130 & 414. Bukti: string ditemukan di bundle dist. ESCALATED 2026-11-30 cycle 3/3. Scope sebenarnya 290 string / 23 komponen (bukan 6-7), mencakup 8 panel dashboard + DocsView + DashboardView.",
+        "notes": "REWORK: Ekstrak string user-facing hardcoded di komponen live. Re-hitung 2026-12-02 10:10 WIB (pinned rule, i18n_strings.py): 343 string di 23 komponen reachable, CJK 0. Teratas: Panel4WebhookManager 40, Panel1CalibrationMatrix 37, Panel6AuditSecurity 37, Panel2GraphExplorer 34, Panel3SwarmConsole 22, DocsView 21. Terkirim di bundle: Prediction Report x2, GENERATED ENTITY TYPES x1, Agen Swarm Aktif x1, Silakan pilih dokumen x1, Waiting for Report Agent x2, Daftar Langganan Webhook Aktif x1, Checkpoints WAL: Aktif x1. ESCALATED cycle 3/3 \u2014 butuh keputusan scope owner.",
         "phase_ref": ""
       },
       {
@@ -218,7 +218,7 @@
         "severity": "MINOR",
         "finding_ref": "F-039",
         "assignee": "JULES",
-        "notes": "Drift 2026-12-02 08:28: vue-router 5.5.3 vs latest 5.6.0; @vitejs/plugin-vue 6.0.11 vs latest 6.1.0 (baru). vue 3.5.46, vue-i18n 11.4.24, vite 8.4.0 sudah latest. Dependabot aktif - jangan intervensi manual. Re-cek 2026-12-02 09:35: masih 6.0.11 / 5.6.0, belum ada PR dependabot masuk.",
+        "notes": "Drift re-cek 2026-12-02 10:10 WIB: vue-router 5.5.3 vs latest 5.6.0; @vitejs/plugin-vue 6.0.11 vs latest 6.1.0. vue 3.5.46, vue-i18n 11.4.24, vite 8.4.0 sudah latest. Dependabot aktif - jangan intervensi manual.",
         "phase_ref": "",
         "updated_at": "2026-12-02T09:40:00+07:00"
       },
@@ -246,7 +246,7 @@
       },
       {
         "card_id": "c-mirofish-cron-24",
-        "title": "FIX: npm ci before audit build — node_modules stale vs lock (vue-router 5.5.1 vs 5.5.3)",
+        "title": "FIX: npm ci before audit build \u2014 node_modules stale vs lock (vue-router 5.5.1 vs 5.5.3)",
         "status": "BACKLOG",
         "severity": "MINOR",
         "finding_ref": "F-042",
@@ -267,7 +267,7 @@
     ],
     "coordination": [],
     "created_at": "2026-10-16T15:10:40.584640+00:00",
-    "updated_at": "2026-12-02T09:40:00+07:00"
+    "updated_at": "2026-12-02T03:16:46.333124+00:00"
   },
   "updated_at": "2026-12-02T09:40:00+07:00"
 }
