@@ -1,19 +1,31 @@
 {
   "crons": [
     {
-      "job": "audit-mirofish-i18n",
-      "board_id": "audit-board-mirofish-i18n-cron",
-      "schedule": "existing Hermes cron job (pre-registered by owner; cron runs cannot create jobs)",
-      "checks": [
-        "jules session state",
-        "locale parity zh/en/id",
-        "hardcoded CJK scan",
-        "local vite build",
-        "phase-gate V1-V8"
+      "job": "audit:mirofish-i18n",
+      "trigger": "cron manual run",
+      "schedule": "2026-12-03 09:48 WIB (UTC+07:00)",
+      "verdict": "FAIL",
+      "findings": [
+        "F-029 MAJOR: 5 dead code components, 3/3 rework cycles escalated",
+        "F-030 MAJOR: 343 hardcoded strings in 23 reachable components, CJK 0",
+        "F-036 MINOR: frontend/locales/ dead tree",
+        "F-031 MINOR: PR #48 draft, idle 36d, mergeable UNKNOWN",
+        "F-013 MINOR: eager locale glob chunk 632.29 kB",
+        "F-034 MINOR: ineffective dynamic import pendingUpload.js",
+        "F-039 MINOR: vue-i18n 11.4.25 / vue-router 5.6.1 / vite 8.4.1 / plugin-vue 6.1.1 drift"
       ],
-      "last_run": "2026-12-03T08:02:00+07:00",
-      "last_verdict": "FAIL",
-      "registered_at": "2026-11-28T14:05:00+07:00"
+      "report_path": ".state/validation/audit-board-mirofish-i18n-cron/p01-audit.md",
+      "run_time": "2026-12-03 09:48 WIB (UTC+07:00)",
+      "jules_status": "stable",
+      "jules_last_activity": "2026-10-28T09:40:19.353380Z",
+      "commit_behind_ahead": "0 behind, 0 ahead",
+      "key_parity_root": "913/913/913",
+      "key_parity_frontend": "908/908/908",
+      "hardcoded_total": 343,
+      "hardcoded_cjk": 0,
+      "build_exit_code": 0,
+      "dist_size_kb": 632.29,
+      "delta": "nol vs run 09:09"
     }
   ]
 }
