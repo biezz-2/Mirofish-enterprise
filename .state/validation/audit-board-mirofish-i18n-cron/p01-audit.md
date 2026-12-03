@@ -1,22 +1,22 @@
-# Validation Report — Mirofish Enterprise i18n Audit (p01) — run 2026-12-03 09:48 WIB
+# Validation Report — Mirofish Enterprise i18n Audit (p01) — run 2026-12-03 10:22 WIB
 
 - Reviewer context: independent cron session (fresh context; no code written in this run). Code under audit written by Jules session 3767768341149407718.
 - Jules `3767768341149407718`: status **`stable`**, lastActivity `sessionCompleted` @ `2026-10-28T09:40:19.353380Z`, lastAgentMessage @ `2026-10-15T11:04:39.788410Z` (agen minta izin re-attempt; nol kerja baru) → **36 hari idle**.
-- PR #48: `OPEN`, `isDraft: true`, head `fix-i18n-process-platform-3767768341149407718`, `updatedAt 2026-10-28T09:40:40Z`, `mergeable: UNKNOWN` (GitHub belum hitung ulang; sebelumnya `CONFLICTING`) — tidak berubah.
-- Repo `/home/biezz/Mirofish-enterprise`: HEAD `8771094` (commit audit 2026-12-03 09:09). `git fetch origin --prune` → **0 behind / 0 ahead**; worktree bersih.
-- **Delta run ini: NOL** pada kode sumber, locale, lockfile, Jules, dan PR. Jarak 39 menit dari run 09:09. Satu-satunya perubahan = state audit.
+- PR #48: `OPEN`, `isDraft: true`, head `fix-i18n-process-platform-3767768341149407718`, `updatedAt 2026-10-28T09:40:40Z`, `mergeable: CONFLICTING`, `mergeStateStatus: DIRTY` — tidak berubah.
+- Repo `/home/biezz/Mirofish-enterprise`: HEAD `d4fefc7` (commit audit 2026-12-03 09:48). `git fetch origin` → **0 behind / 0 ahead**; worktree bersih.
+- **Delta run ini: NOL** pada kode sumber, locale, lockfile, Jules, dan PR. Jarak 34 menit dari run 09:48. Satu-satunya perubahan = state audit.
 
 ## Checklist
 
 ### V1 — Spec completeness
 - Parity root `locales/{en,zh,id}.json`: **MET** — 913/913/913 leaf key, set identik (en-only/zh-only/id-only kosong).
 - Parity `frontend/locales/{en,zh,id}.json`: **MET** — 908/908/908, set identik.
-- JSON valid: **MET**. Build lulus: **MET** (exit 0, run ini).
-- Cakupan hasil kerja PR: **NOT MET** — PR #48 draft, idle 36 hari.
+- JSON valid: **MET**. Build lulus: **MET** (exit 0, run ini, 1.77 s).
+- Cakupan hasil kerja PR: **NOT MET** — PR #48 draft + CONFLICTING, idle 36 hari, nol commit baru.
 - V1: **PARTIAL**.
 
 ### V2 — Logic correctness
-- Tidak ada perubahan logika (commit source terakhir `7656095`, 2026-12-01, di luar i18n).
+- Tidak ada perubahan logika (commit source terakhir `7656095`, 2026-12-01, di luar i18n; HEAD hanya commit audit).
 - Build 186 modul tanpa error → tidak ada import/sintaks rusak; hash bundle identik.
 - Tidak ada test suite di `frontend/`; key parity tidak dikunci test.
 - V2: **CONDITIONAL** — perilaku terverifikasi, cakupan i18n belum lengkap (F-030).
@@ -25,19 +25,20 @@
 - Nol kode baru. 5 sink `v-html` ter-escape; locale dari `localStorage` divalidasi terhadap daftar pesan. Tidak ada secret baru di tree.
 - V3: **PASS**.
 
-### V4 — Standards (live check)
-- Registry npm (`registry.npmjs.org`, 2026-12-03): `vue` 3.5.46 = latest; `vue-i18n` latest 11.4.25 vs terpasang 11.4.24; `vue-router` latest 5.6.1 vs 5.5.3; `vite` latest 8.4.1 vs 8.4.0; `@vitejs/plugin-vue` latest 6.1.1 vs 6.0.11. Semua rilis 2026-12-02; tidak berubah sejak run 09:09.
-- Dokumen rujukan: https://vite.dev/guide/migration (Vite 8) — tidak ada entry breaking baru; https://vue-i18n.intlify.dev/guide/advanced/lazy (v11) tetap rujukan anti-pola eager `import.meta.glob` (F-013).
+### V4 — Standards (live check, run ini)
+- Registry npm (2026-12-03, `.state/tools/npm_latest.py`): `vue` 3.5.46 = latest; `vue-i18n` latest 11.4.25 vs terpasang 11.4.24; `vue-router` latest 5.6.1 vs 5.5.3; `vite` latest 8.4.1 vs 8.4.0; `@vitejs/plugin-vue` latest 6.1.1 vs 6.0.11. Tidak berubah sejak run 09:48.
+- Dokumen diambil ulang run ini: https://vue-i18n.intlify.dev/guide/advanced/lazy.html (Vue I18n v11 Guide, "Lazy loading") — menyatakan eksplisit *"Loading all of your localization files at once is overkill and unnecessary"* dan meresepkan `await import('./locales/${locale}.json')` + `i18n.global.setLocaleMessage`. Mengonfirmasi F-013 tetap valid.
+- Koreksi catatan: card `c-mirofish-cron-14` menyebut "Legacy `new VueI18n()`" — kode aktual `frontend/src/i18n/index.js:1,28-29` sudah `createI18n({ legacy: false })`; masalah murni `import.meta.glob(..., { eager: true })` di baris 4, bukan legacy API.
 - V4: **CONDITIONAL** — 4 paket di belakang; diserahkan ke Dependabot.
 
 ### V5 — Performance
-- Chunk utama `index-XPU72gSc.js` 632.29 kB / 190.78 kB gzip (>500 kB), akar `import.meta.glob(..., {eager:true})` memuat 3 kamus saat startup (F-013). Identik.
-- `INEFFECTIVE_DYNAMIC_IMPORT` `store/pendingUpload.js` (F-034) masih muncul.
+- Chunk utama `index-XPU72gSc.js` 632.29 kB / 190.78 kB gzip (>500 kB) — hash identik run sebelumnya, jadi eager load 3 kamus saat startup (F-013) tidak berubah.
+- `INEFFECTIVE_DYNAMIC_IMPORT` `store/pendingUpload.js` (F-034) masih muncul di output build.
 - V5: **FAIL** (stabil, tidak memburuk).
 
 ### V6 — Regression
-- Pembanding run 09:09: parity 913/913/913 & 908/908/908, reachable 25/30, dead 5, hardcoded 343/23 file (CJK 0), unreferenced 464/913, bundle `index-XPU72gSc.js` 632.29 kB — **identik**.
-- Build ulang (node_modules ada) 1.97 s, hash sama → nol regresi.
+- Pembanding run 09:48: parity 913/913/913 & 908/908/908, reachable 25/30, dead 5, hardcoded 343/23 file (CJK 0), unreferenced 464/913, bundle `index-XPU72gSc.js` 632.29 kB — **identik**.
+- Build ulang run ini 1.77 s, hash sama → nol regresi.
 - V6: **PASS**.
 
 ### V7 — Code quality
@@ -47,23 +48,24 @@
 - V7: **FAIL**.
 
 ### V8 — Handoff & docs
-- Laporan run 09:09 diarsipkan ke `p01-audit-2026-12-03-0909.md`; laporan ini di `p01-audit.md`.
-- Board `audit-board-mirofish-i18n-cron` diperbarui dan disinkronkan ke empat salinan (`.state/board/`, `.state/boards/`, repo `.state/board/`, repo `.state/boards/`). `.state/session-log.md` di-append; commit + push `[skip ci]`.
+- Laporan run 09:48 diarsipkan ke `p01-audit-20261203-0948.md`; laporan ini di `p01-audit.md`.
+- Board `audit-board-mirofish-i18n-cron` diperbarui; `.state/session-log.md` di-append; commit + push `[skip ci]`.
 - V8: **CONDITIONAL** — menunggu keputusan owner atas F-029/F-030/F-031.
 
 ## Findings
 - **[F-029] (MAJOR, OPEN — escalated 3/3)** 5 komponen dead code; perlu keputusan owner: hapus atau sambungkan.
 - **[F-030] (MAJOR, OPEN — escalated 3/3)** 343 string hardcoded di 23 komponen reachable; perlu penetapan scope owner.
-- **[F-031] (MINOR, OPEN)** PR #48 draft 36 hari, `mergeable` kini `UNKNOWN` (sebelumnya `CONFLICTING`); tutup PR, kerjakan branch baru dari `main`.
+- **[F-031] (MINOR, OPEN)** PR #48 draft 36 hari, `mergeable: CONFLICTING` / `mergeStateStatus: DIRTY`; tutup PR, kerjakan branch baru dari `main`.
 - **[F-012] (MINOR, OPEN)** `languages.json` 8 bahasa vs 3 file locale.
 - **[F-013] (MINOR, OPEN)** Eager locale glob → 632 kB chunk.
 - **[F-034] (MINOR, OPEN)** `INEFFECTIVE_DYNAMIC_IMPORT` `store/pendingUpload.js`.
 - **[F-035] (MINOR, OPEN)** `__dirname` di `vite.config.js:10`.
 - **[F-036] (MINOR, OPEN)** `frontend/locales/` dead tree.
 - **[F-039] (MINOR, OPEN — drift)** `vue-i18n 11.4.24→11.4.25`, `vue-router 5.5.3→5.6.1`, `vite 8.4.0→8.4.1`, `@vitejs/plugin-vue 6.0.11→6.1.1`. Serahkan Dependabot.
+- **[F-044] (MINOR, NEW)** Catatan card `c-mirofish-cron-14` keliru menyebut legacy `new VueI18n()`; kode sudah `createI18n({legacy:false})`. Perbaiki teks card agar reworker tidak salah sasaran.
 
 ## Decision
-**FAIL** — run 09:48 nol delta pada kode/locale/lock/Jules/PR (39 menit dari run 09:09). Tree sehat (build exit 0, hash bundle sama), tetapi cakupan i18n tidak bertambah dan tidak ada pihak yang mengerjakannya (Jules idle 36 hari, PR #48 draft). Tidak ada siklus rework baru: F-029/F-030 sudah 3/3 dan menunggu keputusan owner.
+**FAIL** — nol delta pada kode/locale/lock/Jules/PR (34 menit dari run 09:48). Tree sehat (build exit 0, hash bundle sama), tetapi cakupan i18n tidak bertambah dan tidak ada pihak yang mengerjakannya (Jules idle 36 hari, PR #48 CONFLICTING). Tidak ada siklus rework baru: F-029/F-030 sudah 3/3 dan menunggu keputusan owner.
 
 Syarat PASS tetap sama:
 1. **F-029** — hapus 5 komponen dead code.
@@ -73,9 +75,9 @@ Syarat PASS tetap sama:
 5. **F-035** — `import.meta.dirname`; F-039 sisanya Dependabot.
 
 ## Kepatuhan server lokal & storage
-- Audit/test/build lokal di `/home/biezz`, tanpa GitHub Actions; commit `[skip ci]`; `dist/` dihapus setelah verifikasi.
+- Audit/test/build lokal di `/home/biezz`, tanpa GitHub Actions; commit `[skip ci]`; `dist/` dihapus setelah verifikasi (`shutil.rmtree`, terverifikasi `dist exists: False`).
 
 ## Artifacts
 - Script pinned: `.state/tools/{i18n_verify.py,i18n_strings.py,i18n_keyusage.py,i18n_shipped.py,npm_latest.py,npm_dates.js}`.
 - Aturan hitung hardcoded (pinned): hanya blok `<template>`, BFS dari `src/main.js`, teks ≥2 huruf setelah `{{ }}`/`$t()` dibuang, atribut `placeholder|title|label|alt|aria-label`, komentar/`<style>` dikecualikan. Counter longgar (`i18n_verify.py` inline: 7531 / 108 CJK) = noise. Pinned count: **343** user-facing | **0 CJK** di 23 file.
-- Build run ini: `npm run build` → exit 0, 1.97 s, 186 modul, `dist/assets/index-XPU72gSc.js` 632.29 kB / 190.78 kB gzip, CSS `index-BM9WIpGv.css` 165.58 kB; dist dihapus.
+- Build run ini: `npm run build` → exit 0, 1.77 s, 186 modul, `dist/assets/index-XPU72gSc.js` 632.29 kB / 190.78 kB gzip, CSS `index-BM9WIpGv.css` 165.58 kB; dist dihapus.

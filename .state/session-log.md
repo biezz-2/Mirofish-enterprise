@@ -1448,3 +1448,12 @@ Verdict: FAIL. F-029 MAJOR (5 dead code, 3/3 rework cycles, escalated). F-030 MA
 - Build lokal: exit 0, 1.97s, 186 modul, index-XPU72gSc.js 632.29 kB / 190.78 kB gzip (sama), CSS 165.58 kB; dist dihapus.
 - Verdict: FAIL (V1 PARTIAL, V2 CONDITIONAL, V3 PASS, V4 CONDITIONAL, V5 FAIL, V6 PASS, V7 FAIL, V8 CONDITIONAL). F-029/F-030 tetap 3/3 menunggu keputusan owner.
 - Report: .state/validation/audit-board-mirofish-i18n-cron/p01-audit.md (run 09:09 diarsipkan ke p01-audit-2026-12-03-0909.md).
+
+## 2026-12-03 10:22 WIB — audit i18n cron (FAIL, delta nol)
+- Jules 3767768341149407718: stable, sessionCompleted 2026-10-28T09:40:19Z, idle 36 hari; PR #48 OPEN draft CONFLICTING/DIRTY.
+- git fetch: 0/0, HEAD d4fefc7, worktree bersih. Delta nol vs run 09:48.
+- Parity 913/913/913 root, 908/908/908 frontend; reachable 25/30, dead 5; hardcoded 343/23 file CJK 0.
+- Build lokal npm run build exit 0, 1.77s, 186 modul, index-XPU72gSc.js 632.29 kB (hash identik); dist dihapus.
+- V1 PARTIAL, V2 CONDITIONAL, V3 PASS, V4 CONDITIONAL, V5 FAIL, V6 PASS, V7 FAIL, V8 CONDITIONAL => FAIL.
+- F-044 baru: card c-mirofish-cron-14 keliru sebut legacy VueI18n; kode sudah createI18n({legacy:false}).
+- Report: .state/validation/audit-board-mirofish-i18n-cron/p01-audit.md (09:48 diarsipkan).

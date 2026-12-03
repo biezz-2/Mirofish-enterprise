@@ -15,8 +15,9 @@
         "severity": "MINOR",
         "finding_ref": "F-013",
         "assignee": "JULES",
-        "notes": "NEW 2026-10-28 21:30: Legacy new VueI18n() with import.meta.glob(eager: true) loads all 3 locales at startup. Vite chunk warning >500KB (760KB JS, 236KB gzip). Migrate to useI18n() composable with dynamic locale loading (Vue I18n v11 best practice). Card BACKLOG.",
-        "phase_ref": ""
+        "notes": "NEW 2026-10-28 21:30: Legacy new VueI18n() with import.meta.glob(eager: true) loads all 3 locales at startup. Vite chunk warning >500KB (760KB JS, 236KB gzip). Migrate to useI18n() composable with dynamic locale loading (Vue I18n v11 best practice). Card BACKLOG. KOREKSI 2026-12-03 10:22 WIB (F-044): kode aktual sudah createI18n({legacy:false}) di frontend/src/i18n/index.js:28-29; masalahnya hanya import.meta.glob(...,{eager:true}) di baris 4. Bukan legacy API.",
+        "phase_ref": "",
+        "updated_at": "2026-12-03T10:22:00+07:00"
       },
       {
         "card_id": "c-mirofish-cron-09",
@@ -125,9 +126,9 @@
         "severity": null,
         "finding_ref": "F-001,F-003,F-008",
         "assignee": "HERMES",
-        "notes": "VALIDATED 2026-12-03 09:48 WIB. Delta: git fetch 0/0 (HEAD 8771094, commit source terakhir 7656095 2026-12-01), tree bersih selain .state. Parity 913/913/913 root, 908/908/908 frontend; reachable 25/30; dead 5; hardcoded 343 di 23 file (CJK 0); unreferenced 464/913. Build lokal: npm run build, exit 0, 1.97s, 186 modul, 632.29 kB / 190.78 kB gzip, hash index-XPU72gSc.js identik; dist dihapus. Npm drift tidak berubah (vue-i18n 11.4.25, vue-router 5.6.1, vite 8.4.1, plugin-vue 6.1.1). Jules stable/sessionCompleted 2026-10-28T09:40:19Z (idle 36 hari). PR #48 OPEN draft, mergeable UNKNOWN. Verdict FAIL.",
+        "notes": "VALIDATED 2026-12-03 10:22 WIB. Delta: git fetch 0/0 (HEAD d4fefc7 = commit audit 09:48, commit source terakhir 7656095 2026-12-01), worktree bersih. Parity 913/913/913 root, 908/908/908 frontend; reachable 25/30; dead 5; hardcoded 343 di 23 file (CJK 0); unreferenced 464/913. Build lokal: npm run build, exit 0, 1.77s, 186 modul, 632.29 kB / 190.78 kB gzip, hash index-XPU72gSc.js identik; dist dihapus. Npm drift tidak berubah (vue-i18n 11.4.25, vue-router 5.6.1, vite 8.4.1, plugin-vue 6.1.1). Jules stable/sessionCompleted 2026-10-28T09:40:19Z (idle 36 hari). PR #48 OPEN draft, mergeable CONFLICTING / mergeStateStatus DIRTY. Verdict FAIL.",
         "phase_ref": "",
-        "updated_at": "2026-12-03T09:48:00+07:00"
+        "updated_at": "2026-12-03T10:22:00+07:00"
       },
       {
         "card_id": "c-mirofish-cron-02",
@@ -136,9 +137,9 @@
         "severity": "MAJOR",
         "finding_ref": "F-029,F-030,F-013",
         "assignee": "critic-subagent",
-        "notes": "CRON 2026-12-03 09:48 WIB. Phase-gate V1-V8 rerun (fresh cron context, 39 menit setelah run 09:09): delta NOL. V1 PARTIAL (parity MET 913/913 root & 908/908 frontend; build MET; cakupan PR NOT MET), V2 CONDITIONAL, V3 PASS, V4 CONDITIONAL (drift 4 paket, tanpa breaking baru), V5 FAIL (chunk 632.29 kB eager glob), V6 PASS (hash bundle identik), V7 FAIL (5 dead code, 343 hardcoded/23 file, CJK 0), V8 CONDITIONAL. Verdict FAIL. Report .state/validation/audit-board-mirofish-i18n-cron/p01-audit.md (run 09:09 diarsipkan). Status tetap REWORK.",
+        "notes": "CRON 2026-12-03 10:22 WIB. Phase-gate V1-V8 rerun (fresh cron context, 34 menit setelah run 09:48): delta NOL. V1 PARTIAL (parity MET 913/913 root & 908/908 frontend; build MET; cakupan PR NOT MET), V2 CONDITIONAL, V3 PASS, V4 CONDITIONAL (drift 4 paket, doc Vue I18n v11 lazy-loading dicek ulang run ini), V5 FAIL (chunk 632.29 kB eager glob), V6 PASS (hash bundle identik), V7 FAIL (5 dead code, 343 hardcoded/23 file, CJK 0), V8 CONDITIONAL. Verdict FAIL. Report .state/validation/audit-board-mirofish-i18n-cron/p01-audit.md (run 09:48 diarsipkan sebagai p01-audit-20261203-0948.md). Status tetap REWORK.",
         "phase_ref": "",
-        "updated_at": "2026-12-03T09:48:00+07:00"
+        "updated_at": "2026-12-03T10:22:00+07:00"
       },
       {
         "card_id": "c-mirofish-cron-07",
@@ -268,7 +269,7 @@
     ],
     "coordination": [],
     "created_at": "2026-10-16T15:10:40.584640+00:00",
-    "updated_at": "2026-12-03T09:48:00+07:00"
+    "updated_at": "2026-12-03T10:22:00+07:00"
   },
-  "updated_at": "2026-12-03T09:48:00+07:00"
+  "updated_at": "2026-12-03T10:22:00+07:00"
 }
