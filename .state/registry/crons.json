@@ -4,9 +4,15 @@
       "job": "audit-mirofish-i18n",
       "board_id": "audit-board-mirofish-i18n-cron",
       "schedule": "existing Hermes cron job (pre-registered by owner; cron runs cannot create jobs)",
-      "checks": ["jules session state", "locale parity zh/en/id", "hardcoded CJK scan", "local vite build"],
-      "last_run": "2026-11-28T14:05:00+07:00",
-      "last_verdict": "CONDITIONAL",
+      "checks": [
+        "jules session state",
+        "locale parity zh/en/id",
+        "hardcoded CJK scan",
+        "local vite build",
+        "phase-gate V1-V8"
+      ],
+      "last_run": "2026-12-03T08:02:00+07:00",
+      "last_verdict": "FAIL",
       "registered_at": "2026-11-28T14:05:00+07:00"
     }
   ]
