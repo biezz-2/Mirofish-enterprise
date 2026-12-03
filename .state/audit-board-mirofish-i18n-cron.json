@@ -225,7 +225,7 @@
     "severity": "MAJOR",
     "finding_ref": "F-001",
     "assignee": "critic-subagent",
-    "notes": "Verdict: CONDITIONAL @ 2026-11-09 21:44 WIB (cron re-check). Jules 3767768341149407718 stable (PR #48 open). Paritas kamus 905 leaf keys 100% zh/en/id. Vite build PASS in 6.70s. F-001 & F-002 MAJOR open (PR #48 pending review/merge). F-006 BLOCKER (namespace process.*/platform.* missing di locales main, git orphaned root). Report: .state/validation/audit-board-mirofish-i18n-cron/p01-audit.md.\n2026-11-30 08:38 cron: verdict FAIL (F-029, F-030 MAJOR open, rework 3/3 habis) -> escalated ke owner. Parity 917/917/917, build exit 0 (629.12 kB), HEAD 88cb87f clean. Laporan: .state/validation/audit-board-mirofish-i18n-cron/p01-audit.md",
+    "notes": "Verdict: CONDITIONAL @ 2026-12-03 13:27 WIB (cron re-check). Jules 3767768341149407718 stable (PR #48 open). Paritas kamus 913/913/913 root & 908/908/908 frontend (100%). Vite build PASS in 1.96s. F-001 & F-002 MAJOR open (PR #48 pending review/merge). F-006 BLOCKER (namespace process.*/platform.* missing di locales main). 343 string hardcoded di 23 komponen (F-030). Tidak ada siklus rework baru: F-029/F-030 sudah 3/3 dan menunggu keputusan owner. Report: .state/validation/audit-board-mirofish-i18n-cron/p01-audit.md. Setiap commit/push ke Git WAJIB menyertakan [skip ci]. `dist/` dihapus setelah verifikasi.",
     "phase_ref": ""
    },
    {
