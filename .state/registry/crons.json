@@ -26,6 +26,27 @@
       "build_exit_code": 0,
       "dist_size_kb": 632.29,
       "delta": "nol vs run 09:09"
+    },
+    {
+      "job": "audit:mirofish-i18n",
+      "trigger": "cron manual run",
+      "schedule": "2026-12-04 09:46:40+07:00",
+      "verdict": "FAIL",
+      "findings": [
+        "F-001 MAJOR: 343 hardcoded strings unchanged; F-003 MAJOR: 6 root-only key absent; F-016 MINOR: languages.json 8 lang but 3 files; PR #48 draft mergeable CONFLICTING"
+      ],
+      "report_path": ".state/validation/audit-board-mirofish-i18n-cron/p01-audit.md",
+      "run_time": "2026-12-04 09:46:40+07:00",
+      "jules_status": "stable",
+      "jules_last_activity": "2026-10-28T09:40:19.353380Z",
+      "commit_behind_ahead": "0 behind, 0 ahead",
+      "key_parity_root": "913/913/913",
+      "key_parity_frontend": "908/908/908",
+      "hardcoded_total": 343,
+      "hardcoded_cjk": 0,
+      "build_exit_code": 0,
+      "dist_size_kb": 632.29,
+      "delta": "nol vs run 09:08"
     }
   ]
 }
