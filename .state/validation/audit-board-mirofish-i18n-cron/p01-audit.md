@@ -4,7 +4,7 @@
 - Repository: https://github.com/biezz-2/Mirofish-enterprise
 - Audited checkout: /home/biezz/Mirofish-enterprise (local server; no GitHub Actions used)
 - Source commit: `3387612` (origin/main; `git fetch` then `git rev-list --count HEAD..origin/main` = 0, `origin/main..HEAD` = 0)
-- Tree hash: `18a67dba4c8df9b16f6a2b3a436f749768ae6a7b` — identik dengan run 07:57 WIB
+- Tree hash: `18a67dba4c8df9b16f6a2b3a436f749768ae6a7b` — identik dengan run 07:57 WIB. Catatan: tree hash ikut berubah saat commit `.state/` audit, jadi perbandingan run berikutnya pakai `git rev-parse HEAD:frontend HEAD:locales` (bukan tree root).
 - Verdict: **FAIL**
 
 ## Session status
