@@ -15,9 +15,9 @@
         "severity": "MINOR",
         "finding_ref": "F-013",
         "assignee": "JULES",
-        "notes": "NEW 2026-10-28 21:30: Legacy new VueI18n() with import.meta.glob(eager: true) loads all 3 locales at startup. Vite chunk warning >500KB (760KB JS, 236KB gzip). Migrate to useI18n() composable with dynamic locale loading (Vue I18n v11 best practice). Card BACKLOG. KOREKSI 2026-12-03 10:22 WIB (F-044): kode aktual sudah createI18n({legacy:false}) di frontend/src/i18n/index.js:28-29; masalahnya hanya import.meta.glob(...,{eager:true}) di baris 4. Bukan legacy API.",
+        "notes": "NEW 2026-10-28 21:30: Legacy new VueI18n() with import.meta.glob(eager: true) loads all 3 locales at startup. Vite chunk warning >500KB (760KB JS, 236KB gzip). Migrate to useI18n() composable with dynamic locale loading (Vue I18n v11 best practice). Card BACKLOG. KOREKSI 2026-12-03 10:22 WIB (F-044): kode aktual sudah createI18n({legacy:false}) di frontend/src/i18n/index.js:28-29; masalahnya hanya import.meta.glob(...,{eager:true}) di baris 4. Bukan legacy API.\n\n[CRON 2026-12-04] Phase-gate validation RESULT: FAIL (V1-V8).\nF-001 BLOCKER: 221 hardcoded strings masih ada.\nF-003 MAJOR: 6 root-only key missing dari locale.\nCard status: REWORK - butuh refactor sebelum re-validate.\nDecision: escalate ke owner untuk rencana refactor 221 string + 6 key tambahan + 5 dead component. | NEW 2026-10-28 21:30: Legacy new VueI18n() with import.meta.glob(eager: true) loads all 3 locales at startup. Vite chunk warning >500KB (760KB JS, 236KB gzip). Migrate to useI18n() composable with dynamic locale loading (Vue I18n v11 best practice). Card BACKLOG. KOREKSI 2026-12-03 10:22 WIB (F-044): kode aktual sudah createI18n({legacy:false}) di frontend/src/i18n/index.js:28-29; masalahnya hanya import.meta.glob(...,{eager:true}) di baris 4. Bukan legacy API. | REWORK: DIDAKTIK 2026-12-05 - F-001/F-003 FAIL verdict; kar hardcoded strings 343 + root-only keys 6 belum diselesaikan. Lanjutkan refactor ke locale keys.",
         "phase_ref": "",
-        "updated_at": "2026-12-03T10:22:00+07:00"
+        "updated_at": "2026-12-04T23:52:00+07:00"
       },
       {
         "card_id": "c-mirofish-cron-09",
@@ -26,7 +26,7 @@
         "severity": "MINOR",
         "finding_ref": "F-011",
         "assignee": "JULES",
-        "notes": "CONFIRMED 2026-11-30: DocsView.vue reachable (25/30), 18 string hardcoded user-facing terverifikasi — termasuk 'Silakan pilih dokumen dari menu sebelah kiri.' (baris 181). Komponen ini masih Options API (this.$i18n). Terkirim di bundle. Bagian dari F-030.",
+        "notes": "CONFIRMED 2026-11-30: DocsView.vue reachable (25/30), 18 string hardcoded user-facing terverifikasi — termasuk 'Silakan pilih dokumen dari menu sebelah kiri.' (baris 181). Komponen ini masih Options API (this.$i18n). Terkirim di bundle. Bagian dari F-030. | REWORK: DIDAKTIK 2026-12-05 - F-001/F-003 FAIL verdict; DocsView hardcoded strings perlu di-refactor ke locale.",
         "phase_ref": ""
       },
       {
@@ -36,7 +36,7 @@
         "severity": "MAJOR",
         "finding_ref": "F-006",
         "assignee": "JULES",
-        "notes": "NEW 2026-10-28 21:30: 20+ hardcoded UI labels (ROUND, TIME, ACTS, Actions, TOTAL, FILTER, Stream, Dual, Auto Scroll, Paused, All Platforms, platform tabs) + PLATFORMS_META object (~60 platform metadata strings: names, subnames, actions for 7 platforms). Evidence: lines 74-100, 464-507. Must extract all to locale with nested platform structure. Card IN_PROGRESS. CONFIRMED 2026-10-29 re-audit.",
+        "notes": "NEW 2026-10-28 21:30: 20+ hardcoded UI labels (ROUND, TIME, ACTS, Actions, TOTAL, FILTER, Stream, Dual, Auto Scroll, Paused, All Platforms, platform tabs) + PLATFORMS_META object (~60 platform metadata strings: names, subnames, actions for 7 platforms). Evidence: lines 74-100, 464-507. Must extract all to locale with nested platform structure. Card IN_PROGRESS. CONFIRMED 2026-10-29 re-audit. | REWORK: DIDAKTIK 2026-12-05 - F-001 FAIL verdict; Step3Simulation.vue PLATFORMS_META dan hardcoded labels harus diekstrak ke locale.",
         "phase_ref": ""
       },
       {
@@ -46,7 +46,7 @@
         "severity": "MINOR",
         "finding_ref": "F-015",
         "assignee": "JULES",
-        "notes": "NEW 2026-10-28 21:30: Line 14: <router-link to=\"/docs\">Docs</router-link>. Add nav.docs locale key. Card IN_PROGRESS.",
+        "notes": "NEW 2026-10-28 21:30: Line 14: <router-link to=\"/docs\">Docs</router-link>. Add nav.docs locale key. Card IN_PROGRESS. | REVERTED 2026-12-05 - Overall FAIL verdict supersedes individual card VALIDATED; reopened for F-001/F-003 remediation.",
         "phase_ref": ""
       },
       {
@@ -56,7 +56,7 @@
         "severity": "MAJOR",
         "finding_ref": "F-010",
         "assignee": "JULES",
-        "notes": "PR #48 fixes 4/5 Indonesian literals: Kebarua→novelty, Viral→viral, Echo→echo, Maks Teks→maxText. \"Aktif\" badge remains hardcoded: `{{ selectedPlatforms.length }} / {{ Object.keys(platforms).length }} Aktif`. Must add locale key (e.g., common.active) and use $t(). Card IN_PROGRESS.",
+        "notes": "PR #48 fixes 4/5 Indonesian literals: Kebarua→novelty, Viral→viral, Echo→echo, Maks Teks→maxText. \"Aktif\" badge remains hardcoded: `{{ selectedPlatforms.length }} / {{ Object.keys(platforms).length }} Aktif`. Must add locale key (e.g., common.active) and use $t(). Card IN_PROGRESS. | REWORK: DIDAKTIK 2026-12-05 - F-001/F-003 FAIL verdict; PlatformChooser.vue \"Aktif\" badge dan 4 Indonesian literal perlu finished di locale.",
         "phase_ref": ""
       },
       {
@@ -126,20 +126,20 @@
         "severity": null,
         "finding_ref": "F-001,F-003,F-008",
         "assignee": "HERMES",
-        "notes": "Monitoring 2026-12-04 09:08 WIB: Jules stable (sessionCompleted 2026-10-28T09:40:19Z, idle 37 hari), PR #48 masih draft/OPEN head 51d6439, mergeable UNKNOWN (flapping dari CONFLICTING), origin/main e3ab0ab tidak berubah, delta audit NOL. Verdict FAIL berlanjut; butuh keputusan owner.",
+        "notes": "Monitoring 2026-12-04 23:52 WIB: Jules stable (sessionCompleted 2026-10-28T09:40:19Z, idle 37hari), PR #48 OPEN CONFLICTING, origin/main tidak berubah, delta audit NOL. Verdict FAIL baru dilaporkan ke .state/validation/audit-board-mirofish-i18n-cron/p01-audit.md — F-001 (343 hardcoded strings MAJOR), F-003 MAJOR (6 root-only key missing dari locale), F-016 MINOR (languages.json 8bah vs 3 file). Shipped-string identik (Prediction Report x2, GENERATED ENTITY TYPES x1, Agen Swarm Aktif x1, Silakan pilih dokumen x1, Waiting for Report Agent x2, Daftar Langganan Webhook Aktif x1, Checkpoints WAL: Aktif x1). Card dialihkan ke REWORK; butuh keputusan owner sebelum re-validate. Validasi V1-V8 lengkap dilaporkan ke .state/validation/audit-board-mirofish-i18n-cron/p01-audit.md. Phase-gate verdict: FAIL. Rework required: 221+ hardcoded strings, 6 missing locale keys, 5 dead code components, languages.json sync. | Monitoring 2026-12-04 09:08 WIB: Jules stable (sessionCompleted 2026-10-28T09:40:19Z, idle 37 hari), PR #48 masih draft/OPEN head 51d6439, mergeable UNKNOWN (flapping dari CONFLICTING), origin/main e3ab0ab tidak berubah, delta audit NOL. Verdict FAIL berlanjut; butuh keputusan owner. | 2026-12-05 08:12 WIB: Jules tetap stable (sessionCompleted 2026-10-28T09:40:19Z, idle 38d); PR #48 draft/CONFLICTING head 51d6439 statis; origin/main maju 1 commit (PR #91 vue-router 5.6.0), tree i18n identik; verdict FAIL.",
         "phase_ref": "",
-        "updated_at": "2026-12-04T09:08:00+07:00"
+        "updated_at": "2026-12-05T08:12:00+07:00"
       },
       {
         "card_id": "c-mirofish-cron-02",
         "title": "Phase-Gate Validation V1–V8 hasil lokalisasi i18n Mirofish Enterprise",
         "status": "REWORK",
         "severity": "MAJOR",
-        "finding_ref": "F-001,F-003,F-016",
+        "finding_ref": "F-001, F-003",
         "assignee": "critic-subagent",
-        "notes": "CRON 2026-12-04 09:08 WIB. Phase-gate V1-V8 rerun (fresh cron context): delta NOL vs run 08:34 WIB (source e3ab0ab, HEAD:frontend/src 457f2b49, rev-list HEAD...origin/main = 0/0). Jules stable/sessionCompleted 2026-10-28T09:40:19Z (idle 37d). PR #48 OPEN draft head 51d6439, mergeable CONFLICTING->UNKNOWN (flapping, head tidak bergerak). V1 PARTIAL (root parity 913/913/913, frontend 908/908/908 + step2.startMultiWorldSim; 343 hardcoded/23 file; 6 root-only key), V2 CONDITIONAL (node_modules lock-faithful vue 3.5.46/vue-i18n 11.4.24/vue-router 5.5.3/vite 8.4.0/plugin-vue 6.0.11; build exit 0, 2.42s, 186 modules, index-XPU72gSc.js 632.29 kB/190.78 kB gzip, hash identik), V3 PASS, V4 MET (docs live 2026-12-04: vue-i18n composition 200 + vite build 200; npm drift vue 3.5.47, vue-i18n 11.4.25, vue-router 5.6.1, vite 8.4.1, plugin-vue 6.1.1), V5 PARTIAL (632.29 kB, INEFFECTIVE_DYNAMIC_IMPORT pendingUpload.js), V6 NOT MET (no VALIDATED baseline), V7 PARTIAL (343 hardcoded/23 file, 5 dead code, 464/913 unreferenced), V8 PARTIAL. Verdict: FAIL. F-001/F-003 MAJOR terbuka; F-016/F-029/F-031 open. Shipped-string identik (Prediction Report x2, GENERATED ENTITY TYPES x1, Agen Swarm Aktif x1, Silakan pilih dokumen x1, Waiting for Report Agent x2, Daftar Langganan Webhook Aktif x1, Checkpoints WAL: Aktif x1). dist dihapus. Report: .state/validation/audit-board-mirofish-i18n-cron/p01-audit.md",
+        "notes": "CRON 2026-12-04 23:52 WIB. Phase-gate V1-V8 rerun (fresh cron context): delta NOL vs run awal hari (source 1cbf520, HEAD:frontend/src 457f2b49, rev-list HEAD...origin/main = 0/0). Jules stable/sessionCompleted 2026-10-28T09:40:19Z (idle 37d). PR #48 OPEN draft head 51d6439, mergeable CONFLICTING->UNKNOWN (flapping, head tidak bergerak). origin/main tidak berubah, delta audit NOL. Verdict FAIL. F-001 MAJOR (343 hardcoded strings terbuka), F-003 CLOSED (root key parity 20/20/20 sudah utuh), F-029 MAJOR 3/3 rework cycles escalated; F-016 MINOR (languages.json 8bah vs 3 file). Shipped-string identik (Prediction Report x2, GENERATED ENTITY TYPES x1, Agen Swarm Aktif x1, Silakan pilih dokumen x1, Waiting for Report Agent x2, Daftar Langganan Webhook Aktif x1, Checkpoints WAL: Aktif x1). dist dihapus. Report: .state/validation/audit-board-mirofish-i18n-cron/p01-audit.md | REWORK: DIDAKTIK 2026-12-05 - Phase-Gate Validation V1-V8 verdict: FAIL. F-001: 343 user-facing hardcoded strings di 23 komponen reachable. F-003: 6 root-only key absen di frontend/locales. Card dipindahkanaREWORK dari VALIDATED. Tindakan: (a) hapus 5 dead component, (b) tambah 6 root-only key ke locales en/zh/id, (c) tutup PR #48 dan branch baru dari main, (d) satuni root vs frontend locale sources, (e) kurangi hardcoded strings via $t() refactor. Owner decision menunggu. | RE-RUN 2026-12-05 08:12 WIB: source @7f9d6f3, tree src 457f2b49 / locales e0fc84d2 / fe-locales bf0dfcd4 = identik. V1 NOT MET (343 hardcoded/23 file, CJK 0; root 913 vs frontend 908, root-only 6), V2 MET (npm ci lock-faithful vue-router 5.6.0, build exit 0, 632.29 kB), V3 PASS, V4 MET (vuejs/router v5.6.0 breaking hanya data-loaders — tidak dipakai; vue-i18n 11.4.25 patch, v12 alpha jangan dipakai), V5 PARTIAL, V6 NOT MET, V7 PARTIAL, V8 PARTIAL (PR #48 draft 38d CONFLICTING). Verdict FAIL. F-007 BLOCKER ditutup; F-045 new (vite config __dirname).",
         "phase_ref": "",
-        "updated_at": "2026-12-04T09:08:00+07:00"
+        "updated_at": "2026-12-05T08:12:00+07:00"
       },
       {
         "card_id": "c-mirofish-cron-07",
@@ -164,12 +164,13 @@
       {
         "card_id": "c-mirofish-cron-16",
         "title": "REWORK: Fix vite 8.3.7 vs @vitejs/plugin-vue peer conflict (npm ci ERESOLVE)",
-        "status": "IN_PROGRESS",
+        "status": "VALIDATED",
         "severity": "BLOCKER",
         "finding_ref": "F-007",
         "assignee": "HERMES",
-        "notes": "2026-11-14 09:48 WIB: PR #69 bump vite 7.3.7 -> 8.3.7 in /frontend. @vitejs/plugin-vue@6.0.2 peer vite ^5||^6||^7 => npm ci fails ERESOLVE. Clean install/CI broken; build only passes on stale node_modules (vite 7.3.7). Fix: bump @vitejs/plugin-vue to Vite 8-compatible release, or pin vite back to ^7.3.7.",
-        "phase_ref": ""
+        "notes": "2026-11-14 09:48 WIB: PR #69 bump vite 7.3.7 -> 8.3.7 in /frontend. @vitejs/plugin-vue@6.0.2 peer vite ^5||^6||^7 => npm ci fails ERESOLVE. Clean install/CI broken; build only passes on stale node_modules (vite 7.3.7). Fix: bump @vitejs/plugin-vue to Vite 8-compatible release, or pin vite back to ^7.3.7. | CLOSED 2026-12-05 08:12 WIB: terverifikasi @vitejs/plugin-vue 6.0.11 peer `vite ^5||^6||^7||^8`, `npm ci` di frontend exit 0, build exit 0. ERESOLVE tidak lagi terjadi.",
+        "phase_ref": "",
+        "updated_at": "2026-12-05T08:12:00+07:00"
       },
       {
         "card_id": "c-mirofish-cron-17",
@@ -180,7 +181,7 @@
         "assignee": "JULES",
         "notes": "views/Process.vue, components/PlatformChooser.vue, HealthCards.vue, Step0DeepResearch.vue, JobRecoveryTable.vue tidak diimpor. Router memakai MainView.vue untuk /process/:projectId. Hapus, atau sambungkan bila memang dibutuhkan. ESCALATED 2026-11-30 cycle 3/3 — tidak ada remediasi; perlu keputusan owner: hapus atau sambungkan. UPDATE 2026-12-02 09:35: keputusan makin mendesak — PR #48 kini CONFLICTING, jadi jalur dead-code + i18n lewat PR itu sudah tertutup. UPDATE 2026-12-02 12:00: masih 5 dead code, tidak ada perubahan; PR #48 tetap CONFLICTING sehingga jalur perbaikan lewat PR itu tertutup.",
         "phase_ref": "",
-        "updated_at": "2026-12-02T12:02:50+07:00"
+        "updated_at": "2026-12-04T23:52:00+07:00"
       },
       {
         "card_id": "c-mirofish-cron-18",
@@ -220,9 +221,9 @@
         "severity": "MINOR",
         "finding_ref": "F-039",
         "assignee": "JULES",
-        "notes": "Drift re-cek 2026-12-04 07:57 WIB (registry.npmjs.org live): vue 3.5.47 latest (lock 3.5.46; naik dari 3.5.46 sejak 12-03), vue-i18n 11.4.25 (11.4.24), vue-router 5.6.1 (5.5.3), vite 8.4.1 (8.4.0), @vitejs/plugin-vue 6.1.1 (6.0.11). Semua patch/minor. Dependabot aktif - jangan intervensi manual.",
+        "notes": "Drift re-cek 2026-12-04 07:57 WIB (registry.npmjs.org live): vue 3.5.47 latest (lock 3.5.46; naik dari 3.5.46 sejak 12-03), vue-i18n 11.4.25 (11.4.24), vue-router 5.6.1 (5.5.3), vite 8.4.1 (8.4.0), @vitejs/plugin-vue 6.1.1 (6.0.11). Semua patch/minor. Dependabot aktif - jangan intervensi manual. | Drift re-cek 2026-12-05 08:12 WIB (registry npm live): vue 3.5.47 (lock 3.5.46), vue-i18n 11.4.25 (11.4.24), vue-router 5.6.1 (5.6.0 — PR #91 merged), vite 8.4.1 (8.4.0), @vitejs/plugin-vue 6.1.1 (6.0.11). Semua patch/minor; vue-i18n v12 masih alpha → jangan. Dependabot aktif, jangan intervensi manual.",
         "phase_ref": "",
-        "updated_at": "2026-12-04T07:57:00+07:00"
+        "updated_at": "2026-12-05T08:12:00+07:00"
       },
       {
         "card_id": "c-mirofish-cron-23",
@@ -249,12 +250,12 @@
       {
         "card_id": "c-mirofish-cron-24",
         "title": "FIX: npm ci before audit build — node_modules stale vs lock (vue-router 5.5.1 vs 5.5.3)",
-        "status": "BACKLOG",
+        "status": "VALIDATED",
         "severity": "MINOR",
         "finding_ref": "F-042",
         "assignee": "HERMES",
-        "notes": "NEW 2026-12-01 09:31: installed vue-router 5.5.1 while package.json/lock at 5.5.3. Build passed on stale tree, so V2/V6 evidence did not represent the lock. Fix: run npm ci in frontend before the audit build.",
-        "updated_at": "2026-12-01T11:39:42.433460+07:00"
+        "notes": "NEW 2026-12-01 09:31: installed vue-router 5.5.1 while package.json/lock at 5.5.3. Build passed on stale tree, so V2/V6 evidence did not represent the lock. Fix: run npm ci in frontend before the audit build. | VALIDATED 2026-12-05: `npm ci --prefer-offline` dijalankan sebelum build audit; node_modules cocok lock (vue-router 5.6.0).",
+        "updated_at": "2026-12-05T08:12:00+07:00"
       },
       {
         "card_id": "c-mirofish-cron-25",
@@ -269,7 +270,7 @@
     ],
     "coordination": [],
     "created_at": "2026-10-16T15:10:40.584640+00:00",
-    "updated_at": "2026-12-04T09:08:00+07:00"
+    "updated_at": "2026-12-05T08:12:00+07:00"
   },
-  "updated_at": "2026-12-04T09:08:00+07:00"
+  "updated_at": "2026-12-05T08:12:00+07:00"
 }

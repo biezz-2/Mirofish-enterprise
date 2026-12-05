@@ -1,3 +1,12 @@
+## Cron Run — i18n Audit (2026-12-05 02:28 WIB)
+- **Verdict**: FAIL
+- **Jules session**: 3767768341149407718 — status stable, sessionCompleted 2026-10-28, idle 37 hari
+- **Findings**: F-001 (MAJOR: 343 hardcoded strings), F-003 (MAJOR: 6 root-only keys), F-016 (MINOR: languages.json 8 lang tapi 3 file), F-029 (MAJOR: 5 dead code), F-031 (MINOR: PR #48 draft flapping)
+- **Phase board**: card c-mirofish-cron-02 set to REWORK
+- **Audit board**: card c-mirofish-cron-02 notes updated
+- **Action required**: Owner decision: (a) hapus 5 dead component, (b) tambah 6 root-only key ke frontend/locales, (c) tutup PR #48 dan branch baru dari main, (d) satukan sumber locale, (e) kurangi hardcoded strings pakai $t()
+
+
 ## Cron Run — i18n Audit (2026-12-01 00:09 WIB)
 - **Verdict**: CONDITIONAL
 - **Jules session**: 3767768341149407718 — status , completed 2026-10-28
@@ -1493,3 +1502,28 @@ Verdict: FAIL. F-029 MAJOR (5 dead code, 3/3 rework cycles, escalated). F-030 MA
 
 --- Cron audit i18n Mirofish 09:42 WIB ---
 Verdict: FAIL (F-001, F-003 MAJOR open; source delta nol; Jules stable, idle 37d; PR #48 draft CONFLICTING).
+
+## 2026-12-04 10:53 WIB — i18n cron audit (p01)
+- Jules session 3767768341149407718: stable, sessionCompleted 2026-10-28T09:40:19Z (idle 37d).
+- PR #48: OPEN draft, mergeable CONFLICTING, head 51d6439 (flapping).
+- Source: HEAD 3a6cecd19d584066a20fa90ad63c394572f431c2, origin/main identik, rev-list HEAD..origin/main = 0/0.
+- V1-V8: V1 PARTIAL (root parity 913/913/913, frontend 908/908/908 + step2.startMultiWorldSim; 343 hardcoded/23 file), V2 CONDITIONAL (build exit 0, 632.29 kB, hash identik), V3 PASS, V4 MET (Vue I18n & Vite docs 2026-12-04), V5 PARTIAL (632.29 kB > 500 kB, INEFFECTIVE_DYNAMIC_IMPORT), V6 NOT MET (no VALIDATED baseline), V7 PARTIAL (343 hardcoded/23 file, 5 dead code, 464/913 unreferenced), V8 PARTIAL (report persist, PR #48 CONFLICTING).
+- Verdict: FAIL. F-001/F-003 MAJOR terbuka; F-016/F-029/F-031 MINOR terbuka. Card c-mirofish-cron-02 REWORK; audit board ACTIVE.
+- Report: .state/validation/audit-board-mirofish-i18n-cron/p01-audit.md (updated 10:53 WIB). Board disinkronkan ke repo + workspace .state.
+
+---
+### Cron Run: 2026-12-05 07:06:48 WIB
+- Session Jules 3767768341149407718: stable (idle 37d), lastActivity 2026-10-28T09:40:19Z
+- Verdict: FAIL (F-001/F-003 MAJOR terbuka, delta nol, PR #48 draft+CONFLICTING)
+- Validation report: .state/validation/audit-board-mirofish-i18n-cron/p01-audit.md
+- Card c-mirofish-cron-02 updated to REWORK with new verdict
+- Source tree unchanged: git rev-list HEAD..origin/main = 0, tree hash 457f2b493b06d9daba3e619051349b02b089cf56
+
+## 2026-12-05T08:12:00+07:00 — cron audit i18n Mirofish
+- Jules 3767768341149407718: stable (sessionCompleted 2026-10-28T09:40:19Z). PR #48 draft/CONFLICTING, head 51d6439 statis.
+- origin/main 3a6cecd→7f9d6f3 (PR #91 vue-router 5.6.0). Tree frontend/src, locales, frontend/locales identik.
+- V1 NOT MET (343 hardcoded/23 file, root 913 vs fe 908, root-only 6), V2 MET (npm ci + build exit 0, 632.29 kB), V3 PASS, V4 MET, V5 PARTIAL, V6 NOT MET, V7 PARTIAL, V8 PARTIAL. Verdict FAIL.
+- F-007 BLOCKER ditutup (plugin-vue 6.0.11 peer vite ^8). F-045 baru (vite config __dirname).
+- Cleanup: dist dihapus, node_modules lock-faithful (npm ci).
+
+- 2026-12-05 08:12 WIB: merge union board audit-board-mirofish-i18n-cron (workspace + repo); card menang by updated_at terbaru, notes digabung.
