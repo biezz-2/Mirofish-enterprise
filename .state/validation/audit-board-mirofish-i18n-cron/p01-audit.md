@@ -152,3 +152,15 @@ Shipped-string pada `dist` (dihapus otomatis oleh `i18n_shipped.py`): `Predictio
 ## Decision
 
 **FAIL** — tidak ada perubahan apa pun sejak run 09:21 (tree, lock, PR head, sesi Jules semua identik). F-001 & F-003 MAJOR tetap terbuka. Card `c-mirofish-cron-02` tetap `REWORK`. Eskalasi owner tidak berubah: (a) putuskan 5 dead component, (b) tambah 6 key root-only ke `frontend/locales/*` atau hapus tree mati itu, (c) tutup PR #48 & branch baru dari `main`, (d) satukan sumber locale, (e) refactor 343 hardcoded ke `$t()`.
+
+## Run 2026-12-05 10:28 WIB (cron)
+
+- Source: HEAD `96e16f8`, `rev-list --left-right --count HEAD...origin/main` = `0 0`; `HEAD:frontend/src` = `457f2b49`, `HEAD:frontend/locales` = `bf0dfcd4` — identik run 09:55.
+- Jules `3767768341149407718` = `stable`; `lastActivity` `sessionCompleted` @ 2026-10-28T09:40:19Z (idle 38 hari); tidak ada kerja baru.
+- V1 PARTIAL: root 913/913/913, frontend 908/908/908, root-only 6 (`common.waiting`, `platforms.Kebaruan`, `platforms.active`, `platforms.echo`, `platforms.maxContent`, `platforms.viral`), frontend-only 1 (`step2.startMultiWorldSim`); 343 hardcoded / 23 file reachable, CJK 0 (`.state/tools/i18n_strings.py`).
+- Catatan counter: `i18n_verify.py` mencetak 7531 "hardcoded" (rule longgar, hitung semua text node) — bukan regresi; angka resmi tetap 343 dari `i18n_strings.py`.
+- V2 MET: `npm run build` exit 0, 1.61 s, 186 modules, `dist/assets/index-XPU72gSc.js` 632.29 kB / 190.78 kB gzip (hash identik), CSS 165.58 kB.
+- V3 PASS (scope i18n, tidak ada permukaan baru). V4 MET: registry npm live 2026-12-05 — vue 3.5.47, vue-i18n 11.4.25, vue-router 5.6.1, vite 8.4.1, @vitejs/plugin-vue 6.1.1 (lock di belakang patch/minor; Dependabot). V5 PARTIAL (chunk 632 kB > 500 kB, dynamic import tidak efektif). V6 NOT MET (tidak ada fase VALIDATED sebagai baseline). V7 PARTIAL (dead 5 komponen, 343 hardcoded). V8 PARTIAL.
+- Shipped-string: `Prediction Report` x2, `Waiting for Report Agent` x2, `GENERATED ENTITY TYPES` x1, `Agen Swarm Aktif` x1, `Silakan pilih dokumen` x1, `Daftar Langganan Webhook Aktif` x1, `Checkpoints WAL: Aktif` x1 — identik. `dist/` dihapus (`dist cleaned: True`).
+- PR #48: `OPEN`, `isDraft: true`, `mergeable: CONFLICTING`, `mergeStateStatus: DIRTY`, head `51d6439` (statis sejak 2026-10-28).
+- Verdict: **FAIL** (tidak berubah). Delta vs run 09:55: nol.
