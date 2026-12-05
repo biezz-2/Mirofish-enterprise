@@ -95,3 +95,32 @@ Shipped-string check pada `dist` (dihapus setelah cek): `Prediction Report` x2, 
 ## Decision
 
 **FAIL** — F-001 dan F-003 tetap MAJOR terbuka; delta kode i18n nol; Jules `stable`/`sessionCompleted` sejak 2026-10-28; PR #48 draft + CONFLICTING. Card `c-mirofish-cron-02` tetap `REWORK`. F-007 BLOCKER ditutup karena `npm ci` kini lolos. Eskalasi owner tetap: (a) hapus/sambungkan 5 dead component, (b) tambah 6 key root-only ke `frontend/locales/*`, (c) tutup PR #48 & buat branch baru dari `main`, (d) satukan sumber locale (root vs frontend), (e) refactor 343 hardcoded ke `$t()`.
+
+## Cron Recheck — 2026-12-05 09:21 WIB
+
+Reviewer: cron HERMES (fresh session, bukan konteks penulis PR). Source pinned: `origin/main` @ `54e0f2d` (commit audit sebelumnya; `git rev-list --count HEAD..origin/main` = 0). Tree hashes identik dengan run 08:12: `frontend/src` `457f2b49`, `locales` `e0fc84d2`, `frontend/locales` `bf0dfcd4`. `frontend/package-lock.json` `1c2ffcbd` tidak berubah.
+
+- **V1: NOT MET (carry-forward, delta nol).** Pinned counter `.state/tools/i18n_strings.py`: **343 hardcoded / 23 file reachable, CJK 0** — identik. `i18n_verify.py`: root `913/913/913`, frontend `908/908/908`, parity internal kedua tree TRUE; root-only 6 (`common.waiting`, `platforms.Kebaruan`, `platforms.active`, `platforms.echo`, `platforms.maxContent`, `platforms.viral`) masih absen di `frontend/locales/*`; frontend-only 1 (`step2.startMultiWorldSim`). Dead Vue component 5: `views/Process.vue`, `components/PlatformChooser.vue`, `HealthCards.vue`, `Step0DeepResearch.vue`, `JobRecoveryTable.vue`. Metode hitung dipin: `i18n_strings.py` = authoritative; output `i18n_verify.py` (7531/108 CJK) adalah counter longgar non-verdict — labelnya sudah diperbaiki di script run ini.
+- **V2: MET.** `node_modules` diverifikasi cocok lock (vue-router 5.6.0, vite 8.4.0) — `npm ci` run 08:12 masih valid, lock tidak berubah. `npm run build` exit 0, 3.75s: `dist/assets/index-XPU72gSc.js` 632295 B (hash & ukuran identik run lalu), `index-BM9WIpGv.css` 165589 B. Warning non-blocking tetap: `[INEFFECTIVE_DYNAMIC_IMPORT] src/store/pendingUpload.js`, `vite.config.js` pakai `__dirname`. Tidak ada unit test missing-key/fallback.
+- **V3: PASS.** Tidak ada perubahan kode aplikasi (tree identik). Tidak ada secret, authn/authz, injection, deserialisasi, SSRF, atau `v-html` baru.
+- **V4: MET — sumber primer dicek langsung (bukan memori).** Registry npm live 2026-12-05 (`.state/tools/npm_latest.py`) vs lock: vue 3.5.47/3.5.46, vue-i18n 11.4.25/11.4.24, vue-router 5.6.1/5.6.0, vite 8.4.1/8.4.0, @vitejs/plugin-vue 6.1.1/6.0.11 — semua patch/minor, Dependabot yang urus. Docs diambil langsung: https://vue-i18n.intlify.dev/guide/advanced/lazy.html → "Loading all of your localization files at once is overkill and unnecessary", mendukung F-013 (glob eager); https://vite.dev/guide/build.html → `build.rolldownOptions.output.codeSplitting` + `chunkSizeWarningLimit`, sesuai warning build. vue-i18n v12 masih alpha → tetap jangan dipakai. Tidak ada API deprecated pada kode i18n (`createI18n({legacy:false})`, `useI18n()`).
+- **V5: PARTIAL.** Chunk JS tunggal 632.29 kB > 500 kB; `[INEFFECTIVE_DYNAMIC_IMPORT] src/store/pendingUpload.js`. Tidak ada biaya i18n di hot path.
+- **V6: NOT MET.** Belum ada fase `VALIDATED` sebagai baseline; tree tidak berubah = tidak ada regresi, tapi bukan bukti gate.
+- **V7: PARTIAL.** 343 hardcoded/23 file (teratas: Panel4WebhookManager 40, Panel1CalibrationMatrix 37, Panel6AuditSecurity 37, Panel2GraphExplorer 34, Panel3SwarmConsole 22, DocsView 21). Dead code 5 komponen tetap.
+- **V8: PARTIAL.** Report + board dipersist di repo dan workspace. PR #48 tetap `OPEN`/`isDraft:true`, `mergeable: CONFLICTING`, head `51d6439`, `updatedAt 2026-10-28T09:40:40Z` — statis 38 hari. Jules session `stable`/`sessionCompleted 2026-10-28T09:40:19Z`, lastAgentMessage meminta izin re-attempt dengan pendekatan manual (belum dijawab).
+
+Shipped-string check pada `dist` (dihapus setelah cek): `Prediction Report` x2, `Waiting for Report Agent` x2, `GENERATED ENTITY TYPES` x1, `Agen Swarm Aktif` x1, `Silakan pilih dokumen` x1, `Daftar Langganan Webhook Aktif` x1, `Checkpoints WAL` x1 — identik run sebelumnya.
+
+## Findings (run 2026-12-05 09:21)
+
+- [F-001] (MAJOR, open) 343 user-facing hardcoded strings di 23 komponen reachable; 8 string terkirim di bundle produksi.
+- [F-003] (MAJOR, open) 6 key root-only absen di `frontend/locales`; parity root (913) ≠ frontend (908).
+- [F-016] (MINOR, open) `languages.json` 8 bahasa, hanya 3 punya file locale.
+- [F-029] (MAJOR, open, escalated 3/3) 5 dead Vue component belum diputuskan.
+- [F-031] (MINOR, open) PR #48 draft 38 hari, `CONFLICTING`, head statis.
+- [F-045] (MINOR, open) `vite.config.js` memakai `__dirname`; `configLoader: 'native'` akan jadi default.
+- [F-046] (MINOR → CLOSED run ini) `i18n_verify.py` mencetak counter longgar (7531/108 CJK) dengan label "rule pinned", memicu angka yang tidak bisa dibandingkan lintas run. Diperbaiki: label kini menyatakan LOOSE/non-verdict dan menunjuk `i18n_strings.py` sebagai authoritative.
+
+## Decision
+
+**FAIL** — F-001 dan F-003 MAJOR masih terbuka; delta kode i18n nol (tree identik dengan run 08:12); Jules `stable`/`sessionCompleted` sejak 2026-10-28; PR #48 draft + `CONFLICTING` + head statis. Card `c-mirofish-cron-02` tetap `REWORK`. Eskalasi owner tetap: (a) putuskan 5 dead component, (b) tambah 6 key root-only ke `frontend/locales/*` atau hapus tree mati itu, (c) tutup PR #48 & buat branch baru dari `main`, (d) satukan sumber locale (root vs frontend), (e) refactor 343 hardcoded ke `$t()`.

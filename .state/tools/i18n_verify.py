@@ -84,7 +84,7 @@ for rel in reachvue:
             if re.search(r'[\u4e00-\u9fa5]', s):
                 cjk += 1
             per[rel] = per.get(rel, 0) + 1
-print(f'HARDCODED (reachable only, rule pinned): total {total} | CJK {cjk} | files {len(per)}')
+print(f'HARDCODED (LOOSE/broad counter — NOT verdict-bearing; authoritative count = .state/tools/i18n_strings.py): total {total} | CJK {cjk} | files {len(per)}')
 for f, n in sorted(per.items(), key=lambda x: -x[1])[:8]:
     print(f'  {f}: {n}')
 
