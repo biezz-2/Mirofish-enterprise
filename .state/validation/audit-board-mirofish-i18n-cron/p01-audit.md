@@ -164,3 +164,14 @@ Shipped-string pada `dist` (dihapus otomatis oleh `i18n_shipped.py`): `Predictio
 - Shipped-string: `Prediction Report` x2, `Waiting for Report Agent` x2, `GENERATED ENTITY TYPES` x1, `Agen Swarm Aktif` x1, `Silakan pilih dokumen` x1, `Daftar Langganan Webhook Aktif` x1, `Checkpoints WAL: Aktif` x1 — identik. `dist/` dihapus (`dist cleaned: True`).
 - PR #48: `OPEN`, `isDraft: true`, `mergeable: CONFLICTING`, `mergeStateStatus: DIRTY`, head `51d6439` (statis sejak 2026-10-28).
 - Verdict: **FAIL** (tidak berubah). Delta vs run 09:55: nol.
+
+## Run 2026-12-05 11:01 WIB (cron)
+
+- Source: HEAD `84682e9` (audit commit), `HEAD:frontend/src` = `457f2b49`, `HEAD:frontend/locales` = `bf0dfcd4`; `rev-list --left-right --count HEAD...origin/main` = `0 0` — identik run 10:28.
+- Jules `3767768341149407718` = `stable`; `lastActivity` `sessionCompleted` @ 2026-10-28T09:40:19Z (idle 38 hari). PR #48 `OPEN`, draft, head `51d6439`, `mergeStateStatus: UNKNOWN`.
+- V1 PARTIAL: root 913/913/913, frontend 908/908/908, root-only 6, frontend-only 1 (`step2.startMultiWorldSim`); 343 hardcoded / 23 file reachable, CJK 0 (`i18n_strings.py`, rule pinned).
+- V2 MET: `npm run build` exit 0, 2.52 s, `dist/assets/index-XPU72gSc.js` 632.29 kB / 190.78 kB gzip (hash identik), CSS 165.58 kB. `dist/` dihapus setelah audit.
+- V3 PASS (scope i18n, tanpa permukaan baru). V4 MET: registry npm live 2026-12-05 — vue 3.5.47, vue-i18n 11.4.25, vue-router 5.6.1, vite 8.4.1, @vitejs/plugin-vue 6.1.1 (lock tertinggal patch/minor, Dependabot).
+- V5 PARTIAL (chunk 632 kB > 500 kB; dynamic import `pendingUpload.js` tidak efektif). V6 NOT MET (belum ada fase VALIDATED baseline). V7 PARTIAL (343 hardcoded, dead 5). V8 PARTIAL (report+board dipersist, docs belum).
+- Shipped-string pada bundle: `Prediction Report` x2, `Waiting for Report Agent` x2, `GENERATED ENTITY TYPES` x1, `Agen Swarm Aktif` x1, `Silakan pilih dokumen` x1, `Daftar Langganan Webhook Aktif` x1, `Checkpoints WAL: Aktif` x1 — identik.
+- Verdict: **FAIL** (tidak berubah). Delta vs run 10:28: nol. F-001 & F-003 MAJOR tetap terbuka; F-029 escalated 3/3, menunggu keputusan owner.
