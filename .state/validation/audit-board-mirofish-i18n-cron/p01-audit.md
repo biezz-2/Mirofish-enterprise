@@ -175,3 +175,31 @@ Shipped-string pada `dist` (dihapus otomatis oleh `i18n_shipped.py`): `Predictio
 - V5 PARTIAL (chunk 632 kB > 500 kB; dynamic import `pendingUpload.js` tidak efektif). V6 NOT MET (belum ada fase VALIDATED baseline). V7 PARTIAL (343 hardcoded, dead 5). V8 PARTIAL (report+board dipersist, docs belum).
 - Shipped-string pada bundle: `Prediction Report` x2, `Waiting for Report Agent` x2, `GENERATED ENTITY TYPES` x1, `Agen Swarm Aktif` x1, `Silakan pilih dokumen` x1, `Daftar Langganan Webhook Aktif` x1, `Checkpoints WAL: Aktif` x1 — identik.
 - Verdict: **FAIL** (tidak berubah). Delta vs run 10:28: nol. F-001 & F-003 MAJOR tetap terbuka; F-029 escalated 3/3, menunggu keputusan owner.
+
+## Run 2026-12-05 11:34 WIB (cron)
+
+- Source: HEAD `c0b47d9` (commit audit run lalu) = `origin/main`; `git rev-list --count HEAD..origin/main` = 0. Tree `HEAD:frontend/src` = `457f2b49`, `HEAD:locales` = `e0fc84d2`, `HEAD:frontend/locales` = `bf0dfcd4` — identik run 11:01.
+- Jules `3767768341149407718` = `stable`; `lastActivity` `sessionCompleted` @ `2026-10-28T09:40:19Z` (idle 38 hari). PR #48 `OPEN`, `isDraft:true`, head `51d6439`, `mergeable: CONFLICTING`, `mergeStateStatus: DIRTY`, `updatedAt 2026-10-28T09:40:40Z`.
+- **V1: NOT MET.** `i18n_strings.py` (rule pinned, reachable-only): **343 hardcoded / 23 file, CJK 0** — identik. `i18n_verify.py`: root `913/913/913`, frontend `908/908/908`; root-only 6 (`common.waiting`, `platforms.Kebaruan`, `platforms.active`, `platforms.echo`, `platforms.maxContent`, `platforms.viral`); frontend-only 1 (`step2.startMultiWorldSim`); dead 5 komponen.
+- **V2: MET (build dijalankan ulang).** `node_modules` lock-faithful (vue 3.5.46, vue-i18n 11.4.24, vue-router 5.6.0, vite 8.4.0, @vitejs/plugin-vue 6.0.11). `npm run build` exit 0, 1.93 s, 186 modules, `dist/assets/index-XPU72gSc.js` **632295 B** / 190.78 kB gzip (hash & ukuran identik), CSS 165589 B.
+- **V3: PASS.** Tidak ada perubahan kode aplikasi (tree identik): tidak ada secret, authn/authz, injection, deserialisasi tidak aman, SSRF, atau `v-html` baru.
+- **V4: MET (sumber primer).** Registry npm 2026-12-05: vue-i18n latest `11.4.25` (2026-12-02, v12 masih `12.0.0-alpha.16` → jangan dipakai), vite `8.4.1` (2026-12-02), vue-router `5.6.1` (2026-12-02). Lock tertinggal patch/minor → Dependabot. Docs acuan tetap: https://vue-i18n.intlify.dev/guide/advanced/lazy.html , https://vite.dev/guide/build.html.
+- **V5: PARTIAL.** Chunk JS tunggal 632.29 kB > 500 kB; `[INEFFECTIVE_DYNAMIC_IMPORT] src/store/pendingUpload.js`. Tanpa biaya i18n di hot path.
+- **V6: NOT MET.** Belum ada fase `VALIDATED` sebagai baseline; tree tidak berubah = tidak ada regresi, tapi bukan bukti gate.
+- **V7: PARTIAL.** 343 hardcoded / 23 file (teratas: Panel4WebhookManager 40, Panel1CalibrationMatrix 37, Panel6AuditSecurity 37, Panel2GraphExplorer 34, Panel3SwarmConsole 22, DocsView 21). 5 dead komponen diverifikasi ulang: 0 referensi impor di `frontend/src` (`views/Process.vue`, `components/PlatformChooser.vue`, `HealthCards.vue`, `Step0DeepResearch.vue`, `JobRecoveryTable.vue`).
+- **V8: PARTIAL.** Report + board dipersist ke workspace dan repo (commit `[skip ci]`); docs belum diperbarui.
+
+Shipped-string pada `dist` (dihapus setelah cek, `dist cleaned: True`): `Prediction Report` x2, `Waiting for Report Agent` x2, `GENERATED ENTITY TYPES` x1, `Agen Swarm Aktif` x1, `Silakan pilih dokumen` x1, `Daftar Langganan Webhook Aktif` x1, `Checkpoints WAL: Aktif` x1 — identik. JS total 617.5 kB.
+
+## Findings (run 2026-12-05 11:34 WIB)
+
+- [F-001] (MAJOR, open) 343 user-facing hardcoded strings di 23 komponen reachable; 8 string terkirim di bundle produksi.
+- [F-003] (MAJOR, open) 6 key root-only absen di `frontend/locales`; root 913 ≠ frontend 908.
+- [F-016] (MINOR, open) `languages.json` 8 bahasa, hanya 3 punya file locale.
+- [F-029] (MAJOR, open, escalated 3/3) 5 dead Vue component belum diputuskan.
+- [F-031] (MINOR, open) PR #48 draft 38 hari, `CONFLICTING`, head statis.
+- [F-045] (MINOR, open) `vite.config.js` memakai `__dirname`; `configLoader: 'native'` akan jadi default.
+
+## Decision
+
+**FAIL** — delta nol terhadap run 11:01 (tree, lock, PR head, sesi Jules identik). F-001 & F-003 MAJOR tetap terbuka. Card `c-mirofish-cron-02` tetap `REWORK`. Eskalasi owner tidak berubah: (a) putuskan 5 dead component, (b) tambah 6 key root-only ke `frontend/locales/*` atau hapus tree mati itu, (c) tutup PR #48 & buat branch baru dari `main`, (d) satukan sumber locale, (e) refactor 343 hardcoded ke `$t()`.
