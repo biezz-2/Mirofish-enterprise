@@ -25,9 +25,9 @@
         "severity": "MAJOR",
         "finding_ref": "F-001, F-003, F-016, F-029, F-031",
         "assignee": "critic-subagent",
-        "notes": "CRON 2026-12-06 10:09 WIB: V1-V8 rerun ke-5. Jules stable (sessionCompleted 2026-10-28T09:40:19Z, idle 39 hari). Repo HEAD e28867b = origin/main (0/0); tree frontend/src 457f2b49 / locales e0fc84d / frontend/locales bf0dfcd4 / lockfile 1c2ffcbd identik run 03:03-09:36. Pinned: 343 hardcoded / 23 file, CJK 0; root 913/913/913, frontend 908/908/908, root-only 6, frontend-only 1, 5 dead. Build tidak diulang (tree+lock identik, artefak terakhir 632295 B exit 0). PR #48 OPEN draft head 51d6439 updatedAt 2026-10-28, mergeable UNKNOWN. V4 baru: vue 3.5.47, vue-i18n 11.4.25, vite 8.4.1, plugin-vue 6.1.1, vue-router 5.6.1 (patch drift, tidak breaking). Verdict FAIL — delta source nol. Butuh keputusan owner: tutup PR #48 & refactor di main, atau bersihkan 5 dead component, atau hentikan cron.",
+        "notes": "CRON 2026-12-06 10:43 WIB: V1-V8 rerun ke-6. Jules stable (sessionCompleted 2026-10-28T09:40:19Z, idle 39 hari). HEAD 24f5cce; 0/0 vs origin/main; tree src 457f2b49 / locales e0fc84d2 / frontend/locales bf0dfcd4 / lock 1c2ffcbd identik run 10:09. Pinned: 343 hardcoded / 23 file, CJK 0; root 913/913/913, frontend 908/908/908, root-only 6, frontend-only 1, dead 5. Build tidak diulang (tree+lock identik; artefak 10:09 632295 B exit 0 valid). PR #48 OPEN draft head 51d6439 updatedAt 2026-10-28, mergeable UNKNOWN -> CONFLICTING (satu-satunya delta run ini). V4: registry npm tanpa rilis baru sejak 2026-12-03 (vue 3.5.47, vue-i18n 11.4.25, vue-router 5.6.1, vite 8.4.1, plugin-vue 6.1.1; lock masih 3.5.46/11.4.24/5.6.0/8.4.0/6.0.11). Verdict FAIL — delta source nol, run ke-6 berturut. Butuh keputusan owner: tutup PR #48 & refactor di main, atau bersihkan 5 dead component, atau hentikan cron.",
         "phase_ref": "",
-        "updated_at": "2026-12-06T10:09:00+07:00"
+        "updated_at": "2026-12-06T10:43:00+07:00"
       },
       {
         "card_id": "c-mirofish-cron-03",
@@ -190,9 +190,9 @@
         "severity": "MAJOR",
         "finding_ref": "F-030",
         "assignee": "JULES",
-        "notes": "REWORK: Ekstrak string user-facing hardcoded di komponen live. Re-hitung 2026-12-06 03:42 WIB (pinned rule): 343 string di 23 komponen reachable, CJK 0 — tidak berubah dari run sebelumnya. Teratas: Panel4WebhookManager 40, Panel1CalibrationMatrix 37, Panel6AuditSecurity 37, Panel2GraphExplorer 34, Panel3SwarmConsole 22, DocsView 21. Terkirim di bundle: Prediction Report x2, GENERATED ENTITY TYPES x1, Agen Swarm Aktif x1, Silakan pilih dokumen x1, Waiting for Report Agent x2, Daftar Langganan Webhook Aktif x1, Checkpoints WAL: Aktif x1. ESCALATED cycle 3/3 — butuh keputusan scope owner. Re-cek 2026-12-06 03:42 WIB (pinned rule): 343 string / 23 file, CJK 0 — tidak berubah; shipped di bundle: Prediction Report x2, GENERATED ENTITY TYPES x1, Agen Swarm Aktif x1, Silakan pilih dokumen x1, Waiting for Report Agent x2, Daftar Langganan Webhook Aktif x1, Checkpoints WAL: Aktif x1. Validasi laporan p01-audit.md: FAIL.",
+        "notes": "REWORK: Ekstrak string user-facing hardcoded di komponen live. Re-hitung 2026-12-06 03:42 WIB (pinned rule): 343 string di 23 komponen reachable, CJK 0 — tidak berubah dari run sebelumnya. Teratas: Panel4WebhookManager 40, Panel1CalibrationMatrix 37, Panel6AuditSecurity 37, Panel2GraphExplorer 34, Panel3SwarmConsole 22, DocsView 21. Terkirim di bundle: Prediction Report x2, GENERATED ENTITY TYPES x1, Agen Swarm Aktif x1, Silakan pilih dokumen x1, Waiting for Report Agent x2, Daftar Langganan Webhook Aktif x1, Checkpoints WAL: Aktif x1. ESCALATED cycle 3/3 — butuh keputusan scope owner. Re-cek 2026-12-06 03:42 WIB (pinned rule): 343 string / 23 file, CJK 0 — tidak berubah; shipped di bundle: Prediction Report x2, GENERATED ENTITY TYPES x1, Agen Swarm Aktif x1, Silakan pilih dokumen x1, Waiting for Report Agent x2, Daftar Langganan Webhook Aktif x1, Checkpoints WAL: Aktif x1. Validasi laporan p01-audit.md: FAIL. | Re-cek 2026-12-06 10:43 WIB (pinned rule): 343 string / 23 file, CJK 0 — tidak berubah; ESCALATED cycle 3/3 tetap.",
         "phase_ref": "",
-        "updated_at": "2026-12-06T03:42:00+07:00"
+        "updated_at": "2026-12-06T10:43:00+07:00"
       },
       {
         "card_id": "c-mirofish-cron-19",
@@ -201,9 +201,9 @@
         "severity": null,
         "finding_ref": "F-001,F-003,F-008",
         "assignee": "HERMES",
-        "notes": "RUN 2026-12-06 10:09 WIB: Jules 3767768341149407718 status stable, lastActivity sessionCompleted 2026-10-28T09:40:19.353380Z, idle 39 hari. Tidak ada aktivitas baru sejak lastAgentMessage 2026-10-15T11:04:39Z.",
+        "notes": "RUN 2026-12-06 10:43 WIB: Jules 3767768341149407718 status stable, lastActivity sessionCompleted 2026-10-28T09:40:19.353380Z, idle 39 hari. Tidak ada aktivitas baru sejak lastAgentMessage 2026-10-15T11:04:39Z.",
         "phase_ref": "",
-        "updated_at": "2026-12-06T10:09:00+07:00"
+        "updated_at": "2026-12-06T10:43:00+07:00"
       },
       {
         "card_id": "c-mirofish-cron-20",
@@ -270,7 +270,7 @@
     ],
     "coordination": [],
     "created_at": "2026-10-16T15:10:40.584640+00:00",
-    "updated_at": "2026-12-06T10:09:00+07:00"
+    "updated_at": "2026-12-06T10:43:00+07:00"
   },
-  "updated_at": "2026-12-06T10:09:00+07:00"
+  "updated_at": "2026-12-06T10:43:00+07:00"
 }
