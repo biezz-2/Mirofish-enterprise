@@ -25,9 +25,9 @@
         "severity": "MAJOR",
         "finding_ref": "F-001, F-003, F-016, F-029, F-031",
         "assignee": "critic-subagent",
-        "notes": "CRON 2026-12-06 09:04 WIB: V1-V8 rerun. Jules stable (sessionCompleted 2026-10-28T09:40:19Z, idle 39 hari). Source identik HEAD a715616 (fetch: 0 behind), tree frontend/src 457f2b4 / locales e0fc84d / frontend/locales bf0dfcd4 = identik run 03:03 & 05:35. Pinned counters (i18n_strings.py): 343 hardcoded / 23 file reachable, CJK 0. i18n_verify.py: root 913/913/913, frontend 908/908/908, root-only 6, frontend-only 1. Build tidak diulang (tree identik, artefak 632295 B exit 0). PR #48 OPEN draft head 51d6439 CONFLICTING, updatedAt 2026-10-28T09:40:40Z. Verdict FAIL — delta nol; F-001/F-003/F-016/F-029/F-031 tetap terbuka.",
+        "notes": "CRON 2026-12-06 09:36 WIB: V1-V8 rerun. Jules stable (sessionCompleted 2026-10-28T09:40:19Z, idle 39 hari, lastAgentMessage 2026-10-15 minta izin owner). Repo: fetch origin/main -> HEAD 73e0856 = origin/main, 0 behind/0 ahead; tree frontend/src 457f2b493b06 / locales e0fc84d / frontend/locales bf0dfcd4 = identik run 03:03, 05:35, 09:04. Pinned i18n_strings.py: 343 hardcoded / 23 file reachable, CJK 0. i18n_verify.py: root 913/913/913, frontend 908/908/908, root-only 6, frontend-only 1, 5 dead component. Build tidak diulang (tree identik, artefak terakhir 632295 B exit 0). PR #48 OPEN draft head 51d6439 mergeable UNKNOWN, updatedAt 2026-10-28T09:40:40Z. Verdict FAIL - delta nol (run ke-4). Butuh keputusan owner: tutup PR #48 & refactor di main, atau hapus/sambungkan 5 dead component, atau hentikan cron.",
         "phase_ref": "",
-        "updated_at": "2026-12-06T09:04:00+07:00"
+        "updated_at": "2026-12-06T09:36:00+07:00"
       },
       {
         "card_id": "c-mirofish-cron-03",
@@ -201,9 +201,9 @@
         "severity": null,
         "finding_ref": "F-001,F-003,F-008",
         "assignee": "HERMES",
-        "notes": "RUN 2026-12-06 09:04 WIB: Jules 3767768341149407718 status stable, lastActivity sessionCompleted 2026-10-28T09:40:19.353380Z, idle 39 hari. Tidak ada aktivitas baru sejak 2026-10-15 11:04 (lastAgentMessage minta izin owner).",
+        "notes": "RUN 2026-12-06 09:36 WIB: Jules 3767768341149407718 status stable, lastActivity sessionCompleted 2026-10-28T09:40:19.353380Z, idle 39 hari. Tidak ada aktivitas baru sejak 2026-10-15 11:04 (lastAgentMessage minta izin owner).",
         "phase_ref": "",
-        "updated_at": "2026-12-06T09:04:00+07:00"
+        "updated_at": "2026-12-06T09:36:00+07:00"
       },
       {
         "card_id": "c-mirofish-cron-20",
@@ -270,6 +270,7 @@
     ],
     "coordination": [],
     "created_at": "2026-10-16T15:10:40.584640+00:00",
-    "updated_at": "2026-12-06T09:04:00+07:00"
-  }
+    "updated_at": "2026-12-06T09:36:00+07:00"
+  },
+  "updated_at": "2026-12-06T09:36:00+07:00"
 }
