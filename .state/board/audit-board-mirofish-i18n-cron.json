@@ -25,7 +25,7 @@
         "severity": "FAIL",
         "finding_ref": "F-013, F-029, F-030",
         "assignee": "critic-subagent",
-        "notes": "CRON 2026-12-07 19:37 WIB (delta nol vs 19:03): Jules stable idle 40 hari, PR #48 OPEN draft head 51d6439. Kamus 925/925/925 kedua tree paritas penuh. Build lokal exit 0 bundle 773.28 kB hash BDwxa4Pg identik, dist dihapus. Hardcoded pinned 334/23 file CJK 0 (F-030). Verdict tetap FAIL: F-029 (5 dead, owner) + F-030 (334 hardcoded) + F-013 (eager 773 kB). F-050/F-051/F-012/F-052/F-053 tetap FIXED/false-positive. Card tetap REWORK.",
+        "notes": "CRON 2026-12-07 20:10 WIB (delta nol vs 19:37): Jules stable idle 40 hari, PR #48 OPEN draft CONFLICTING head 51d6439. Kamus 925/925/925 kedua tree paritas penuh, languages.json [zh,en,id]. Build lokal exit 0 bundle 773.28 kB hash BDwxa4Pg identik, dist dipindah ke scratch. Hardcoded pinned 334/23 file CJK 0 (F-030). Verdict tetap FAIL: F-029 + F-030 (F-013 MINOR). Lihat validation/audit-board-mirofish-i18n-cron/p01-audit.md run 20:10.",
         "phase_ref": "",
         "updated_at": "2026-12-07T19:37:00+07:00"
       },
@@ -279,7 +279,7 @@
     ],
     "coordination": [],
     "created_at": "2026-10-16T15:10:40.584640+00:00",
-    "updated_at": "2026-12-07T19:37:00+07:00"
+    "updated_at": "2026-12-07T20:10:00+07:00"
   },
   "updated_at": "2026-12-07T19:03:00+07:00"
 }
