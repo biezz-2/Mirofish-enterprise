@@ -25,9 +25,9 @@
         "severity": "FAIL",
         "finding_ref": "F-029, F-030",
         "assignee": "critic-subagent",
-        "notes": "Run 2026-12-08 03:11 WIB: delta nol vs 02:39 (source tree hash identik 22f46891/c7652cf, HEAD df030e1=origin/main 0/0, commit baru hanya docs(state)). Jules stable idle ~41d (tool MCP Jules tidak tersedia di sesi cron ini, carry-forward 02:39), PR #48 OPEN head 51d6439 mergeable CONFLICTING (live gh). Kamus 925x3 paritas penuh 0 missing/empty kedua tree (flatten langsung run ini); build tidak diulang atas tree identik (exit 0 run sebelumnya). Verdict FAIL ringan: F-029 MAJOR (5 dead, owner) + F-030 MAJOR (334 hardcoded/23 file); F-013 eager + F-035 __dirname MINOR carry-forward. | run 2026-12-08 03:11: delta nol vs 02:39, verdict FAIL ringan tetap (F-029+F-030).",
+        "notes": "Run 2026-12-08 05:50 WIB: delta nol vs 05:19 (source tree hash identik 22f46891/c7652cf, HEAD c97e636=origin/main 0/0). Jules stable idle ~41d (tool MCP Jules tidak tersedia di sesi cron ini, carry-forward 05:19), PR #48 OPEN draft head 51d6439 mergeable CONFLICTING (live gh). Kamus 925x3 paritas penuh 0 missing/empty kedua tree (flatten + i18n_verify.py run ini); build tidak diulang atas tree identik (exit 0 run sebelumnya). Hardcoded pinned 334/23 CJK 0. Verdict FAIL ringan tetap: F-029 MAJOR (5 dead, owner) + F-030 MAJOR (334 hardcoded/23 file); F-013 eager + F-035 __dirname MINOR carry-forward.",
         "phase_ref": "",
-        "updated_at": "2026-12-08T03:11:00+07:00"
+        "updated_at": "2026-12-08T05:50:00+07:00"
       },
       {
         "card_id": "c-mirofish-cron-03",
@@ -279,7 +279,7 @@
     ],
     "coordination": [],
     "created_at": "2026-10-16T15:10:40.584640+00:00",
-    "updated_at": "2026-12-08T04:16:00+07:00"
+    "updated_at": "2026-12-08T05:50:00+07:00"
   },
-  "updated_at": "2026-12-08T04:16:00+07:00"
+  "updated_at": "2026-12-08T05:50:00+07:00"
 }
