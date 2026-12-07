@@ -192,3 +192,34 @@ Rework minimum untuk CONDITIONAL: (i) 3 key F-050 ke root `locales/`; (ii) hapus
 ## Storage & Compliance
 - Audit/build LOKAL di /home/biezz; tanpa GitHub Actions. `dist/` dihapus (`i18n_shipped.py`: dist cleaned True).
 - Commit `.state` menyertakan `[skip ci]`.
+
+## Run 2026-12-07 19:37 WIB (cron, delta nol vs 19:03)
+
+- Jules `3767768341149407718`: **stable**. `lastActivity` `sessionCompleted` @ `2026-10-28T09:40:19Z` (idle 40 hari); `lastAgentMessage` `2026-10-15T11:04:39Z`. PR #48 `OPEN`/`isDraft:true`, head `51d6439`, `mergeable:UNKNOWN` (live `gh pr view 48` run ini).
+- Repo: `git fetch` dijalankan. HEAD `90d36e1` = `origin/main`, ahead/behind 0/0. `HEAD:frontend/src` = `22f46891...`, `HEAD:frontend/locales` = `HEAD:locales` = `c7652cf...` → sumber identik run 19:03. Worktree bersih.
+- Kamus: flatten lokal → `locales/` 925/925/925, `frontend/locales/` 925/925/925, union=inter=925, 0 missing, 0 empty, paritas zh/en/id penuh kedua tree.
+- Build LOKAL: `npm run build` exit 0, `dist/assets/index-BDwxa4Pg.js` 773280 B (773.28 kB) — hash identik run 19:03. Kamus ter-bundle: `Pencarian Cepat` x1, `快速搜索` x1, key literals masing-masing x1 (definisi kamus, bukan F-050). Warning chunk >500 kB + `[INEFFECTIVE_DYNAMIC_IMPORT] pendingUpload.js` tetap. `dist/` dihapus.
+- Hardcoded pinned (`i18n_strings.py`, reachable-only): **334 / 23 file, CJK 0** — identik. Teratas: Panel4WebhookManager 40, Panel1CalibrationMatrix 37, Panel6AuditSecurity 37, Panel2GraphExplorer 34, Panel3SwarmConsole 22, DocsView 21. Components 30 total / 25 reachable / 5 dead (F-029).
+
+## Checklist
+- **V1: PARTIAL** — kamus 925x3 paritas penuh; 334 hardcoded belum diekstrak (F-030).
+- **V2: PARTIAL** — JSON valid, build exit 0; tidak ada test suite (gap tetap).
+- **V3: PASS** — tidak ada kode sumber baru; tidak ada secret/authn/injection/SSRF baru.
+- **V4: MET (carry-forward 19:03, terkonfirmasi)** — registry live 2026-12-07: vue-i18n 11.4.26 latest (lock 11.4.25), vite 8.4.1, vue 3.5.47, vue-router 5.6.1, plugin-vue 6.1.1. Docs: https://vue-i18n.intlify.dev/guide/advanced/lazy.html ; https://vite.dev/guide/features.html
+- **V5: FAIL ringan** — bundle 773.28 kB >500 kB; eager glob 3 kamus (F-013).
+- **V6: MET** — tidak ada regresi baru; hash bundle identik 19:03.
+- **V7: findings** — F-030 (334 hardcoded) + F-029 (5 dead) tetap terbuka.
+- **V8: PARTIAL** — report/board/session-log dipersist kedua tree; keputusan owner menggantung (PR #48, 5 dead).
+
+## Findings (carry-forward, tanpa temuan baru)
+- [F-013] (MINOR, open) eager `import.meta.glob` → 773.28 kB. Fix: lazy per-locale.
+- [F-029] (MAJOR, open, escalated 3/3) 5 komponen dead menunggu putusan owner.
+- [F-030] (MAJOR, open) 334 hardcoded / 23 file reachable, shipped di bundle.
+- [F-035] (MINOR, open) `__dirname` di `vite.config.js`.
+
+## Decision
+**FAIL (ringan, tidak berubah)** — delta nol vs 19:03. F-050/F-012/F-052/F-053 tetap FIXED; F-051 tetap false-positive. Verdict FAIL semata F-029 + F-030. Card `c-mirofish-cron-02` tetap `REWORK`. Build lokal saja, commit `[skip ci]`, `dist/` dihapus.
+
+## Storage & Compliance
+- Audit/build LOKAL di /home/biezz; tanpa GitHub Actions. `dist/` dihapus.
+- Commit `.state` menyertakan `[skip ci]`.
