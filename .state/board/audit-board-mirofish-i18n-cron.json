@@ -23,9 +23,9 @@
         "title": "Phase-Gate Validation V1–V8 hasil lokalisasi i18n Mirofish Enterprise",
         "status": "REWORK",
         "severity": "FAIL",
-        "finding_ref": "F-050, F-051, F-013, F-029, F-030",
+        "finding_ref": "F-013, F-029, F-030",
         "assignee": "critic-subagent",
-        "notes": "CRON 2026-12-07 09:02 WIB: V1-V8 rerun (fresh cron context). Delta i18n NOL vs 08:27: HEAD:frontend/src 457f2b49 = origin/main:frontend/src; bundle hash index-DJY3ywff.js identik. origin/main maju 1 commit (68fb7f5, merge PR #92 bump filelock di backend/uv.lock) — di luar scope. Jules stable sessionCompleted 2026-10-28T09:40:19Z (idle 40d). PR #48 OPEN draft head 51d6439 CONFLICTING/DIRTY. Counters pinned: root 913/913/913, frontend 916/916/916, hardcoded 334/23 (CJK 0), dead 5. Build exit 0, 1.93s, 632.66 kB; raw key leak x4 (F-050) + dup edge_types block :91/:107 (F-051) masih ada. Verdict: FAIL. Report: .state/validation/audit-board-mirofish-i18n-cron/p01-audit.md",
+        "notes": "CRON 2026-12-07 18:12 WIB: F-050 BLOCKER FIXED (commit 851ba32 [skip ci], union 925x3 parity, bundle memuat zh/en/id). F-051 TIDAK TERBUKTI (grep count edge_types=1). F-053 FIXED (glob extglob+outside-root -> ../../locales/*.json). F-012/F-052 FIXED. Verdict tetap FAIL: F-029 (5 dead, owner) + F-030 (334 hardcoded) + F-013 (771kB eager). Card tetap REWORK.",
         "phase_ref": "",
         "updated_at": "2026-12-07T09:02:00+07:00"
       },
@@ -73,21 +73,21 @@
       {
         "card_id": "c-mirofish-cron-07",
         "title": "REWORK: Sync root locales/ with frontend/locales/ (parity verified 905 keys each)",
-        "status": "IN_PROGRESS",
+        "status": "VALIDATED",
         "severity": "MINOR",
         "finding_ref": "F-001",
         "assignee": "HERMES",
-        "notes": "VERIFIED 2026-10-28: Both root locales/ and frontend/locales/ on main branch have 905 keys each (zh/en/id). PR #48 branch has 1024 keys each. Parity achieved on both branches. Card VALIDATED.",
+        "notes": "CRON 2026-12-07 18:12: union-merge kedua tree 925/925/925, 0 root-only/frontend-only, commit 851ba32.",
         "phase_ref": ""
       },
       {
         "card_id": "c-mirofish-cron-08",
         "title": "REWORK: Update languages.json to match supported locales (3 of 8)",
-        "status": "IN_PROGRESS",
+        "status": "VALIDATED",
         "severity": "MINOR",
         "finding_ref": "F-012",
         "assignee": "JULES",
-        "notes": "PENDING: languages.json lists 8 languages (zh, en, es, fr, pt, ru, de, id) but only 3 have locale files (zh, en, id). Remove unsupported or add placeholders.",
+        "notes": "CRON 2026-12-07 18:12: languages.json dipersempit ke zh/en/id di kedua tree, commit 851ba32.",
         "phase_ref": ""
       },
       {
@@ -260,17 +260,26 @@
       {
         "card_id": "c-mirofish-cron-25",
         "title": "FIX: delete dead locale tree frontend/locales/ (unreferenced, 4 files, 908 keys)",
-        "status": "BACKLOG",
+        "status": "IN_PROGRESS",
         "severity": "MINOR",
         "finding_ref": "F-036,F-037",
         "assignee": "HERMES",
-        "notes": "CONFIRMED 2026-12-01 09:31: grep -rn 'locales' frontend/src returns only i18n/index.js using ../../../locales/ (root). frontend/locales/ has zero importers -> dead tree (en/zh/id/languages.json, 908 keys each). Deleting it closes F-036 and moots F-037 (only consumer was dead PlatformChooser.vue).",
+        "notes": "CRON 2026-12-07 18:12: SCOPE DIBALIK - frontend/locales/ kini AKTIF (dalam Vite root, glob fixed, F-053). Root locales/ kini duplikat pasif: putusan owner hapus root tree atau jadikan single-source sync script. Jangan hapus frontend tree.",
         "updated_at": "2026-12-01T11:39:42.433460+07:00"
+      },
+      {
+        "card_id": "c-mirofish-cron-26",
+        "title": "REWORK: Fix locale glob kosong di production build (F-053)",
+        "status": "VALIDATED",
+        "severity": "BLOCKER",
+        "finding_ref": "F-053",
+        "assignee": "HERMES",
+        "notes": "CRON 2026-12-07 18:12: extglob !(languages).json + path di luar Vite root -> Y0=Object.assign({}) kosong. Fix: ../../locales/*.json dalam-root. Bundle 771.63 kB memuat kamus zh/en/id. Commit 851ba32."
       }
     ],
     "coordination": [],
     "created_at": "2026-10-16T15:10:40.584640+00:00",
-    "updated_at": "2026-12-07T09:02:00+07:00"
+    "updated_at": "2026-12-07T18:12:00+07:00"
   },
-  "updated_at": "2026-12-07T09:02:00+07:00"
+  "updated_at": "2026-12-07T18:12:00+07:00"
 }

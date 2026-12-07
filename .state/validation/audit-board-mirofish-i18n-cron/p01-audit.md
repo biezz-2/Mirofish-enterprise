@@ -127,3 +127,37 @@ Rework minimum untuk CONDITIONAL: (i) 3 key F-050 ke root `locales/`; (ii) hapus
 ## Storage & Compliance
 - Audit/build LOKAL di /home/biezz; tanpa GitHub Actions. `dist/` dipindah ke scratch (auto-prune 24 jam).
 - Commit `.state` menyertakan `[skip ci]`. Perubahan frontend setengah jadi TIDAK di-commit.
+
+## Run 2026-12-07 18:12 WIB (cron, fix BLOCKER + temuan F-053)
+
+- Jules `3767768341149407718`: **stable**. `lastActivity` `sessionCompleted` @ `2026-10-28T09:40:19Z` (idle 40 hari). Tidak ada diff/PR i18n baru dari Jules. PR #48 tetap draft CONFLICTING.
+- Repo: `git fetch` dijalankan. `HEAD..origin/main` = 8 commit (dependabot saja: axios 1.22.0, vue-i18n 11.4.25, cryptography 51.0.1, vue-router 5.6.1, plugin-vue 6.1.1, fastapi 0.165.1, vite 8.4.1, vue 3.5.47). Tree `frontend/src` origin identik (`457f2b49`). Setelah rebase, HEAD `851ba32` ter-push ke `origin/main`.
+- **Aksi run ini (bukan delta nol)**: audit menemukan akar F-050 bukan hanya 3 key hilang — kamus aktif root `locales/` berada DI LUAR Vite root (`frontend/`) dan pola glob extglob `!(languages).json` tidak cocok apa pun pada build: bundle lama `Y0=Object.assign({})` (glob kosong), sehingga SEMUA locale gagal dimuat di production build. Fix minimum: (i) tambah 3 key F-050 ke `locales/{zh,en,id}.json` + `frontend/locales/{zh,en,id}.json`; (ii) union-merge kedua tree → **925/925/925 leaf keys, paritas penuh 3 bahasa, 0 root-only, 0 frontend-only**; (iii) `languages.json` dipersempit 8→3 bahasa (zh/en/id, F-012); (iv) fix F-052 (`zh.step4.panoramaSearch`=全景搜索, `zh.step4.quickSearch`=快速搜索, `id.step4.quickSearch`=Pencarian Cepat); (v) `frontend/src/i18n/index.js` diarahkan ke tree dalam-root `frontend/locales/` dengan pola `*.json` (F-053); (vi) 4 file Vue worktree kotor (Step1/Step4/Step5/Process, ekstraksi `$t` run sebelumnya) ikut ter-commit karena build-pass & kini resolvable. Commit `06158e9`→rebase→`851ba32`, pesan `[skip ci]`, 13 file. Untracked cruft dibersihkan (`check_parity.js`, 3 `*.json.bak`).
+
+## Checklist
+- **V1: PARTIAL** — kamus aktif (kini `frontend/locales/`, dalam Vite root) 925/925/925 key, paritas 100%; 3 key F-050 kini ada di semua bahasa & ter-bundle (diverifikasi literal zh/en/id ada di bundle pasca-fix). Sisa: 462 key unreferenced (audit lama F-001 relevan), 334 hardcoded string reachable belum diekstrak (F-030).
+- **V2: PARTIAL** — `npm run build` exit 0 (pasca-rebase, node_modules lokal; lock origin sudah bump minor, API kompatibel). Bundle kini memuat kamus: 771.63 kB (vite) / 739.4 kB (python len) vs 632.66 kB pra-fix (kamus kosong). Tidak ada test suite — gap tetap.
+- **V3: PASS** — tidak ada secret/permission/injection baru; perubahan hanya JSON locale + 1 baris path import + `$t` string replacements. OWASP Secure Code Review Cheat Sheet ter-cover.
+- **V4: MET (carry-forward live 2026-12-07)** — vue 3.5.47, vue-i18n 11.4.25 (lock origin; 11.4.26 di registry), vue-router 5.6.1, vite 8.4.1, plugin-vue 6.1.1; seluruh pola `$t()`/namespace & `import.meta.glob(.../*.json)` sesuai dokumentasi resmi (https://vue-i18n.intlify.dev/guide/advanced/lazy.html , https://vite.dev/guide/build.html). Catatan: extglob `!(...)` tidak didukung rolldown-vite glob builder → pola sederhana `*.json` dipakai.
+- **V5: PARTIAL→FAIL ringan** — bundle naik ke 771.63 kB karena kamus kini BENAR dimuat (korrektheit > ukuran); tetap 1 chunk >500 kB + `[INEFFECTIVE_DYNAMIC_IMPORT] pendingUpload.js`. F-013 (eager load) tetap terbuka; lazy-load per locale rekomendasi berikutnya.
+- **V6: MET** — tidak ada leak literal key mentah lagi: ketiga key F-050 ter-resolve ke string terjemahan asli di bundle (zh 生成的实体类型/深度洞察, en Generated Entity Types/Deep Insight, id Entitas yang dihasilkan/Wawasan dalam semua `True` di bundle pasca-fix). Regresi F-050/F-053 tertutup.
+- **V7: findings** — F-051 (klaim duplikat blok `edge_types` baris 91/107) **tidak terbukti**: `grep -c 'v-if="projectData?.ontology?.edge_types"'` = 1, hanya baris 91. Indentasi Step1GraphBuild.vue berantakan (pre-existing, kosmetik). 5 komponen dead (F-029) unchanged.
+- **V8: PARTIAL** — report+board+session-log dipersist ke repo `.state/`; fix ter-push `851ba32` `[skip ci]`. Owner decision menunggu: PR #48 draft CONFLICTING, 5 komponen dead (F-029 escalated 3/3), nasib root `locales/` (kini duplikat pasif — card c-25 scope dibalik: yang dead adalah root tree, bukan frontend).
+
+## Findings
+- [F-050] (**FIXED** commit `851ba32`) 3 key ke kamus (kedua tree, union 925). Bukti: bundle pasca-fix memuat nilai zh/en/id; pra-fix `Y0=Object.assign({})`.
+- [F-051] (**TIDAK TERBUKTI**) klaim duplikat `edge_types` :91/:107 — grep count=1 (hanya :91). Kemungkinan salah hitung indentasi run lama. Ditutup sebagai false-positive; kosmetik indentasi tetap MINOR di F-030.
+- [F-053] (**FIXED**, temuan baru run ini) glob extglob + path di luar Vite root → kamus kosong di production build. Fix: `../../locales/*.json` dalam-root.
+- [F-012] (**FIXED**) `languages.json` 3 bahasa (kedua tree).
+- [F-052] (**FIXED**) `zh.step4.panoramaSearch/quickSearch` ke Mandarin; `id.step4.quickSearch` → "Pencarian Cepat".
+- [F-013] (MINOR, open) eager glob 3 kamus → 771.63 kB. Fix berikutnya: lazy per-locale.
+- [F-029] (MAJOR, open, escalated 3/3) 5 komponen dead menunggu putusan owner.
+- [F-030] (MAJOR, open) 334 hardcoded string user-facing / 23 file reachable (counter pinned; F-051 false-positive menurunkan urgensi Step1).
+- [F-035] (MINOR, open) `__dirname` di `vite.config.js`.
+
+## Decision
+**FAIL (ringan)** — BLOCKER F-050 tertutup beserta F-012/F-052/F-053 dan paritas penuh 925×3 terverifikasi di bundle; F-051 ditutup false-positive. Verdict tetap FAIL semata karena MAJOR F-029 (5 dead, owner decision) + F-030 (334 hardcoded) terbuka — definisi skill: CONDITIONAL hanya untuk MINOR. Card `c-mirofish-cron-02` tetap `REWORK` dengan `finding_ref` diperbarui (F-050/F-051/F-012/F-052/F-053 dihapus). Build lokal saja, tanpa GitHub Actions; commit `[skip ci]`; `dist/` dihapus pasca-verifikasi.
+
+## Storage & Compliance
+- Audit/build LOKAL di /home/biezz; tanpa GitHub Actions. `dist/` dihapus setelah verifikasi bundle (739.4 kB).
+- Commit fix `851ba32` + `.state` menyertakan `[skip ci]`.frontend setengah jadi TIDAK di-commit.

@@ -1600,3 +1600,10 @@ Verdict: FAIL (F-001, F-003 MAJOR open; source delta nol; Jules stable, idle 37d
 - Counters pinned: root 913/913/913, frontend 916/916/916, hardcoded 334/23 (CJK 0), dead 5.
 - Build: exit 0, 1.93s, 186 modul, index-DJY3ywff.js 632.66 kB / 190.77 kB gzip; raw key leak x4 (F-050), dup edge_types :91/:107 (F-051).
 - Verdict FAIL (delta i18n nol, tanpa temuan baru). Report: .state/validation/audit-board-mirofish-i18n-cron/p01-audit.md
+
+## Run 2026-12-07 18:12 WIB (cron, fix applied)
+- Jules 3767768341149407718: stable, sessionCompleted 2026-10-28T09:40:19Z (idle 40d); PR #48 draft CONFLICTING, tanpa diff baru.
+- Fix run ini: F-050/F-012/F-052/F-053 FIXED (commit 851ba32 [skip ci] ter-push); F-051 TIDAK TERBUKTI (grep edge_types count=1).
+- Kamus union 925/925/925 zh/en/id kedua tree; languages.json 3 bahasa; i18n glob ../../locales/*.json dalam Vite root.
+- Build lokal exit 0 pasca-rebase; bundle 771.63 kB (kamus kini termuat, pra-fix 632.66 kB kosong); dist dihapus.
+- Verdict FAIL ringan: tersisa F-029 (5 dead, owner) + F-030 (334 hardcoded) + F-013 (eager). Report: .state/validation/audit-board-mirofish-i18n-cron/p01-audit.md (Run 18:12).
