@@ -502,3 +502,11 @@ Rework minimum untuk CONDITIONAL: (i) 3 key F-050 ke root `locales/`; (ii) hapus
 ## Storage & Compliance
 - Audit LOKAL di /home/biezz; tanpa GitHub Actions. Tidak ada artifact build baru run ini.
 - Commit `.state` menyertakan `[skip ci]`.
+
+## Addendum — cron audit 2026-12-08 01:35 WIB
+- Verdict: FAIL ringan (carry-forward). Delta nol vs run 01:03: source tree hash identik (frontend/src `22f46891`, frontend/locales `c7652cf`), HEAD `a483243` = origin/main (0/0), commit baru hanya `docs(state)` 0d4d0cf/a483243.
+- Jules session `3767768341149407718`: tool MCP Jules tidak tersedia di sesi cron ini; status carry-forward stable idle ~40 hari (sessionCompleted 2026-10-28T09:40:19Z).
+- PR #48: OPEN, head `51d6439`, mergeable UNKNOWN (live `gh`).
+- Kamus frontend/locales: 924 leaf keys x3 (zh/en/id), 0 missing, 0 empty (flatten langsung run ini).
+- Build tidak diulang atas tree identik (run 23:25 exit 0).
+- Temuan tetap: F-029 MAJOR (5 dead), F-030 MAJOR (334 hardcoded/23 file); F-013 eager + F-035 __dirname MINOR carry-forward. Card c-mirofish-cron-02 tetap REWORK.
