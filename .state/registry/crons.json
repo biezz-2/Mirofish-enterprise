@@ -75,6 +75,34 @@
       "build": "not rerun (tree+lock identical to 10:09 run)",
       "pr48_mergeable": "CONFLICTING",
       "delta": "nol pada source; PR mergeable UNKNOWN->CONFLICTING"
+    },
+    {
+      "job": "audit:mirofish-i18n",
+      "trigger": "cron scheduled run",
+      "schedule": "2026-12-06 11:54 WIB (UTC+07:00)",
+      "verdict": "FAIL",
+      "findings": [
+        "F-030 MAJOR: 343 hardcoded strings / 23 reachable components, CJK 0",
+        "F-029 MAJOR: 5 dead components, escalated 3/3",
+        "F-001 MINOR: 6 root-only keys present in root locales via vite glob (not dead) \u2014 F-001 closed not-a-bug",
+        "F-036 MINOR: frontend/locales dead tree",
+        "F-013 MINOR: eager locale glob chunk 632.29 kB",
+        "F-031 MINOR: PR #48 draft CONFLICTING, idle 39d",
+        "F-039 MINOR: 5 package patch drift"
+      ],
+      "report_path": ".state/validation/audit-board-mirofish-i18n-cron/p01-audit.md",
+      "run_time": "2026-12-06 11:54 WIB (UTC+07:00)",
+      "jules_status": "stable",
+      "jules_last_activity": "2026-10-28T09:40:19.353380Z",
+      "commit_behind_ahead": "0 behind, 0 ahead",
+      "head": "24f5cce",
+      "key_parity_root": "913/913/913",
+      "key_parity_frontend": "908/908/908",
+      "hardcoded_total": 343,
+      "hardcoded_cjk": 0,
+      "build": "not rerun (tree+lock identical to 10:09 run)",
+      "pr48_mergeable": "CONFLICTING",
+      "delta": "nol pada source; PR mergeable CONFLICTING (identik dengan run 10:43)"
     }
   ]
 }

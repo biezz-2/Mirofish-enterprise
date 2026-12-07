@@ -22,12 +22,12 @@
         "card_id": "c-mirofish-cron-02",
         "title": "Phase-Gate Validation V1–V8 hasil lokalisasi i18n Mirofish Enterprise",
         "status": "REWORK",
-        "severity": "MAJOR",
-        "finding_ref": "F-001, F-003, F-016, F-029, F-031",
+        "severity": "FAIL",
+        "finding_ref": "F-050, F-051, F-052, F-013, F-003, F-029, F-030, F-035, F-012",
         "assignee": "critic-subagent",
-        "notes": "CRON 2026-12-06 10:43 WIB: V1-V8 rerun ke-6. Jules stable (sessionCompleted 2026-10-28T09:40:19Z, idle 39 hari). HEAD 24f5cce; 0/0 vs origin/main; tree src 457f2b49 / locales e0fc84d2 / frontend/locales bf0dfcd4 / lock 1c2ffcbd identik run 10:09. Pinned: 343 hardcoded / 23 file, CJK 0; root 913/913/913, frontend 908/908/908, root-only 6, frontend-only 1, dead 5. Build tidak diulang (tree+lock identik; artefak 10:09 632295 B exit 0 valid). PR #48 OPEN draft head 51d6439 updatedAt 2026-10-28, mergeable UNKNOWN -> CONFLICTING (satu-satunya delta run ini). V4: registry npm tanpa rilis baru sejak 2026-12-03 (vue 3.5.47, vue-i18n 11.4.25, vue-router 5.6.1, vite 8.4.1, plugin-vue 6.1.1; lock masih 3.5.46/11.4.24/5.6.0/8.4.0/6.0.11). Verdict FAIL — delta source nol, run ke-6 berturut. Butuh keputusan owner: tutup PR #48 & refactor di main, atau bersihkan 5 dead component, atau hentikan cron.",
+        "notes": "CRON 2026-12-07 07:45 WIB: Jules stable (sessionCompleted 2026-10-28T09:40:19Z, idle 39 hari), no new activity. Repo HEAD dfdf646 = origin/main (0/0) TETAPI worktree KOTOR: 11 modified + 1 untracked (check_parity.js); edits uncommitted mtime 2026-12-06 18:16-18:22 pada Step1GraphBuild/Step4Report/Step5Interaction/Process.vue + frontend/locales (DEAD tree). AKAR MASALAH: app memuat kamus dari ROOT locales/ (frontend/src/i18n/index.js:4 -> ../../../locales/); refactor lokal menaruh 7 key ke frontend/locales (dead) -> F-050 BLOCKER: keys step1.generatedEntityTypes, step1.generatedRelationTypes, step4.deepInsight, step4.panoramaSearch, step4.quickSearch absen di root locales -> bundle memuat literal key path, UI render key mentah. F-051 MAJOR: Step1GraphBuild.vue blok 'Generated Relation Types' DUPLIKAT (edge_types render 2x). F-052 MINOR: frontend/locales/zh.json generatedRelationTypes berbahasa Indonesia + id 'Cepat Cari' janggal. Key parity root 942/942/942 (100%), frontend 945/945/945 (tapi aktif). Build npm ci+build exit 0, chunk 632.66 kB > 500 kB (V5 FAIL / F-013). V1 NOT MET, V2 PARTIAL, V3 none, V4 MET (vue 3.5.47/vue-i18n 11.4.26/vue-router 5.6.1/vite 8.4.1/plugin-vue 6.1.1 in range), V5 FAIL, V6 FAIL (worktree regresi raw-key), V7 findings, V8 needs work. F-029 5 dead comp cycle 3/3 -> eskalasi owner. VERDICT: FAIL. Delta vs run 2026-12-07 03:14: worktree kini KOTOR dengan refactor parsial RUSAK (F-050/F-051/F-052 baru); PR #48 tetap CONFLICTING/unmerged; produksi origin/main tak berubah. Rework minimal: pindahkan 7 key ke root locales 3 bahasa, hapus blok duplikat, ganti eager glob->dynamic import, putuskan 5 komponen dead. JANGAN commit worktree apa adanya.",
         "phase_ref": "",
-        "updated_at": "2026-12-06T10:43:00+07:00"
+        "updated_at": "2026-12-07T07:45:00+07:00"
       },
       {
         "card_id": "c-mirofish-cron-03",
@@ -201,9 +201,9 @@
         "severity": null,
         "finding_ref": "F-001,F-003,F-008",
         "assignee": "HERMES",
-        "notes": "RUN 2026-12-06 10:43 WIB: Jules 3767768341149407718 status stable, lastActivity sessionCompleted 2026-10-28T09:40:19.353380Z, idle 39 hari. Tidak ada aktivitas baru sejak lastAgentMessage 2026-10-15T11:04:39Z.",
+        "notes": "RUN 2026-12-07 07:45 WIB: Jules 3767768341149407718 status stable, lastActivity sessionCompleted 2026-10-28T09:40:19.353380Z, idle 39 hari. Tidak ada aktivitas baru sejak lastAgentMessage 2026-10-15T11:04:39Z (permintaan izin ganti pendekatan refactor, tak dijawab). Validasi i18n cron: verdict FAIL (F-050 BLOCKER wrong-locale-tree + F-051 duplikat + V5/F-013 chunk + F-029 dead comp). Worktree kotor, tak di-commit.",
         "phase_ref": "",
-        "updated_at": "2026-12-06T10:43:00+07:00"
+        "updated_at": "2026-12-07T07:45:00+07:00"
       },
       {
         "card_id": "c-mirofish-cron-20",
@@ -270,7 +270,7 @@
     ],
     "coordination": [],
     "created_at": "2026-10-16T15:10:40.584640+00:00",
-    "updated_at": "2026-12-06T10:43:00+07:00"
+    "updated_at": "2026-12-07T07:45:00+07:00"
   },
-  "updated_at": "2026-12-06T10:43:00+07:00"
+  "updated_at": "2026-12-07T07:45:00+07:00"
 }
