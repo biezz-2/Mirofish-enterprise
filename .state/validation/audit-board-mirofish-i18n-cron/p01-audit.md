@@ -409,3 +409,34 @@ Rework minimum untuk CONDITIONAL: (i) 3 key F-050 ke root `locales/`; (ii) hapus
 ## Storage & Compliance
 - Audit/build LOKAL di /home/biezz; tanpa GitHub Actions. `dist/` dipindah ke scratch cache.
 - Commit `.state` menyertakan `[skip ci]`.
+
+## Run 2026-12-07 23:57 WIB (cron, delta nol vs 23:25)
+
+- Jules `3767768341149407718`: tool `mcp__jules__get_session_state` tidak tersedia di sesi cron ini (tool_search 0 match, tool_describe not_found) — status carry-forward run 23:25: **stable**, `sessionCompleted` @ `2026-10-28T09:40:19Z` (idle 40 hari). PR #48 `OPEN`, head `51d6439`, `mergeable:UNKNOWN` (live `gh pr view 48` run ini). Tidak ada PR/code baru dari Jules.
+- Repo: `git fetch` dijalankan; HEAD `fe872c9` = `origin/main`, ahead/behind 0/0. Satu-satunya commit sejak `2bf0648` adalah `fe872c9` docs(state) run 23:25 — `git diff 2bf0648..HEAD -- frontend/src frontend/locales` KOSONG. `HEAD:frontend/src` = `22f46891...`, `HEAD:frontend/locales` = `c7652cf...` (identik 23:25). Worktree bersih.
+- Kamus: flatten `frontend/locales/{zh,en,id}.json` → 925/925/925, 0 missing terhadap zh, 0 empty (verifikasi langsung run ini).
+- Build lokal: TIDAK dijalankan ulang — source tree hash identik byte-for-byte dengan run 23:25 (build exit 0, `index-BDwxa4Pg.js` 773280 B). Hash identik adalah bukti deterministik; build ulang hanya membakar storage.
+- Hardcoded pinned: tidak dihitung ulang (sumber identik) — carry-forward 334 / 23 file, CJK 0 (F-030).
+
+## Checklist
+- **V1: PARTIAL** — kamus 925x3 paritas penuh; 334 hardcoded belum diekstrak (F-030).
+- **V2: PARTIAL** — JSON valid terverifikasi run ini; build exit 0 pada tree identik (run 23:25); tidak ada test suite (gap tetap).
+- **V3: PASS** — tidak ada kode sumber baru; tidak ada secret/authn/injection/SSRF baru.
+- **V4: MET (carry-forward 23:25, tidak berubah)** — vue-i18n 11.4.26, vite 8.4.1, vue 3.5.47, vue-router 5.6.1, plugin-vue 6.1.1. Docs: https://vue-i18n.intlify.dev/guide/advanced/lazy.html ; https://vite.dev/guide/features.html
+- **V5: FAIL ringan** — bundle 773.28 kB >500 kB; eager glob 3 kamus (F-013).
+- **V6: MET** — tidak ada regresi baru; source tree hash identik 23:25.
+- **V7: findings** — F-030 (334 hardcoded) + F-029 (5 dead) tetap terbuka.
+- **V8: PARTIAL** — report/board/session-log dipersist kedua tree; keputusan owner menggantung (PR #48, 5 dead).
+
+## Findings (carry-forward, tanpa temuan baru)
+- [F-013] (MINOR, open) eager `import.meta.glob` → 773.28 kB. Fix: lazy per-locale.
+- [F-029] (MAJOR, open, escalated 3/3) 5 komponen dead menunggu putusan owner.
+- [F-030] (MAJOR, open) 334 hardcoded / 23 file reachable, shipped di bundle.
+- [F-035] (MINOR, open) `__dirname` di `vite.config.js`.
+
+## Decision
+**FAIL (ringan, tidak berubah)** — delta nol vs 23:25. F-050/F-012/F-052/F-053 tetap FIXED; F-051 tetap false-positive. Verdict FAIL semata F-029 + F-030. Card `c-mirofish-cron-02` tetap `REWORK`.
+
+## Storage & Compliance
+- Audit LOKAL di /home/biezz; tanpa GitHub Actions. Tidak ada artifact build baru run ini.
+- Commit `.state` menyertakan `[skip ci]`.
