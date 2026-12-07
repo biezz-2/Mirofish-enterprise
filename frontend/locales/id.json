@@ -3,6 +3,7 @@
     "confirm": "Konfirmasi",
     "cancel": "Batal",
     "loading": "Memuat...",
+    "waiting": "Menunggu...",
     "error": "Galat",
     "success": "Berhasil",
     "completed": "Selesai",
@@ -76,7 +77,9 @@
     "promptPlaceholder": "// Jelaskan kebutuhan simulasi atau prediksi Anda dalam bahasa alami (mis. bagaimana tren opini publik jika kebijakan ini dirilis?)",
     "engineBadge": "Mesin: MiroFish-V1.0",
     "startEngine": "Mulai Mesin",
-    "initializing": "Menginisialisasi..."
+    "initializing": "Menginisialisasi...",
+    "graphTitle": "Jendela Graf Real-time",
+    "buildProcess": "Proses Build"
   },
   "main": {
     "layoutGraph": "Graf",
@@ -88,7 +91,10 @@
       "Jalankan Simulasi",
       "Pembuatan Laporan",
       "Interaksi Mendalam"
-    ]
+    ],
+    "generatedEntityTypes": "Tipe Entitas yang Dihasilkan",
+    "generatedRelationTypes": "Tipe Relasi yang Dihasilkan",
+    "deepInsight": "Wawasan Mendalam"
   },
   "step1": {
     "ontologyGeneration": "Pembuatan Ontologi",
@@ -113,7 +119,9 @@
     "examples": "Contoh",
     "connections": "Koneksi",
     "entity": "Entitas",
-    "relation": "Relasi"
+    "relation": "Relasi",
+    "generatedEntityTypes": "Entitas yang dihasilkan",
+    "generatedRelationTypes": "Jenis hubungan yang dihasilkan"
   },
   "step2": {
     "simInstanceInit": "Inisialisasi Instans Simulasi",
@@ -174,7 +182,6 @@
     "customTip": "Untuk simulasi pertama kali, sangat disarankan beralih ke 'Mode Kustom' dengan jumlah ronde lebih sedikit untuk pratinjau cepat dan meminimalkan risiko galat",
     "backToGraphBuild": "Kembali ke Pembangunan Graf",
     "startDualWorldSim": "Mulai Simulasi Paralel Dunia Ganda",
-    "startMultiWorldSim": "Mulai Simulasi Paralel Multi-Platform (7 Platform)",
     "profileModalAge": "Usia Terlihat",
     "profileModalGender": "Jenis Kelamin Terlihat",
     "profileModalCountry": "Negara/Wilayah",
@@ -199,7 +206,8 @@
     "projectId": "ID Proyek",
     "graphId": "ID Graf",
     "simulationId": "ID Simulasi",
-    "taskId": "ID Tugas"
+    "taskId": "ID Tugas",
+    "startMultiWorldSim": "Mulai Simulasi Paralel Multi-Platform (7 Platform)"
   },
   "step3": {
     "startGenerateReport": "Buat Laporan Hasil",
@@ -290,7 +298,10 @@
     "agentInterview": "Wawancara Agen",
     "interviewed": "Diwawancarai",
     "totalLabel": "Total",
-    "selectionReason": "Alasan Pemilihan"
+    "selectionReason": "Alasan Pemilihan",
+    "deepInsight": "Wawasan dalam",
+    "panoramaSearch": "Penelusuran Panorama",
+    "quickSearch": "Pencarian Cepat"
   },
   "step5": {
     "interactiveTools": "Perkakas Interaktif",
@@ -374,7 +385,8 @@
     "notStarted": "Belum dimulai",
     "roundsProgress": "{current}/{total} ronde",
     "untitledSimulation": "Simulasi Tanpa Judul",
-    "unknownFile": "Berkas tidak dikenal"
+    "unknownFile": "Berkas tidak dikenal",
+    "graphDataLoading": "Penghasilan data graf..."
   },
   "api": {
     "projectNotFound": "Proyek tidak ditemukan: {id}",
@@ -880,7 +892,12 @@
     "recency": "Bobot Kebaruan",
     "popularity": "Bobot Popularitas",
     "viralThreshold": "Ambang Viral",
-    "echoChamber": "Kekuatan Echo Chamber"
+    "echoChamber": "Kekuatan Echo Chamber",
+    "Kebaruan": "Periode Tinjauan",
+    "viral": "Viral",
+    "echo": "Gema",
+    "maxContent": "Konten Maksimum",
+    "active": "Aktif"
   },
   "dashboard": {
     "title": "Pusat Kendali Operasional MiroFish",

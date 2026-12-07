@@ -41,68 +41,69 @@
                
                <!-- Attributes -->
                <div class="detail-section" v-if="selectedOntologyItem.attributes?.length">
-                  <span class="section-label">ATTRIBUTES</span>
-                  <div class="attr-list">
-                     <div v-for="attr in selectedOntologyItem.attributes" :key="attr.name" class="attr-item">
-                        <span class="attr-name">{{ attr.name }}</span>
-                        <span class="attr-type">({{ attr.type }})</span>
-                        <span class="attr-desc">{{ attr.description }}</span>
-                     </div>
-                  </div>
-               </div>
+                  <span class="section-label">{{ $t('step1.attributes') }}</span>
+                                    <div class="attr-list">
+                                       <div v-for="attr in selectedOntologyItem.attributes" :key="attr.name" class="attr-item">
+                                          <span class="attr-name">{{ attr.name }}</span>
+                                          <span class="attr-type">({{ attr.type }})</span>
+                                          <span class="attr-desc">{{ attr.description }}</span>
+                                       </div>
+                                    </div>
+                                 </div>
 
-               <!-- Examples (Entity) -->
-               <div class="detail-section" v-if="selectedOntologyItem.examples?.length">
-                  <span class="section-label">EXAMPLES</span>
-                  <div class="example-list">
-                     <span v-for="ex in selectedOntologyItem.examples" :key="ex" class="example-tag">{{ ex }}</span>
-                  </div>
-               </div>
+                                 <!-- Examples (Entity) -->
+                                 <div class="detail-section" v-if="selectedOntologyItem.examples?.length">
+                                    <span class="section-label">{{ $t('step1.examples') }}</span>
+                                    <div class="example-list">
+                                       <span v-for="ex in selectedOntologyItem.examples" :key="ex" class="example-tag">{{ ex }}</span>
+                                    </div>
+                                 </div>
 
-               <!-- Source/Target (Relation) -->
-               <div class="detail-section" v-if="selectedOntologyItem.source_targets?.length">
-                  <span class="section-label">CONNECTIONS</span>
-                  <div class="conn-list">
-                     <div v-for="(conn, idx) in selectedOntologyItem.source_targets" :key="idx" class="conn-item">
-                        <span class="conn-node">{{ conn.source }}</span>
-                        <span class="conn-arrow">→</span>
-                        <span class="conn-node">{{ conn.target }}</span>
-                     </div>
-                  </div>
-               </div>
-            </div>
+                                 <!-- Source/Target (Relation) -->
+                                 <div class="detail-section" v-if="selectedOntologyItem.source_targets?.length">
+                                    <span class="section-label">{{ $t('step1.connections') }}</span>
+                                    <div class="conn-list">
+                                       <div v-for="(conn, idx) in selectedOntologyItem.source_targets" :key="idx" class="conn-item">
+                                          <span class="conn-node">{{ conn.source }}</span>
+                                          <span class="conn-arrow">→</span>
+                                          <span class="conn-node">{{ conn.target }}</span>
+                                       </div>
+                                    </div>
+                                 </div>
+                              </div>
+
+                              <!-- Generated Entity Types -->
+                              <div v-if="projectData?.ontology?.entity_types" class="tags-container" :class="{ 'dimmed': selectedOntologyItem }">
+                                 <span class="tag-label">{{ $t('step1.generatedEntityTypes') }}</span>
+                                 <div class="tags-list">
+                                    <span
+                                       v-for="entity in projectData.ontology.entity_types"
+                                       :key="entity.name"
+                                       class="entity-tag clickable"
+                                       @click="selectOntologyItem(entity, 'entity')"
+                                    >
+                                       {{ entity.name }}
+                                    </span>
+                                 </div>
+                              </div>
+
+                              <!-- Generated Relation Types -->
+                              <div v-if="projectData?.ontology?.edge_types" class="tags-container" :class="{ 'dimmed': selectedOntologyItem }">
+                                 <span class="tag-label">{{ $t('step1.generatedRelationTypes') }}</span>
+                                 <div class="tags-list">
+                                    <span
+                                       v-for="rel in projectData.ontology.edge_types"
+                                       :key="rel.name"
+                                       class="entity-tag clickable"
+                                       @click="selectOntologyItem(rel, 'relation')"
+                                    >
+                                       {{ rel.name }}
+                                    </span>
+                                 </div>
+                              </div>
           </div>
 
-          <!-- Generated Entity Tags -->
-          <div v-if="projectData?.ontology?.entity_types" class="tags-container" :class="{ 'dimmed': selectedOntologyItem }">
-            <span class="tag-label">GENERATED ENTITY TYPES</span>
-            <div class="tags-list">
-              <span 
-                v-for="entity in projectData.ontology.entity_types" 
-                :key="entity.name" 
-                class="entity-tag clickable"
-                @click="selectOntologyItem(entity, 'entity')"
-              >
-                {{ entity.name }}
-              </span>
-            </div>
-          </div>
-
-          <!-- Generated Relation Tags -->
-          <div v-if="projectData?.ontology?.edge_types" class="tags-container" :class="{ 'dimmed': selectedOntologyItem }">
-            <span class="tag-label">GENERATED RELATION TYPES</span>
-            <div class="tags-list">
-              <span 
-                v-for="rel in projectData.ontology.edge_types" 
-                :key="rel.name" 
-                class="entity-tag clickable"
-                @click="selectOntologyItem(rel, 'relation')"
-              >
-                {{ rel.name }}
-              </span>
-            </div>
-          </div>
-        </div>
+                  </div>
       </div>
 
       <!-- Step 02: Graph Build -->

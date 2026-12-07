@@ -77,7 +77,9 @@
     "promptPlaceholder": "// 用自然语言输入模拟或预测需求（例.武大若发布撤销肖某处分的公告，会引发什么舆情走向）",
     "engineBadge": "引擎: MiroFish-V1.0",
     "startEngine": "启动引擎",
-    "initializing": "初始化中..."
+    "initializing": "初始化中...",
+    "graphTitle": "实时知识图谱",
+    "buildProcess": "构建流程"
   },
   "main": {
     "layoutGraph": "图谱",
@@ -89,7 +91,10 @@
       "开始模拟",
       "报告生成",
       "深度互动"
-    ]
+    ],
+    "generatedEntityTypes": "生成的实体类型",
+    "generatedRelationTypes": "Jenis Relasi yang Dihasilkan",
+    "deepInsight": "深度洞察"
   },
   "step1": {
     "ontologyGeneration": "本体生成",
@@ -114,7 +119,9 @@
     "examples": "示例",
     "connections": "连接",
     "entity": "实体",
-    "relation": "关系"
+    "relation": "关系",
+    "generatedEntityTypes": "生成的实体类型",
+    "generatedRelationTypes": "生成的关系类型"
   },
   "step2": {
     "simInstanceInit": "模拟实例初始化",
@@ -199,7 +206,8 @@
     "projectId": "项目 ID",
     "graphId": "图谱 ID",
     "simulationId": "模拟 ID",
-    "taskId": "任务 ID"
+    "taskId": "任务 ID",
+    "startMultiWorldSim": "开始全平台(7平台)并行模拟"
   },
   "step3": {
     "startGenerateReport": "开始生成结果报告",
@@ -290,7 +298,10 @@
     "agentInterview": "Agent 采访",
     "interviewed": "已采访",
     "totalLabel": "总数",
-    "selectionReason": "选择理由"
+    "selectionReason": "选择理由",
+    "deepInsight": "深度洞察",
+    "panoramaSearch": "全景搜索",
+    "quickSearch": "快速搜索"
   },
   "step5": {
     "interactiveTools": "Interactive Tools",
@@ -374,7 +385,8 @@
     "notStarted": "未开始",
     "roundsProgress": "{current}/{total} 轮",
     "untitledSimulation": "未命名模拟",
-    "unknownFile": "未知文件"
+    "unknownFile": "未知文件",
+    "graphDataLoading": "图谱数据加载中..."
   },
   "api": {
     "projectNotFound": "项目不存在: {id}",

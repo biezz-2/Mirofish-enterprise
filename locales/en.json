@@ -77,7 +77,9 @@
     "promptPlaceholder": "// Describe your simulation or prediction requirement in natural language",
     "engineBadge": "Engine: MiroFish-V1.0",
     "startEngine": "Start Engine",
-    "initializing": "Initializing..."
+    "initializing": "Initializing...",
+    "graphTitle": "Real-time Knowledge Graph",
+    "buildProcess": "Build Process"
   },
   "main": {
     "layoutGraph": "Graph",
@@ -89,7 +91,10 @@
       "Run Simulation",
       "Report Generation",
       "Deep Interaction"
-    ]
+    ],
+    "generatedEntityTypes": "Generated Entity Types",
+    "generatedRelationTypes": "Generated Relation Types",
+    "deepInsight": "Deep Insight"
   },
   "step1": {
     "ontologyGeneration": "Ontology Generation",
@@ -114,7 +119,9 @@
     "examples": "EXAMPLES",
     "connections": "CONNECTIONS",
     "entity": "ENTITY",
-    "relation": "RELATION"
+    "relation": "RELATION",
+    "generatedEntityTypes": "Generated Entity Types",
+    "generatedRelationTypes": "Generated Relation Types"
   },
   "step2": {
     "simInstanceInit": "Simulation Instance Initialization",
@@ -199,7 +206,8 @@
     "projectId": "Project ID",
     "graphId": "Graph ID",
     "simulationId": "Simulation ID",
-    "taskId": "Task ID"
+    "taskId": "Task ID",
+    "startMultiWorldSim": "Start Multi-Platform (7-Platform) Parallel Simulation"
   },
   "step3": {
     "startGenerateReport": "Generate Report",
@@ -290,7 +298,10 @@
     "agentInterview": "Agent Interview",
     "interviewed": "Interviewed",
     "totalLabel": "Total",
-    "selectionReason": "Selection Reason"
+    "selectionReason": "Selection Reason",
+    "deepInsight": "Deep Insight",
+    "panoramaSearch": "Panorama Search",
+    "quickSearch": "Quick Search"
   },
   "step5": {
     "interactiveTools": "Interactive Tools",
@@ -374,7 +385,8 @@
     "notStarted": "Not started",
     "roundsProgress": "{current}/{total} rounds",
     "untitledSimulation": "Untitled simulation",
-    "unknownFile": "Unknown file"
+    "unknownFile": "Unknown file",
+    "graphDataLoading": "Graph data loading..."
   },
   "api": {
     "projectNotFound": "Project not found: {id}",
