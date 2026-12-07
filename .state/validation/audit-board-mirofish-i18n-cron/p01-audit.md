@@ -608,7 +608,7 @@ Rework minimum untuk CONDITIONAL: (i) 3 key F-050 ke root `locales/`; (ii) hapus
 - Audit LOKAL di /home/biezz; tanpa GitHub Actions. Tidak ada artifact build baru run ini.
 - Commit `.state` menyertakan `[skip ci]`.
 
-## Run 2026-12-08 04:16 WIB (cron, delta nol vs 03:44)
+## Run 2026-12-08 04:48 WIB (cron, delta nol vs 04:16)
 - Jules `3767768341149407718`: tool `mcp__jules__get_session_state` tidak tersedia di sesi cron ini (tool_search 0 match) — status carry-forward run 03:44: **stable**, `lastActivity=sessionCompleted` `2026-10-28T09:40:19Z` (idle ~41 hari). PR #48 `OPEN`/`isDraft:true`, head `51d6439`, `mergeable:UNKNOWN`, `updatedAt 2026-10-28T09:40:40Z` (live `gh pr view 48` run ini). Tidak ada PR/code baru dari Jules.
 - Repo: `git fetch` dijalankan; HEAD `fb321ee` = `origin/main`, ahead/behind 0/0. `git diff 88eb8b1..HEAD -- frontend/src frontend/locales locales` KOSONG (0 baris). `HEAD:frontend/src` = `22f46891...`, `HEAD:frontend/locales` = `c7652cf...` (identik 03:44). Worktree bersih, tidak ada `frontend/dist`.
 - Kamus: flatten langsung run ini → `locales/` 925/925/925, `frontend/locales/` 925/925/925, 0 missing, 0 empty, paritas zh/en/id penuh kedua tree. `languages.json` = [zh, en, id].
@@ -621,7 +621,7 @@ Rework minimum untuk CONDITIONAL: (i) 3 key F-050 ke root `locales/`; (ii) hapus
 - **V3: PASS** — tidak ada kode sumber baru; tidak ada secret/authn/injection/SSRF baru.
 - **V4: MET (carry-forward 03:44, tidak berubah)** — vue-i18n 11.4.26, vite 8.4.1, vue 3.5.47, vue-router 5.6.1, plugin-vue 6.1.1. Docs: https://vue-i18n.intlify.dev/guide/advanced/lazy.html ; https://vite.dev/guide/features.html
 - **V5: FAIL ringan** — bundle 773.28 kB >500 kB; eager glob 3 kamus (F-013).
-- **V6: MET** — tidak ada regresi baru; source tree hash identik 03:44.
+- **V6: MET** — tidak ada regresi baru; source tree hash identik 04:16.
 - **V7: findings** — F-030 (334 hardcoded) + F-029 (5 dead) tetap terbuka.
 - **V8: PARTIAL** — report/board/session-log dipersist kedua tree; keputusan owner menggantung (PR #48 draft UNKNOWN, 5 dead).
 
@@ -632,7 +632,7 @@ Rework minimum untuk CONDITIONAL: (i) 3 key F-050 ke root `locales/`; (ii) hapus
 - [F-035] (MINOR, open) `__dirname` di `vite.config.js`.
 
 ## Decision
-**FAIL (ringan, tidak berubah)** — delta nol vs 03:44. F-050/F-012/F-052/F-053 tetap FIXED; F-051 tetap false-positive. Verdict FAIL semata F-029 + F-030. Card `c-mirofish-cron-02` tetap `REWORK`.
+**FAIL (ringan, tidak berubah)** — delta nol vs 04:16. F-050/F-012/F-052/F-053 tetap FIXED; F-051 tetap false-positive. Verdict FAIL semata F-029 + F-030. Card `c-mirofish-cron-02` tetap `REWORK`.
 
 ## Storage & Compliance
 - Audit LOKAL di /home/biezz; tanpa GitHub Actions. Tidak ada artifact build baru run ini.
