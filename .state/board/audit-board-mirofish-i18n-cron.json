@@ -23,11 +23,11 @@
         "title": "Phase-Gate Validation V1–V8 hasil lokalisasi i18n Mirofish Enterprise",
         "status": "REWORK",
         "severity": "FAIL",
-        "finding_ref": "F-013, F-029, F-030",
+        "finding_ref": "F-029, F-030",
         "assignee": "critic-subagent",
-        "notes": "CRON 2026-12-07 20:10 WIB (delta nol vs 19:37): Jules stable idle 40 hari, PR #48 OPEN draft CONFLICTING head 51d6439. Kamus 925/925/925 kedua tree paritas penuh, languages.json [zh,en,id]. Build lokal exit 0 bundle 773.28 kB hash BDwxa4Pg identik, dist dipindah ke scratch. Hardcoded pinned 334/23 file CJK 0 (F-030). Verdict tetap FAIL: F-029 + F-030 (F-013 MINOR). Lihat validation/audit-board-mirofish-i18n-cron/p01-audit.md run 20:10.",
+        "notes": "CRON 2026-12-07 22:20 WIB (delta nol vs 21:46): Jules stable idle 40 hari, PR #48 OPEN draft head 51d6439 mergeable UNKNOWN. Kamus 925/925/925 kedua tree paritas penuh, languages.json [zh,en,id]. Build lokal exit 0 bundle 773.28 kB hash BDwxa4Pg identik, dist dibersihkan pasca-verifikasi. Hardcoded pinned 334/23 file CJK 0 (F-030). Verdict tetap FAIL: F-029 + F-030 (F-013 MINOR). Lihat validation/audit-board-mirofish-i18n-cron/p01-audit.md run 22:20.",
         "phase_ref": "",
-        "updated_at": "2026-12-07T19:37:00+07:00"
+        "updated_at": "2026-12-07T22:20:00+07:00"
       },
       {
         "card_id": "c-mirofish-cron-03",
@@ -279,7 +279,7 @@
     ],
     "coordination": [],
     "created_at": "2026-10-16T15:10:40.584640+00:00",
-    "updated_at": "2026-12-07T20:10:00+07:00"
+    "updated_at": "2026-12-07T22:20:00+07:00"
   },
-  "updated_at": "2026-12-07T19:03:00+07:00"
+  "updated_at": "2026-12-07T22:20:00+07:00"
 }
