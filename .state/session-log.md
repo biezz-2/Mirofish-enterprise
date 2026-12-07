@@ -1607,3 +1607,9 @@ Verdict: FAIL (F-001, F-003 MAJOR open; source delta nol; Jules stable, idle 37d
 - Kamus union 925/925/925 zh/en/id kedua tree; languages.json 3 bahasa; i18n glob ../../locales/*.json dalam Vite root.
 - Build lokal exit 0 pasca-rebase; bundle 771.63 kB (kamus kini termuat, pra-fix 632.66 kB kosong); dist dihapus.
 - Verdict FAIL ringan: tersisa F-029 (5 dead, owner) + F-030 (334 hardcoded) + F-013 (eager). Report: .state/validation/audit-board-mirofish-i18n-cron/p01-audit.md (Run 18:12).
+
+## 2026-12-07 19:03 WIB — cron audit i18n (delta nol vs 18:12)
+- Jules 3767768341149407718: stable, sessionCompleted 2026-10-28T09:40:19Z, idle 40 hari. PR #48 OPEN draft CONFLICTING head 51d6439 (gh live).
+- Repo: HEAD 4ef1549 = origin/main (0 behind). Tree frontend/src identik. Kamus 925/925/925 kedua tree.
+- Build lokal npm ci + vite build exit 0; bundle 773.28 kB (kamus termuat), dist dihapus.
+- Hardcoded pinned 334/23 file CJK 0 (F-030); shipped-in-bundle terkonfirmasi. Verdict FAIL tetap: F-029 + F-030 + F-013.

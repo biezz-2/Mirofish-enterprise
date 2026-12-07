@@ -161,3 +161,34 @@ Rework minimum untuk CONDITIONAL: (i) 3 key F-050 ke root `locales/`; (ii) hapus
 ## Storage & Compliance
 - Audit/build LOKAL di /home/biezz; tanpa GitHub Actions. `dist/` dihapus setelah verifikasi bundle (739.4 kB).
 - Commit fix `851ba32` + `.state` menyertakan `[skip ci]`.frontend setengah jadi TIDAK di-commit.
+
+## Run 2026-12-07 19:03 WIB (cron, delta nol vs 18:12)
+
+- Jules `3767768341149407718`: **stable**. `lastActivity` `sessionCompleted` @ `2026-10-28T09:40:19Z` (idle 40 hari); `lastAgentMessage` `2026-10-15T11:04:39Z` (permintaan izin ganti pendekatan tidak pernah dijawab). PR #48 `OPEN`/`isDraft:true`, head `51d6439`, `mergeable:CONFLICTING`, `mergeStateStatus:DIRTY`, `updatedAt 2026-10-28T09:40:40Z` (diverifikasi `gh pr view 48` live run ini).
+- Repo: `git fetch` dijalankan. HEAD `4ef1549` = `origin/main`, `rev-list HEAD..origin/main` = 0. `HEAD:frontend/src` = `origin/main:frontend/src` = `22f46891...` → sumber i18n tidak berubah vs run 18:12. Worktree bersih.
+- Kamus: `i18n_verify.py` → ROOT 925/925/925, FRONTEND 925/925/925, paritas en/zh/id penuh kedua tree, 0 root-only, 0 frontend-only. `languages.json` identik kedua tree, 3 bahasa (zh/en/id). Nilai F-052 tetap: zh `panoramaSearch`=全景搜索, `quickSearch`=快速搜索; id `quickSearch`=Pencarian Cepat. F-051 tetap false-positive: `grep -c 'projectData?.ontology?.edge_types'` = 1 (baris 91).
+- Build LOKAL: `npm ci --prefer-offline` exit 0 (0 vuln) lalu `npm run build` exit 0, vite v8.4.1, 190 modul, `dist/assets/index-BDwxa4Pg.js` 773.28 kB / 238.64 kB gzip (run 18:12: 771.63 kB pada node_modules pra-ci; selisih dari lock-faithful ci penuh). Warning tetap: chunk >500 kB + `[INEFFECTIVE_DYNAMIC_IMPORT] pendingUpload.js` + `__dirname` configLoader (F-035). Kamus ter-bundle (bukan kosong — F-053 tetap tertutup): literal zh/en/id ada di bundle.
+- Hardcoded pinned (`i18n_strings.py`, reachable-only): **334 / 23 file, CJK 0** — identik run 18:12. Teratas: Panel4WebhookManager 40, Panel1CalibrationMatrix 37, Panel6AuditSecurity 37, Panel2GraphExplorer 34, Panel3SwarmConsole 22, DocsView 21. Shipped-in-bundle (`i18n_shipped.py`): 'Prediction Report' x1, 'Waiting for Report Agent' x2, 'Agen Swarm Aktif' x1, 'Silakan pilih dokumen' x1, 'Daftar Langganan Webhook Aktif' x1, 'Checkpoints WAL: Aktif' x1 → F-030 terkonfirmasi terkirim ke pengguna. Dead components tetap 5 (F-029): HealthCards, JobRecoveryTable, PlatformChooser, Step0DeepResearch, Process.vue.
+
+## Checklist
+- **V1: PARTIAL** — kamus 925×3 paritas penuh kedua tree; refactor UI belum tuntas: 334 string hardcoded reachable belum diekstrak (F-030).
+- **V2: PARTIAL** — JSON valid, build exit 0 lock-faithful; tidak ada test suite (gap tetap).
+- **V3: PASS** — tidak ada kode sumber baru run ini; tidak ada secret/authn/injection/SSRF baru.
+- **V4: MET (live run ini)** — registry npm 2026-12-07: vue-i18n 11.4.26 latest (lock 11.4.25, caret `^11.4.25` terpenuhi), vite 8.4.1 = lock, vue 3.5.47 = lock, vue-router 5.6.1 = lock, plugin-vue 6.1.1 = lock. Docs primer diakses 2026-12-07: https://vue-i18n.intlify.dev/guide/advanced/lazy.html — "Loading all of your localization files at once is overkill"; pola eager glob saat ini bertentangan dengan panduan lazy-load (mendukung F-013). https://vite.dev/guide/features.html (import.meta.glob).
+- **V5: FAIL ringan** — bundle 773.28 kB >500 kB; eager glob memuat 3 kamus (F-013).
+- **V6: MET** — tidak ada regresi baru: kamus termuat di bundle, tidak ada literal key mentah F-050; shipped strings F-030 bukan regresi run ini (pre-existing).
+- **V7: findings** — F-030 (334 hardcoded) + F-029 (5 dead) tetap; F-051 false-positive terkonfirmasi ulang (grep count=1).
+- **V8: PARTIAL** — report/board/session-log dipersist kedua tree `.state/`; keputusan owner masih menggantung (PR #48 CONFLICTING, 5 dead, root locales/ duplikat pasif c-25).
+
+## Findings (carry-forward, tanpa temuan baru)
+- [F-013] (MINOR, open) eager `import.meta.glob` → 773.28 kB. Fix: lazy per-locale sesuai panduan Vue I18n.
+- [F-029] (MAJOR, open, escalated 3/3) 5 komponen dead menunggu putusan owner.
+- [F-030] (MAJOR, open) 334 hardcoded string user-facing / 23 file reachable, terkonfirmasi shipped di bundle.
+- [F-035] (MINOR, open) `__dirname` di `vite.config.js` (warning configLoader native).
+
+## Decision
+**FAIL (ringan, tidak berubah)** — delta nol vs run 18:12 (tree sumber identik, PR #48 statis, Jules idle 40 hari). BLOCKER F-050 tetap tertutup; F-051 tetap false-positive; F-012/F-052/F-053 tetap FIXED. Verdict FAIL semata karena MAJOR F-029 + F-030 terbuka. Card `c-mirofish-cron-02` tetap `REWORK`. Build lokal saja, tanpa GitHub Actions; commit `[skip ci]`; `dist/` dihapus.
+
+## Storage & Compliance
+- Audit/build LOKAL di /home/biezz; tanpa GitHub Actions. `dist/` dihapus (`i18n_shipped.py`: dist cleaned True).
+- Commit `.state` menyertakan `[skip ci]`.
