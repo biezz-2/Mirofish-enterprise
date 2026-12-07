@@ -25,9 +25,9 @@
         "severity": "FAIL",
         "finding_ref": "F-029, F-030",
         "assignee": "critic-subagent",
-        "notes": "Run 2026-12-08 06:23 WIB: delta nol vs 05:50 (source tree hash identik 22f46891/c7652cf, HEAD 97f9004=origin/main 0/0); kamus 925x3 paritas penuh terverifikasi langsung run ini (flatten); Jules stable idle ~41d (MCP unavailable, carry-forward); PR #48 OPEN draft head 51d6439 CONFLICTING (live gh); build tidak diulang atas tree identik; verdict FAIL ringan, FAIL semata F-029+F-030. F-050/F-012/F-052/F-053 FIXED; F-051 false-positive.",
+        "notes": "Run 2026-12-08 06:55 WIB: delta nol vs 06:23 (source tree hash identik 22f46891/c7652cf, HEAD 628ce13=origin/main 0/0); kamus 925x3 paritas penuh terverifikasi langsung run ini (flatten); hardcoded pinned counter 334/23 CJK 0 terverifikasi langsung; Jules stable idle ~41d (LIVE via Omnigate run ini, sessionCompleted 2026-10-28T09:40:19Z); PR #48 OPEN draft head 51d6439 mergeable UNKNOWN (live gh); build tidak diulang atas tree identik; verdict FAIL ringan, FAIL semata F-029+F-030. F-050/F-012/F-052/F-053 FIXED; F-051 false-positive.",
         "phase_ref": "",
-        "updated_at": "2026-12-08T00:30:00+07:00"
+        "updated_at": "2026-12-08T06:55:00+07:00"
       },
       {
         "card_id": "c-mirofish-cron-03",
@@ -279,7 +279,7 @@
     ],
     "coordination": [],
     "created_at": "2026-10-16T15:10:40.584640+00:00",
-    "updated_at": "2026-12-08T06:23:00+07:00"
+    "updated_at": "2026-12-08T06:55:00+07:00"
   },
   "updated_at": "2026-12-08T06:23:00+07:00"
 }
