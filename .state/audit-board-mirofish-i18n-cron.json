@@ -23,9 +23,9 @@
         "title": "Phase-Gate Validation V1–V8 hasil lokalisasi i18n Mirofish Enterprise",
         "status": "REWORK",
         "severity": "MAJOR",
-        "finding_ref": "F-001, F-003, F-016, F-029, F-031",
+        "finding_ref": "F-013, F-029, F-030, F-035",
         "assignee": "critic-subagent",
-        "notes": "CRON 2026-12-06 10:43 WIB: V1-V8 rerun ke-6. Jules stable (sessionCompleted 2026-10-28T09:40:19Z, idle 39 hari). HEAD 24f5cce; 0/0 vs origin/main; tree src 457f2b49 / locales e0fc84d2 / frontend/locales bf0dfcd4 / lock 1c2ffcbd identik run 10:09. Pinned: 343 hardcoded / 23 file, CJK 0; root 913/913/913, frontend 908/908/908, root-only 6, frontend-only 1, dead 5. Build tidak diulang (tree+lock identik; artefak 10:09 632295 B exit 0 valid). PR #48 OPEN draft head 51d6439 updatedAt 2026-10-28, mergeable UNKNOWN -> CONFLICTING (satu-satunya delta run ini). V4: registry npm tanpa rilis baru sejak 2026-12-03 (vue 3.5.47, vue-i18n 11.4.25, vue-router 5.6.1, vite 8.4.1, plugin-vue 6.1.1; lock masih 3.5.46/11.4.24/5.6.0/8.4.0/6.0.11). Verdict FAIL — delta source nol, run ke-6 berturut. Butuh keputusan owner: tutup PR #48 & refactor di main, atau bersihkan 5 dead component, atau hentikan cron.",
+        "notes": "Run 2026-12-07 20:42 WIB: delta nol vs 20:10. Jules stable idle 40d (sessionCompleted 2026-10-28T09:40:19Z). PR #48 OPEN draft head 51d6439 mergeable UNKNOWN. HEAD e1cb674 = origin/main 0/0; frontend/src 22f46891, locales c7652cf identik. Kamus 925x3 paritas penuh kedua tree, languages [zh,en,id]. Build lokal exit 0, index-BDwxa4Pg.js 773280 B hash identik, dist ke scratch. Hardcoded pinned 334/23 CJK 0. Verdict FAIL ringan; F-013/F-029/F-030/F-035 carry-forward. Card tetap REWORK.",
         "phase_ref": "",
         "updated_at": "2026-12-06T10:43:00+07:00"
       },
@@ -270,7 +270,7 @@
     ],
     "coordination": [],
     "created_at": "2026-10-16T15:10:40.584640+00:00",
-    "updated_at": "2026-12-06T10:43:00+07:00"
+    "updated_at": "2026-12-07T20:42:00+07:00"
   },
-  "updated_at": "2026-12-06T10:43:00+07:00"
+  "updated_at": "2026-12-07T20:42:00+07:00"
 }
