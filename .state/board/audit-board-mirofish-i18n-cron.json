@@ -25,7 +25,7 @@
         "severity": "FAIL",
         "finding_ref": "F-029, F-030",
         "assignee": "critic-subagent",
-        "notes": "Run 2026-12-08 01:35 WIB: delta nol vs 01:03 (source tree hash identik 22f46891/c7652cf, HEAD a483243=origin/main 0/0, commit baru hanya docs(state) 0d4d0cf/a483243). Jules stable idle ~40d (tool MCP Jules tidak tersedia di sesi cron ini, carry-forward 01:03), PR #48 OPEN head 51d6439 mergeable UNKNOWN (live gh). Kamus frontend/locales 924x3 flat paritas penuh 0 missing/empty (flatten langsung run ini); build tidak diulang atas tree identik (exit 0 run 23:25). Verdict FAIL ringan: F-029 MAJOR (5 dead) + F-030 MAJOR (334 hardcoded/23 file); F-013 eager + F-035 __dirname MINOR carry-forward. | run 2026-12-08 02:07: delta nol vs 01:35, verdict FAIL ringan tetap (F-029+F-030).",
+        "notes": "Run 2026-12-08 02:39 WIB: delta nol vs 02:07 (source tree hash identik 22f46891/c7652cf, HEAD 936b486=origin/main 0/0, commit baru hanya docs(state)). Jules stable idle ~41d (tool MCP Jules tidak tersedia di sesi cron ini, carry-forward 02:07), PR #48 OPEN head 51d6439 mergeable UNKNOWN (live gh). Kamus frontend/locales 925x3 flat paritas penuh 0 missing/empty (flatten langsung run ini); build tidak diulang atas tree identik (exit 0 run sebelumnya). Verdict FAIL ringan: F-029 MAJOR (5 dead, owner) + F-030 MAJOR (334 hardcoded/23 file); F-013 eager + F-035 __dirname MINOR carry-forward. | run 2026-12-08 02:39: delta nol vs 02:07, verdict FAIL ringan tetap (F-029+F-030).",
         "phase_ref": "",
         "updated_at": "2026-12-08T00:30:00+07:00"
       },
