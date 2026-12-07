@@ -94,3 +94,36 @@ Rework minimum untuk CONDITIONAL: (i) 3 key F-050 ke root `locales/`; (ii) hapus
 ## Storage & Compliance
 - Audit/build LOKAL di /home/biezz; tanpa GitHub Actions. `dist/` dipindah ke scratch (auto-prune 24 jam) setelah verifikasi.
 - Commit `.state` menyertakan `[skip ci]`. Perubahan frontend yang rusak TIDAK di-commit.
+
+## Run 2026-12-07 09:02 WIB (cron, delta i18n nol)
+
+- Jules `3767768341149407718`: **stable**. `lastActivity` `sessionCompleted` @ `2026-10-28T09:40:19Z` (idle 40 hari); `lastAgentMessage` `2026-10-15T11:04:39Z` (permintaan izin ganti pendekatan tidak pernah dijawab). PR #48 `OPEN`/`isDraft:true`, head `51d6439`, `mergeable:CONFLICTING`, `mergeStateStatus:DIRTY`, `updatedAt 2026-10-28T09:40:40Z`.
+- Repo: `git fetch` dijalankan. HEAD `4692fe3`; `origin/main` `68fb7f5` (Merge PR #92: bump filelock 4.2.9→4.3.0 di `/backend`). Satu-satunya perubahan upstream sejak run 08:27 = `backend/uv.lock` (+9/−7), **tidak menyentuh frontend**. `HEAD:frontend/src` = `origin/main:frontend/src` = `457f2b493b06d9daba3e619051349b02b089cf56` → sumber i18n tidak berubah.
+- Worktree kotor tidak berubah: 4 vue + 3 `frontend/locales/*.json` (mtime 2026-12-06 18:16) + untracked `check_parity.js`.
+
+## Checklist
+- **V1: NOT MET** — kamus aktif root `locales/` 913/913/913 key, paritas 3 bahasa 100%; tetapi 3 key dipakai komponen live absen di root: `step1.generatedEntityTypes`, `step1.generatedRelationTypes`, `step4.deepInsight`. Counter pinned (`i18n_strings.py`, reachable-only): **334 / 23 file, CJK 0**.
+- **V2: PARTIAL** — `npm run build` exit 0, 1.93 s, 186 modul, `dist/assets/index-DJY3ywff.js` 632.66 kB / 190.77 kB gzip (hash bundle identik run 08:27). Tidak ada test suite.
+- **V3: PASS** — tidak ada kode baru di run ini; tree sumber identik. Tidak ada secret/authn/injection/SSRF baru.
+- **V4: MET (carry-forward run 08:27, registry npm 2026-12-07)** — vue 3.5.47, vue-i18n 11.4.26, vue-router 5.6.1, vite 8.4.1, @vitejs/plugin-vue 6.1.1; lock-faithful (vue 3.5.46 / vue-i18n 11.4.24 / vite 8.4.0 / plugin-vue 6.0.11) sesuai caret. Docs: https://vue-i18n.intlify.dev/guide/advanced/lazy.html , https://vite.dev/guide/build.html.
+- **V5: FAIL** — chunk tunggal 632.66 kB > 500 kB; `[INEFFECTIVE_DYNAMIC_IMPORT] src/store/pendingUpload.js`; eager `import.meta.glob` memuat 3 kamus saat startup (F-013).
+- **V6: FAIL** — bundle memuat literal key mentah `step1.generatedEntityTypes` x1, `step1.generatedRelationTypes` x2, `step4.deepInsight` x1 → vue-i18n merender path key ke pengguna.
+- **V7: findings** — F-051 duplikat blok `v-if="projectData?.ontology?.edge_types"` di `Step1GraphBuild.vue:91` & `:107` masih ada; 5 komponen dead (F-029) tidak berubah.
+- **V8: needs work** — report/board/session-log dipersist; keputusan owner masih menggantung (PR #48, 5 komponen dead, worktree kotor).
+
+## Findings (carry-forward, tanpa temuan baru)
+- [F-050] (BLOCKER, open) 3 key dipakai komponen live absen di kamus aktif root `locales/`. Fix: tambah ke `locales/{en,zh,id}.json`.
+- [F-051] (MAJOR, open) blok `edge_types` duplikat `Step1GraphBuild.vue:91/107`.
+- [F-013] (MINOR, open) eager `import.meta.glob` → 632.66 kB.
+- [F-029] (MAJOR, open, escalated 3/3) 5 komponen dead.
+- [F-030] (MAJOR, open) 334 hardcoded string user-facing / 23 file reachable.
+- [F-052] (MINOR, open) `zh.json` nilai berbahasa Indonesia; `id.json` "Cepat Cari" tidak baku.
+- [F-012] (MINOR, open) `languages.json` 8 bahasa vs 3 file locale.
+- [F-035] (MINOR, open) `__dirname` di `vite.config.js`.
+
+## Decision
+**FAIL** — delta i18n nol vs run 08:27 (tree `frontend/src` identik, bundle hash identik, PR #48 statis, Jules idle 40 hari). Satu-satunya perubahan upstream: merge dependabot `backend/uv.lock` (filelock 4.3.0), di luar scope i18n. F-050 BLOCKER + F-051 MAJOR + F-013/F-029/F-030 tetap terbuka. Card `c-mirofish-cron-02` tetap `REWORK`.
+
+## Storage & Compliance
+- Audit/build LOKAL di /home/biezz; tanpa GitHub Actions. `dist/` dipindah ke scratch (auto-prune 24 jam).
+- Commit `.state` menyertakan `[skip ci]`. Perubahan frontend setengah jadi TIDAK di-commit.
