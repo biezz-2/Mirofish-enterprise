@@ -1,23 +1,23 @@
 # Validation Report — audit-board-mirofish-i18n-cron/p01-audit
-- Date: 2026-12-08 18:54 WIB cron audit
+- Date: 2026-12-08 19:28 WIB cron audit
 - Reviewer context: independent cron audit; Jules implementation context separate — yes
 - Repository: https://github.com/biezz-2/Mirofish-enterprise
 - Jules session 3767768341149407718 (LIVE via Omnigate jules::get_session_state, invoke_write tier1): status stable, idle ~41d, lastActivity sessionCompleted 2026-10-28T09:40:19Z
 - PR #48 (gh live): OPEN draft, head 51d6439b9888, mergeable CONFLICTING, title feat(i18n): Refactor components Process.vue and PlatformChooser.vue
-- HEAD f472f60 = origin/main (git fetch run ini, rev-list HEAD..origin/main = 0)
-- Tree hash: frontend/src 22f46891d902f9e81692ba87ed9592ffec21d59e, frontend/locales c7652cf8270a9d1ccecfc3cd98f57f31b149b34a — identik vs audit 18:21 (delta nol pada source; delta sejak 18:21 hanya commit .state f472f60)
-- Counting rule: pinned `.state/tools/i18n_strings.py` (user-facing hardcoded, dead files excluded); ad-hoc template CJK grep tidak dibandingkan — counter pinned yang dipakai antar-run.
+- HEAD d40487d = origin/main (git fetch run ini, rev-list HEAD..origin/main = 0, origin/main..HEAD = 0)
+- Tree hash: frontend/src 22f46891d902f9e81692ba87ed9592ffec21d59e, frontend/locales c7652cf8270a9d1ccecfc3cd98f57f31b149b34a — identik vs 18:54 (delta nol pada source; delta sejak 18:54 hanya commit .state 99bd662+d40487d, frontend/ diff kosong)
+- Counting rule: pinned `.state/tools/i18n_strings.py` (user-facing hardcoded, dead files excluded); ad-hoc template CJK grep tidak dibandingkan — counter pinned dipakai antar-run.
 - Verdict: FAIL (ringan, tidak berubah)
 
 ## Checklist
 - V1 PARTIAL: kamus zh/en/id 925x3 paritas penuh, 0 missing vs union, 0 empty, CJK pada en/id 0 (terverifikasi langsung run ini, frontend/locales). Kriteria refactor UI belum tuntas.
-- V2: build tidak diulang run ini (tree source identik vs 18:21; build 18:21 lulus exit 0, 3.46s). Counter pinned `.state/tools/i18n_strings.py` run ini: hardcoded user-facing total 334, CJK 0, files 23; dead components 5 dari 30 (reachable 25).
+- V2: build lokal run ini lulus exit 0 (vite 3.01s, 190 modules; chunk >500 kB warning). Counter pinned `.state/tools/i18n_strings.py` run ini: hardcoded user-facing total 334, CJK 0, files 23; dead components 5 dari 30 (reachable 25).
 - V3: tidak ada perubahan source frontend run ini; tidak ada temuan keamanan baru.
-- V4: tidak ada dependensi/version frontend berubah run ini; tidak ada klaim version-sensitive baru.
-- V5: bundle JS >500 kB chunk warning (run 18:21 — bukan blocker i18n).
-- V6: regresi — source identik vs 18:21, tidak ada perubahan perilaku; verdict tidak berubah.
+- V4: tidak ada dependensi/version frontend berubah run ini (package.json identik, tree src identik); tidak ada klaim version-sensitive baru.
+- V5: bundle JS 773 kB >500 kB chunk warning run ini (bukan blocker i18n).
+- V6: regresi — source identik vs 18:54, build lulus run ini; verdict tidak berubah.
 - V7: F-029 (5 dead components tidak terjangkau) + F-030 (MAJOR, hardcoded 334) tetap terbuka; F-013/F-035 MINOR.
-- V8: laporan ini + update board audit-board-mirofish-i18n-cron card c-mirofish-cron-02 (REWORK) + session-log, kedua tree .state disinkronkan.
+- V8: laporan ini + update board audit-board-mirofish-i18n-cron card c-mirofish-cron-02 (REWORK) + session-log, kedua tree .state disinkronkan (repo .state/ + workspace ~/.state/; board/ dan boards/ keduanya dipatch).
 
 ## Findings (tidak berubah)
 - [F-029] (MAJOR) 5 dead components dari total 30 (reachable 25)
