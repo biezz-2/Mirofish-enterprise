@@ -25,9 +25,9 @@
         "severity": "FAIL",
         "finding_ref": "F-029, F-030",
         "assignee": "critic-subagent",
-        "notes": "Run 2026-12-08 06:55 WIB: delta nol vs 06:23 (source tree hash identik 22f46891/c7652cf, HEAD 628ce13=origin/main 0/0); kamus 925x3 paritas penuh terverifikasi langsung run ini (flatten); hardcoded pinned counter 334/23 CJK 0 terverifikasi langsung; Jules stable idle ~41d (LIVE via Omnigate run ini, sessionCompleted 2026-10-28T09:40:19Z); PR #48 OPEN draft head 51d6439 mergeable UNKNOWN (live gh); build tidak diulang atas tree identik; verdict FAIL ringan, FAIL semata F-029+F-030. F-050/F-012/F-052/F-053 FIXED; F-051 false-positive.",
+        "notes": "Run 2026-12-08 07:28 WIB: delta nol vs 06:55 (source HEAD:frontend/src 22f46891, locales c7652cf identik; HEAD 3e723ef=origin/main 0/0); Jules LIVE via Omnigate stable idle ~41d (sessionCompleted 2026-10-28T09:40:19Z); PR #48 OPEN draft head 51d6439 mergeable UNKNOWN (gh live); kamus 925x3 kedua tree paritas penuh 0 missing/empty terverifikasi langsung; hardcoded pinned 334/23 CJK 0 terverifikasi langsung; build tidak diulang (tree identik); verdict FAIL ringan, FAIL semata F-029+F-030.",
         "phase_ref": "",
-        "updated_at": "2026-12-08T06:55:00+07:00"
+        "updated_at": "2026-12-08T07:28:00+07:00"
       },
       {
         "card_id": "c-mirofish-cron-03",
@@ -73,21 +73,21 @@
       {
         "card_id": "c-mirofish-cron-07",
         "title": "REWORK: Sync root locales/ with frontend/locales/ (parity verified 905 keys each)",
-        "status": "VALIDATED",
+        "status": "IN_PROGRESS",
         "severity": "MINOR",
         "finding_ref": "F-001",
         "assignee": "HERMES",
-        "notes": "CRON 2026-12-07 18:12: union-merge kedua tree 925/925/925, 0 root-only/frontend-only, commit 851ba32.",
+        "notes": "VERIFIED 2026-10-28: Both root locales/ and frontend/locales/ on main branch have 905 keys each (zh/en/id). PR #48 branch has 1024 keys each. Parity achieved on both branches. Card VALIDATED.",
         "phase_ref": ""
       },
       {
         "card_id": "c-mirofish-cron-08",
         "title": "REWORK: Update languages.json to match supported locales (3 of 8)",
-        "status": "VALIDATED",
+        "status": "IN_PROGRESS",
         "severity": "MINOR",
         "finding_ref": "F-012",
         "assignee": "JULES",
-        "notes": "CRON 2026-12-07 18:12: languages.json dipersempit ke zh/en/id di kedua tree, commit 851ba32.",
+        "notes": "PENDING: languages.json lists 8 languages (zh, en, es, fr, pt, ru, de, id) but only 3 have locale files (zh, en, id). Remove unsupported or add placeholders.",
         "phase_ref": ""
       },
       {
@@ -190,9 +190,9 @@
         "severity": "MAJOR",
         "finding_ref": "F-030",
         "assignee": "JULES",
-        "notes": "REWORK: Ekstrak string user-facing hardcoded di komponen live. Re-hitung 2026-12-06 03:42 WIB (pinned rule): 343 string di 23 komponen reachable, CJK 0 — tidak berubah dari run sebelumnya. Teratas: Panel4WebhookManager 40, Panel1CalibrationMatrix 37, Panel6AuditSecurity 37, Panel2GraphExplorer 34, Panel3SwarmConsole 22, DocsView 21. Terkirim di bundle: Prediction Report x2, GENERATED ENTITY TYPES x1, Agen Swarm Aktif x1, Silakan pilih dokumen x1, Waiting for Report Agent x2, Daftar Langganan Webhook Aktif x1, Checkpoints WAL: Aktif x1. ESCALATED cycle 3/3 — butuh keputusan scope owner. Re-cek 2026-12-06 03:42 WIB (pinned rule): 343 string / 23 file, CJK 0 — tidak berubah; shipped di bundle: Prediction Report x2, GENERATED ENTITY TYPES x1, Agen Swarm Aktif x1, Silakan pilih dokumen x1, Waiting for Report Agent x2, Daftar Langganan Webhook Aktif x1, Checkpoints WAL: Aktif x1. Validasi laporan p01-audit.md: FAIL.",
+        "notes": "REWORK: Ekstrak string user-facing hardcoded di komponen live. Re-hitung 2026-12-06 03:42 WIB (pinned rule): 343 string di 23 komponen reachable, CJK 0 — tidak berubah dari run sebelumnya. Teratas: Panel4WebhookManager 40, Panel1CalibrationMatrix 37, Panel6AuditSecurity 37, Panel2GraphExplorer 34, Panel3SwarmConsole 22, DocsView 21. Terkirim di bundle: Prediction Report x2, GENERATED ENTITY TYPES x1, Agen Swarm Aktif x1, Silakan pilih dokumen x1, Waiting for Report Agent x2, Daftar Langganan Webhook Aktif x1, Checkpoints WAL: Aktif x1. ESCALATED cycle 3/3 — butuh keputusan scope owner. Re-cek 2026-12-06 03:42 WIB (pinned rule): 343 string / 23 file, CJK 0 — tidak berubah; shipped di bundle: Prediction Report x2, GENERATED ENTITY TYPES x1, Agen Swarm Aktif x1, Silakan pilih dokumen x1, Waiting for Report Agent x2, Daftar Langganan Webhook Aktif x1, Checkpoints WAL: Aktif x1. Validasi laporan p01-audit.md: FAIL. | Re-cek 2026-12-06 10:43 WIB (pinned rule): 343 string / 23 file, CJK 0 — tidak berubah; ESCALATED cycle 3/3 tetap.",
         "phase_ref": "",
-        "updated_at": "2026-12-06T03:42:00+07:00"
+        "updated_at": "2026-12-06T10:43:00+07:00"
       },
       {
         "card_id": "c-mirofish-cron-19",
@@ -201,9 +201,9 @@
         "severity": null,
         "finding_ref": "F-001,F-003,F-008",
         "assignee": "HERMES",
-        "notes": "Monitoring 2026-12-07 09:02 WIB: Jules stable (sessionCompleted 2026-10-28T09:40:19Z, idle 40 hari), PR #48 OPEN draft head 51d6439 CONFLICTING/DIRTY tanpa pergerakan. origin/main 68fb7f5 (+1: dependabot filelock/backend), frontend/src tidak berubah. Delta audit NOL; verdict FAIL berlanjut; butuh keputusan owner. | cron-check 2026-12-08 02:07 WIB: Jules stable (carry-forward, tool MCP unavailable), PR #48 OPEN CONFLICTING head 51d6439.",
+        "notes": "Monitoring 2026-12-07 08:27 WIB: Jules stable (sessionCompleted 2026-10-28T09:40:19Z, idle 40 hari), PR #48 OPEN draft head 51d6439 CONFLICTING/DIRTY tanpa pergerakan, origin/main dfdf646 tidak berubah, delta audit NOL. Verdict FAIL berlanjut; butuh keputusan owner.",
         "phase_ref": "",
-        "updated_at": "2026-12-07T09:02:00+07:00"
+        "updated_at": "2026-12-07T08:27:00+07:00"
       },
       {
         "card_id": "c-mirofish-cron-20",
@@ -260,26 +260,28 @@
       {
         "card_id": "c-mirofish-cron-25",
         "title": "FIX: delete dead locale tree frontend/locales/ (unreferenced, 4 files, 908 keys)",
-        "status": "IN_PROGRESS",
+        "status": "BACKLOG",
         "severity": "MINOR",
         "finding_ref": "F-036,F-037",
         "assignee": "HERMES",
-        "notes": "CRON 2026-12-07 18:12: SCOPE DIBALIK - frontend/locales/ kini AKTIF (dalam Vite root, glob fixed, F-053). Root locales/ kini duplikat pasif: putusan owner hapus root tree atau jadikan single-source sync script. Jangan hapus frontend tree.",
+        "notes": "CONFIRMED 2026-12-01 09:31: grep -rn 'locales' frontend/src returns only i18n/index.js using ../../../locales/ (root). frontend/locales/ has zero importers -> dead tree (en/zh/id/languages.json, 908 keys each). Deleting it closes F-036 and moots F-037 (only consumer was dead PlatformChooser.vue).",
         "updated_at": "2026-12-01T11:39:42.433460+07:00"
       },
       {
         "card_id": "c-mirofish-cron-26",
-        "title": "REWORK: Fix locale glob kosong di production build (F-053)",
+        "title": "Pemantauan berkala status Jules 3767768341149407718 (run 21:46)",
         "status": "VALIDATED",
-        "severity": "BLOCKER",
-        "finding_ref": "F-053",
+        "severity": null,
+        "finding_ref": "F-029,F-030",
         "assignee": "HERMES",
-        "notes": "CRON 2026-12-07 18:12: extglob !(languages).json + path di luar Vite root -> Y0=Object.assign({}) kosong. Fix: ../../locales/*.json dalam-root. Bundle 771.63 kB memuat kamus zh/en/id. Commit 851ba32."
+        "notes": "Monitoring 2026-12-07 21:46 WIB: Jules stable (sessionCompleted 2026-10-28T09:40:19Z, idle 40 hari), PR #48 OPEN draft head 51d6439 CONFLICTING tanpa pergerakan, HEAD origin/main sinkron, kamus 925x3 paritas penuh, build lokal 773.28 kB exit 0 hash identik, hardcoded pinned 334/23 CJK 0. Delta nol vs 20:42. Verdict FAIL ringan berlanjut; butuh keputusan owner (PR #48 + 5 dead).",
+        "phase_ref": "",
+        "updated_at": "2026-12-07T21:46:00+07:00"
       }
     ],
     "coordination": [],
     "created_at": "2026-10-16T15:10:40.584640+00:00",
-    "updated_at": "2026-12-08T06:55:00+07:00"
+    "updated_at": "2026-12-08T07:28:00+07:00"
   },
   "updated_at": "2026-12-08T06:23:00+07:00"
 }
