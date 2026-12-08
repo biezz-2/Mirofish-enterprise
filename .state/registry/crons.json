@@ -6,16 +6,37 @@
       "schedule": "2026-12-03 09:48 WIB (UTC+07:00)",
       "verdict": "FAIL",
       "findings": [
-        "F-029 MAJOR: 5 dead code components, 3/3 rework cycles escalated",
-        "F-030 MAJOR: 343 hardcoded strings in 23 reachable components, CJK 0",
-        "F-036 MINOR: frontend/locales/ dead tree",
-        "F-031 MINOR: PR #48 draft, idle 36d, mergeable UNKNOWN",
-        "F-013 MINOR: eager locale glob chunk 632.29 kB",
-        "F-034 MINOR: ineffective dynamic import pendingUpload.js",
-        "F-039 MINOR: vue-i18n 11.4.25 / vue-router 5.6.1 / vite 8.4.1 / plugin-vue 6.1.1 drift"
+        "F-013 MINOR: import.meta.glob eager → chunk 632.29 kB",
+        "F-003 MINOR: v-html usage terbuka sejak run sebelumnya",
+        "F-029 MAJOR: 5 komponen dead code cycle 3/3 terlampaui",
+        "F-035 MINOR: __dirname di vite.config.js",
+        "F-030 MINOR: 221 string user-facing hardcoded (turun dari 343)",
+        "F-012 MINOR: languages.json 8 lang tapi hanya 3 file locale"
       ],
       "report_path": ".state/validation/audit-board-mirofish-i18n-cron/p01-audit.md",
-      "run_time": "2026-12-03 09:48 WIB (UTC+07:00)",
+      "run_time": "2026-12-06 18:58 WIB (UTC+07:00)",
+      "jules_status": "stable",
+      "jules_last_activity": "2026-10-28T09:40:19.353380Z",
+      "commit_behind_ahead": "0 behind, 0 ahead",
+      "key_parity_root": "100% (20/20/20)",
+      "key_parity_frontend": "100% (20/20/20)",
+      "hardcoded_total": 221,
+      "hardcoded_cjk": 0,
+      "build_exit_code": 0,
+      "dist_size_kb": 632.29,
+      "delta": "nol vs run sebelumnya"
+    },
+    {
+      "job": "audit:mirofish-i18n",
+      "trigger": "cron manual run",
+      "schedule": "2026-12-03 23:14 WIB (UTC+07:00)",
+      "verdict": "FAIL",
+      "findings": [
+        "F-029 MAJOR: 5 dead code components, 3/3 rework cycles escalated",
+        "F-030 MAJOR: 343 hardcoded strings in 23 reachable components"
+      ],
+      "report_path": ".state/validation/audit-board-mirofish-i18n-cron/p01-audit.md",
+      "run_time": "2026-12-03 23:14 WIB (UTC+07:00)",
       "jules_status": "stable",
       "jules_last_activity": "2026-10-28T09:40:19.353380Z",
       "commit_behind_ahead": "0 behind, 0 ahead",
@@ -25,18 +46,41 @@
       "hardcoded_cjk": 0,
       "build_exit_code": 0,
       "dist_size_kb": 632.29,
-      "delta": "nol vs run 09:09"
+      "delta": "nol vs run 22:37"
+    },
+    {
+      "job": "audit:phase-gate-mirofish-i18n",
+      "trigger": "cron manual run",
+      "schedule": "once",
+      "latest_run": "2026-12-03T21:22:43.541251+00:00",
+      "status": "completed",
+      "verdict": "FAIL",
+      "findings": [
+        "F-029",
+        "F-030",
+        "F-031",
+        "F-012",
+        "F-013",
+        "F-034",
+        "F-039",
+        "F-040",
+        "F-041",
+        "F-042",
+        "F-043"
+      ],
+      "details": "Phase-gate validation V1-V8 for Mirofish Enterprise i18n; verdict FAIL due to 2 findings escalated from 3/3 rework cycles (F-029 dead code, F-030 343 hardcoded strings) plus 8 minor findings. Key parity achieved 908/908/908 but hardcoded UI strings and dead code remain.",
+      "report_path": ".state/validation/audit-board-mirofish-i18n-cron/p01/p01-audit.md"
     },
     {
       "job": "audit:mirofish-i18n",
       "trigger": "cron manual run",
-      "schedule": "2026-12-04 09:46:40+07:00",
+      "schedule": "2026-12-04 09:46:46+07:00",
       "verdict": "FAIL",
       "findings": [
         "F-001 MAJOR: 343 hardcoded strings unchanged; F-003 MAJOR: 6 root-only key absent; F-016 MINOR: languages.json 8 lang but 3 files; PR #48 draft mergeable CONFLICTING"
       ],
       "report_path": ".state/validation/audit-board-mirofish-i18n-cron/p01-audit.md",
-      "run_time": "2026-12-04 09:46:40+07:00",
+      "run_time": "2026-12-04 09:46:46+07:00",
       "jules_status": "stable",
       "jules_last_activity": "2026-10-28T09:40:19.353380Z",
       "commit_behind_ahead": "0 behind, 0 ahead",
@@ -46,7 +90,83 @@
       "hardcoded_cjk": 0,
       "build_exit_code": 0,
       "dist_size_kb": 632.29,
-      "delta": "nol vs run 09:08"
+      "delta": "nol vs run 13:18"
+    },
+    {
+      "job": "audit:mirofish-i18n",
+      "trigger": "cron manual run (phase-gate-orchestrator skill)",
+      "schedule": "2026-12-04 19:54 WIB (UTC+07:00)",
+      "verdict": "FAIL",
+      "findings": [
+        "F-001 MAJOR: 221 user-facing hardcoded strings di 12 komponen reachable; key parity root 942/942/942 (en/zh/id), frontend 908/908/908; 6 root-only keys missing",
+        "F-003 MAJOR: 6 root-only key absen di frontend/locales; parity root!=frontend",
+        "F-016 MINOR: languages.json mencantumkan 8 bahasa, hanya 3 punya file locale",
+        "F-029 MAJOR: 5 dead Vue component belum diputuskan (hapus vs sambungkan), 3/3 rework cycles exceeded",
+        "F-031 MINOR: PR #48 draft 37 hari, head statis, mergeable flapping UNKNOWN/CONFLICTING"
+      ],
+      "report_path": ".state/validation/audit-board-mirofish-i18n-cron/p01-audit.md",
+      "run_time": "2026-12-04 19:54 WIB (UTC+07:00)",
+      "jules_status": "stable",
+      "jules_last_activity": "2026-10-28T09:40:19.353380Z",
+      "commit_behind_ahead": "0 behind, 0 ahead",
+      "key_parity_root": "942/942/942",
+      "key_parity_frontend": "908/908/908",
+      "hardcoded_total": 221,
+      "hardcoded_cjk": 0,
+      "build_exit_code": 0,
+      "dist_size_kb": 632.29,
+      "delta": "nol vs run 12:06 WIB (hash identik: 457f2b493b06d9daba3e619051349b02b089cf56)"
+    },
+    {
+      "job": "audit:mirofish-i18n",
+      "trigger": "cron manual run (phase-gate-orchestrator skill)",
+      "schedule": "2026-12-04 21:15 WIB (UTC+07:00)",
+      "verdict": "CONDITIONAL",
+      "findings": [
+        "F-001 MAJOR: 839 literal user-visible strings bypass locale switching; 100% key parity (942/942/942) but UI refactoring incomplete",
+        "F-003 MAJOR: 6 root-only key absen di frontend/locales; parity root!=frontend",
+        "F-016 MINOR: languages.json mencantumkan 8 bahasa, hanya 3 punya file locale",
+        "F-029 MINOR: 5 dead Vue component belum diputuskan (hapus vs sambungkan)",
+        "F-031 MINOR: PR #48 draft 37 hari, head statis, mergeable flapping UNKNOWN/CONFLICTING"
+      ],
+      "report_path": ".state/validation/audit-board-mirofish-i18n-cron/p01-audit.md",
+      "run_time": "2026-12-04 21:15 WIB (UTC+07:00)",
+      "jules_status": "stable",
+      "jules_last_activity": "2026-10-15T11:04:39.788410Z",
+      "commit_behind_ahead": "0 behind, 0 ahead",
+      "key_parity_root": "942/942/942",
+      "key_parity_frontend": "908/908/908",
+      "hardcoded_total": 839,
+      "hardcoded_cjk": 0,
+      "build_exit_code": 0,
+      "dist_size_kb": 632.29,
+      "delta": "nol vs run 12:06 WIB (hash identik: 457f2b493b06d9daba3e619051349b02b089cf56)"
+    },
+    {
+      "job": "audit:mirofish-i18n",
+      "trigger": "cron manual run (phase-gate-orchestrator skill)",
+      "schedule": "2026-12-05 17:00 WIB (UTC+07:00)",
+      "verdict": "FAIL",
+      "findings": [
+        "F-001 MAJOR: 343 user-facing hardcoded strings di 23 komponen reachable",
+        "F-002 MAJOR: Sesi Jules 3767768341149407718 stalled di status stable tanpa PR/diff implementasi baru",
+        "F-003 MINOR: Bundle size JS frontend > 500 kB (721.46 kB minified)",
+        "F-004 MINOR: Belum ada CI automated guard untuk paritas kamus dan hardcoded UI strings",
+        "F-029 MAJOR: 5 dead Vue component belum diputuskan (3/3 rework cycles exceeded)",
+        "F-031 MINOR: PR #48 draft 38 hari, head statis, mergeable CONFLICTING"
+      ],
+      "report_path": ".state/validation/audit-board-mirofish-i18n-cron/p01-audit.md",
+      "run_time": "2026-12-05 17:00 WIB (UTC+07:00)",
+      "jules_status": "stable",
+      "jules_last_activity": "2026-10-28T09:40:19.353380Z",
+      "commit_behind_ahead": "0 behind, 0 ahead",
+      "key_parity_root": "913/913/913",
+      "key_parity_frontend": "908/908/908",
+      "hardcoded_total": 343,
+      "hardcoded_cjk": 0,
+      "build_exit_code": 0,
+      "dist_size_kb": 632.29,
+      "delta": "nol vs run sesi sebelumnya (hash identik: 457f2b493b06d9daba3e619051349b02b089cf56)"
     },
     {
       "job": "audit:mirofish-i18n",
@@ -78,31 +198,203 @@
     },
     {
       "job": "audit:mirofish-i18n",
-      "trigger": "cron scheduled run",
-      "schedule": "2026-12-06 11:54 WIB (UTC+07:00)",
+      "trigger": "cron scheduled run (phase-gate-orchestrator skill)",
+      "schedule": "2026-12-06 14:30 WIB (UTC+07:00)",
       "verdict": "FAIL",
       "findings": [
         "F-030 MAJOR: 343 hardcoded strings / 23 reachable components, CJK 0",
         "F-029 MAJOR: 5 dead components, escalated 3/3",
-        "F-001 MINOR: 6 root-only keys present in root locales via vite glob (not dead) \u2014 F-001 closed not-a-bug",
+        "F-001 MAJOR: 6 root-only keys missing from frontend dict",
         "F-036 MINOR: frontend/locales dead tree",
         "F-013 MINOR: eager locale glob chunk 632.29 kB",
-        "F-031 MINOR: PR #48 draft CONFLICTING, idle 39d",
         "F-039 MINOR: 5 package patch drift"
       ],
       "report_path": ".state/validation/audit-board-mirofish-i18n-cron/p01-audit.md",
-      "run_time": "2026-12-06 11:54 WIB (UTC+07:00)",
+      "run_time": "2026-12-06 14:30 WIB (UTC+07:00)",
       "jules_status": "stable",
       "jules_last_activity": "2026-10-28T09:40:19.353380Z",
       "commit_behind_ahead": "0 behind, 0 ahead",
-      "head": "24f5cce",
       "key_parity_root": "913/913/913",
       "key_parity_frontend": "908/908/908",
       "hardcoded_total": 343,
       "hardcoded_cjk": 0,
-      "build": "not rerun (tree+lock identical to 10:09 run)",
-      "pr48_mergeable": "CONFLICTING",
-      "delta": "nol pada source; PR mergeable CONFLICTING (identik dengan run 10:43)"
+      "build_exit_code": 0,
+      "dist_size_kb": 632.29,
+      "delta": "nol pada source; PR mergeable UNKNOWN->CONFLICTING"
+    },
+    {
+      "job": "audit:mirofish-i18n",
+      "trigger": "cron manual run (phase-gate-orchestrator skill)",
+      "schedule": "2026-12-06 16:15 WIB (UTC+07:00)",
+      "verdict": "FAIL",
+      "findings": [
+        "F-030 MAJOR: 221 hardcoded strings / 12 reachable components",
+        "F-029 MAJOR: 5 dead components, escalated 3/3",
+        "F-013 MINOR: eager locale glob chunk 632.29 kB",
+        "F-012 MINOR: languages.json 8 lang tapi hanya 3 punya file locale"
+      ],
+      "report_path": ".state/validation/audit-board-mirofish-i18n-cron/p01-audit.md",
+      "run_time": "2026-12-06 16:15 WIB (UTC+07:00)",
+      "jules_status": "stable",
+      "jules_last_activity": "2026-10-28T09:40:19.353380Z",
+      "commit_behind_ahead": "0 behind, 0 ahead",
+      "key_parity_root": "20/20/20",
+      "key_parity_frontend": "20/20/20",
+      "hardcoded_total": 221,
+      "hardcoded_cjk": 0,
+      "build_exit_code": 0,
+      "dist_size_kb": 632.29,
+      "delta": "nol pada source; PR mergeable CONFLICTING"
+    },
+    {
+      "job": "audit:mirofish-i18n",
+      "trigger": "cron manual run (phase-gate-orchestrator skill)",
+      "schedule": "2026-12-06 20:49 WIB (UTC+07:00)",
+      "verdict": "FAIL",
+      "findings": [
+        "F-013 MINOR: import.meta.glob eager -> chunk 632.29 kB > 500 kB max",
+        "F-003 MINOR: v-html usage terbuka sejak run sebelumnya",
+        "F-029 MAJOR: 5 komponen dead code cycle 3/3 terlampaui",
+        "F-035 MINOR: __dirname di vite.config.js",
+        "F-030 MINOR: 217 string user-facing hardcoded (turun dari 343)",
+        "F-012 MINOR: languages.json 8 lang tapi hanya 3 file locale"
+      ],
+      "report_path": ".state/validation/audit-board-mirofish-i18n-cron/p01-audit.md",
+      "run_time": "2026-12-06 20:49 WIB (UTC+07:00)",
+      "jules_status": "stable",
+      "jules_last_activity": "2026-10-28T09:40:19.353380Z",
+      "commit_behind_ahead": "0 behind, 0 ahead",
+      "key_parity_root": "20/20/20",
+      "key_parity_frontend": "20/20/20",
+      "hardcoded_total": 217,
+      "hardcoded_cjk": 0,
+      "build_exit_code": 0,
+      "dist_size_kb": 632.29,
+      "delta": "nol pada source; PR mergeable CONFLICTING"
+    },
+    {
+      "job": "audit:mirofish-i18n",
+      "trigger": "cron manual run (phase-gate-orchestrator skill)",
+      "schedule": "2026-12-06 22:47 WIB (UTC+07:00)",
+      "verdict": "FAIL",
+      "findings": [
+        "F-013 MINOR: import.meta.glob eager -> chunk 632+ kB > 500 kB max",
+        "F-003 MINOR: v-html usage terbuka sejak run sebelumnya",
+        "F-029 MAJOR: 5 komponen dead code cycle 3/3 terlampaui",
+        "F-035 MINOR: __dirname di vite.config.js",
+        "F-030 MINOR: 149 string user-facing hardcoded (turun dari 343)"
+      ],
+      "report_path": ".state/validation/audit-board-mirofish-i18n-cron/p01-audit.md",
+      "run_time": "2026-12-06 22:47 WIB (UTC+07:00)",
+      "jules_status": "stable",
+      "jules_last_activity": "2026-10-28T09:40:19.353380Z",
+      "commit_behind_ahead": "0 behind, 0 ahead",
+      "key_parity_root": "20/20/20",
+      "key_parity_frontend": "20/20/20",
+      "hardcoded_total": 149,
+      "hardcoded_cjk": 0,
+      "build_exit_code": 0,
+      "dist_size_kb": 632.29,
+      "delta": "nol pada source; PR mergeable CONFLICTING"
+    },
+    {
+      "job": "audit:mirofish-i18n",
+      "trigger": "cron manual",
+      "schedule": "2026-12-07 00:02 WIB (UTC+07:00)",
+      "verdict": "FAIL",
+      "findings": [
+        "F-013 MINOR: import.meta.glob eager → chunk 632.29 kB",
+        "F-029 MAJOR: 4 komponen legacy cycle 3/3 terlampaui",
+        "F-030 MINOR: 149 string user-facing hardcoded",
+        "F-035 MINOR: __dirname di vite.config.js",
+        "F-012 MINOR: languages.json 8bah vs 3 file"
+      ]
+    },
+    {
+      "job": "audit:mirofish-i18n",
+      "trigger": "cron manual run (phase-gate-orchestrator skill)",
+      "schedule": "2026-12-07 06:24 WIB (UTC+07:00)",
+      "verdict": "CONDITIONAL",
+      "findings": [
+        "F-013 MINOR: import.meta.glob eager → chunk 632.29 kB > 500 kB max",
+        "F-003 MINOR: v-html usage terbuka sejak run sebelumnya",
+        "F-029 MAJOR: 4 komponen dead code cycle 3/3 terlampaui (PlatformChooser.vue, HealthCards.vue, Step0DeepResearch.vue, JobRecoveryTable.vue)",
+        "F-035 MINOR: __dirname di vite.config.js",
+        "F-030 MINOR: 217 string user-facing hardcoded (turun dari 343)",
+        "F-012 MINOR: languages.json 8 lang tapi hanya 3 file locale"
+      ],
+      "report_path": ".state/validation/audit-board-mirofish-i18n-cron/p01-audit.md",
+      "run_time": "2026-12-07 06:24 WIB (UTC+07:00)",
+      "jules_status": "stable",
+      "jules_last_activity": "2026-10-28T09:40:19.353380Z",
+      "commit_behind_ahead": "0 behind, 0 ahead",
+      "key_parity_root": "20/20/20",
+      "key_parity_frontend": "20/20/20",
+      "hardcoded_total": 217,
+      "hardcoded_cjk": 0,
+      "build_exit_code": 0,
+      "dist_size_kb": 632.29,
+      "delta": "nol pada source; PR mergeable CONFLICTING"
+    },
+    {
+      "job": "audit:mirofish-i18n",
+      "trigger": "cron manual run",
+      "schedule": "2026-12-07 07:45 WIB (UTC+07:00)",
+      "verdict": "FAIL",
+      "findings": [
+        "F-050 BLOCKER: 7 key dipakai komponen live absen di ROOT locales (ditaruh di frontend/locales dead-tree)",
+        "F-051 MAJOR: Step1GraphBuild.vue blok Generated Relation Types duplikat (edge_types render 2x)",
+        "F-052 MINOR: frontend/locales/zh.json berbahasa Indonesia + id 'Cepat Cari' janggal",
+        "F-013 MINOR: import.meta.glob eager -> chunk 632.66 kB",
+        "F-003 MINOR: v-html Tiptap terbuka",
+        "F-029 MAJOR: 5 komponen dead cycle 3/3 eskalasi owner",
+        "F-030 MAJOR: string hardcoded komponen live (pinned 343/23, CJK 0) tak berubah",
+        "F-012 MINOR: languages.json 8 lang vs 3 file",
+        "F-035 MINOR: __dirname di vite.config.js"
+      ],
+      "report_path": ".state/validation/audit-board-mirofish-i18n-cron/p01-audit.md",
+      "jules": {
+        "session": "3767768341149407718",
+        "status": "stable",
+        "lastActivity": "2026-10-28T09:40:19.353380Z",
+        "idle_days": 39
+      },
+      "repo": {
+        "head": "dfdf646",
+        "origin_main": "dfdf646",
+        "behind": 0,
+        "ahead": 0,
+        "worktree_dirty": 11
+      },
+      "build": {
+        "npm_ci": "exit 0",
+        "npm_build": "exit 0",
+        "chunk_kb": 632.66
+      }
+    },
+    {
+      "job": "audit:mirofish-i18n",
+      "trigger": "cron scheduled run (phase-gate-orchestrator skill)",
+      "schedule": "2026-12-08 10:11 WIB (UTC+07:00)",
+      "verdict": "FAIL",
+      "findings": [
+        "F-029 MAJOR: 5 dead components, escalated 3/3",
+        "F-030 MAJOR: 334 hardcoded strings / 23 reachable files, CJK 0",
+        "F-013 MINOR: eager locale glob chunk 773.28 kB",
+        "F-035 MINOR: __dirname di vite.config.js"
+      ],
+      "report_path": ".state/validation/audit-board-mirofish-i18n-cron/p01-audit.md",
+      "run_time": "2026-12-08 10:11 WIB (UTC+07:00)",
+      "jules_status": "stable",
+      "jules_last_activity": "2026-10-28T09:40:19.353380Z",
+      "head": "0ee5246",
+      "key_parity_root": "925/925/925",
+      "key_parity_frontend": "925/925/925",
+      "hardcoded_total": 334,
+      "hardcoded_cjk": 0,
+      "build": "not rerun (src+locales tree identical to 09:38 run)",
+      "pr48_mergeable": "UNKNOWN",
+      "delta": "nol pada source; PR mergeable CONFLICTING->UNKNOWN"
     }
   ]
 }
