@@ -25,9 +25,9 @@
     "severity": "FAIL",
     "finding_ref": "F-029, F-030",
     "assignee": "critic-subagent",
-    "notes": "Run 2026-12-08 11:48 WIB: delta nol vs 11:16; HEAD a4dbbd6=origin/main 0/0, src 22f46891, locales c7652cf identik (diff 120cf2d..HEAD hanya .state/); kamus 925x3 paritas penuh 0 missing/empty kedua tree terverifikasi langsung run ini; hardcoded pinned 334/23 CJK 0 dead 5 terverifikasi langsung run ini; Jules LIVE via Omnigate jules::get_session_state stable idle ~41d (sessionCompleted 2026-10-28T09:40:19Z); PR #48 OPEN draft head 51d6439 mergeable UNKNOWN live run ini (CONFLICTING pada 11:16 — GitHub recompute, head statis); build tidak diulang atas tree identik; verdict FAIL ringan tidak berubah (F-029+F-030 MAJOR; F-013+F-035 MINOR). Card REWORK.",
+    "notes": "Run 2026-12-08 12:52 WIB: delta nol vs 12:20; HEAD 8e58352=origin/main 0/0 (git fetch run ini), src 22f46891, locales c7652cf identik (diff 828d504..HEAD hanya 3 file .state/); kamus 925x3 kedua tree paritas penuh 0 missing/empty terverifikasi langsung run ini; hardcoded pinned i18n_strings.py 334/23 CJK 0, dead 5 terverifikasi langsung run ini; Jules LIVE via Omnigate jules::get_session_state stable idle ~41d (sessionCompleted 2026-10-28T09:40:19Z); PR #48 OPEN draft head 51d6439 mergeable UNKNOWN live (gh), updatedAt statis 2026-10-28; build tidak diulang atas tree identik (frontend/dist absen); verdict FAIL ringan tidak berubah (F-029+F-030 MAJOR; F-013+F-035 MINOR; F-051 false-positive, F-012/F-050/F-052/F-053 FIXED). Card REWORK.",
     "phase_ref": "",
-    "updated_at": "2026-12-08T11:48:00+07:00"
+    "updated_at": "2026-12-08T12:52:00+07:00"
    },
    {
     "card_id": "c-mirofish-cron-03",
@@ -281,7 +281,7 @@
   ],
   "coordination": [],
   "created_at": "2026-10-16T15:10:40.584640+00:00",
-  "updated_at": "2026-12-08T11:16:00+07:00"
+  "updated_at": "2026-12-08T12:52:00+07:00"
  },
  "updated_at": "2026-12-08T11:16:00+07:00"
 }
