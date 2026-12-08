@@ -1,20 +1,20 @@
 Validation Report — audit-board-mirofish-i18n-cron/p01-audit
-- Date: 2026-12-08 15:34 WIB cron audit
+- Date: 2026-12-08 16:10 WIB cron audit
 - Reviewer context: independent cron audit; Jules implementation context separate — yes
 - Repository: https://github.com/biezz-2/Mirofish-enterprise
 - Jules session 3767768341149407718 (LIVE via Omnigate jules::get_session_state, invoke_write tier1): status stable, idle ~41d, lastActivity sessionCompleted 2026-10-28T09:40:19Z
-- PR #48 (gh live): OPEN draft, head 51d6439b9888, mergeable UNKNOWN, updatedAt 2026-10-28T09:40:40Z
-- HEAD 31b9b05 = origin/main (ff pull run ini; delta sejak 15:02 hanya squash dependabot backend/requirements.txt PR #101, nol sentuhan frontend)
-- Tree hash: frontend/src 22f46891, frontend/locales c7652cf — identik vs audit 12:20/12:52/15:02 (delta nol pada source)
+- PR #48 (gh live): OPEN draft, head 51d6439b9888, mergeable UNKNOWN, title feat(i18n): Refactor components Process.vue and PlatformChooser.vue
+- HEAD aed1dea = origin/main (git fetch run ini, rev-list HEAD..origin/main = 0/0)
+- Tree hash: frontend/src 22f46891d902f9e81692ba87ed9592ffec21d59e, frontend/locales c7652cf8270a9d1ccecfc3cd98f57f31b149b34a — identik vs audit 15:34 (delta nol pada source; delta sejak 15:34 hanya commit .state aed1dea)
 - Verdict: FAIL (ringan, tidak berubah)
 
 ## Checklist
-- V1 PARTIAL: kamus zh/en/id 925x3 paritas penuh, 0 missing, 0 empty (terverifikasi run ini, frontend/locales). Kriteria refactor UI belum tuntas.
-- V2: build tidak diulang atas tree identik (src 22f46891, locales c7652cf); frontend/dist absen. Counter pinned .state/tools/i18n_strings.py run ini: hardcoded user-facing total 334, CJK 0, files 23; dead components 5.
-- V3: tidak ada perubahan source frontend run ini (hanya .state + backend requirements dependabot merged via PR #101); tidak ada temuan baru.
+- V1 PARTIAL: kamus zh/en/id 925x3 paritas penuh, 0 missing vs union, 0 empty (terverifikasi langsung run ini, frontend/locales). Kriteria refactor UI belum tuntas.
+- V2: build tidak diulang atas tree identik (src 22f46891, locales c7652cf); frontend/dist absen. Counter pinned .state/tools/i18n_strings.py run ini: hardcoded user-facing total 334, CJK 0, files 23; dead components 5 dari 30 (reachable 25).
+- V3: tidak ada perubahan source frontend run ini; tidak ada temuan baru.
 - V4: tidak ada dependensi/version frontend berubah run ini.
 - V5: n/a delta nol.
-- V6: regresi — source identik vs 15:02, tidak ada perubahan perilaku; verdict tidak berubah.
+- V6: regresi — source identik vs 15:34, tidak ada perubahan perilaku; verdict tidak berubah.
 - V7: F-029 (5 dead components tidak terjangkau) + F-030 (MAJOR, hardcoded 334) tetap terbuka; F-013/F-035 MINOR.
 - V8: laporan ini + update board audit-board-mirofish-i18n-cron card c-mirofish-cron-02 (REWORK) + session-log, kedua tree .state disinkronkan.
 
