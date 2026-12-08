@@ -25,9 +25,9 @@
         "severity": "FAIL",
         "finding_ref": "F-029, F-030",
         "assignee": "critic-subagent",
-        "notes": "Run 2026-12-08 22:50 WIB: delta nol vs 22:18 (satu-satunya commit baru d19b109 .state audit 22:18); Jules 3767768341149407718 stable idle ~41d LIVE Omnigate (sessionCompleted 2026-10-28T09:40:19Z); HEAD d19b109=origin/main 0/0, src 22f46891 locales c7652cf identik; kamus 925x3 paritas penuh 0 missing/empty; hardcoded pinned 334/23 CJK 0 dead 5; PR #48 OPEN draft head 51d6439 CONFLICTING/DIRTY (flapping vs UNKNOWN 22:18); build lokal lulus exit 0 1.84s (773.28 kB) dist dihapus via shutil; shipped strings terverifikasi; verdict FAIL ringan (F-029+F-030 MAJOR, F-013+F-035 MINOR), card REWORK.",
+        "notes": "Run 2026-12-08 23:23 WIB: delta nol vs 22:50 (satu-satunya commit baru 57b5b48 .state audit 22:50); Jules 3767768341149407718 stable idle ~41d LIVE Omnigate (sessionCompleted 2026-10-28T09:40:19Z); HEAD 57b5b48=origin/main 0/0, src 22f46891 locales c7652cf identik; kamus 925x3 paritas penuh 0 missing/empty; hardcoded pinned 334/23 CJK 0 dead 5; PR #48 OPEN draft head 51d6439 UNKNOWN (flapping vs CONFLICTING/DIRTY 22:50); build lokal lulus exit 0 1.68s (773.28 kB) dist dihapus via shutil; shipped strings terverifikasi; verdict FAIL ringan (F-029+F-030 MAJOR, F-013+F-035 MINOR), card REWORK.",
         "phase_ref": "",
-        "updated_at": "2026-12-08T22:50:00+07:00"
+        "updated_at": "2026-12-08T23:23:00+07:00"
       },
       {
         "card_id": "c-mirofish-cron-03",
