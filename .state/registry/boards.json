@@ -25,7 +25,7 @@
         }
       ],
       "path": "/home/biezz/.state/boards/audit-board-mirofish-i18n-cron.json",
-      "updated_at": "2026-12-06T09:36:00+07:00"
+      "updated_at": "2026-12-10T18:54:00+07:00"
     },
     "project-mirofish-epistemic-mitigation": {
       "board_id": "project-mirofish-epistemic-mitigation",
@@ -220,10 +220,24 @@
       "type": "PROJECT",
       "parent": "",
       "owner_agent": "HERMES",
-      "status": "ACTIVE",
+      "status": "BLOCKED",
       "coordination": [],
       "path": "/home/biezz/.state/boards/phase-board-mirofish-i18n-cron-p01.json",
-      "updated_at": "2026-12-05T06:21:00+07:00"
+      "updated_at": "2026-12-10T09:04:00+07:00",
+      "cards": [
+        {
+          "card_id": "c-phase-board-mirofish-i18n-cron-p01-01",
+          "title": "i18n p01 audit - REWORK needed (FAIL verdict)",
+          "status": "REWORK",
+          "severity": "MAJOR",
+          "finding_ref": "F-029 (MAJOR), F-030 (MAJOR); F-013 (MINOR), F-035 (MINOR), F-052 (MINOR), F-003 (MINOR carried), F-036 (MINOR carried); F-050, F-051 RESOLVED; F-012 still MINOR (8 lang vs 3 file)",
+          "assignee": "HERMES",
+          "notes": "Verdict: FAIL (validasi run 2026-12-10 07:44 WIB). Delta nol vs run 06:59 WIB hari ini (HEAD==origin/main, 0 behind/0 ahead). MAJOR terbuka: F-029 (5 komponen dead: views/Process.vue, PlatformChooser.vue, HealthCards.vue, Step0DeepResearch.vue, JobRecoveryTable.vue; cycle 3/3 terlampaui → escalasi owner, PR #48 CONFLICTING menutup jalur PR), F-030 (217 string user-facing hardcoded / 12 komponen reachable, CJK 0, pinned rule). MINOR terbuka: F-013 (import.meta.glob eager → chunk 773.28 kB > 500 kB, naik dari 632.29 kB), F-035 (__dirname vite.config.js:10), F-052 (zh.json main.generatedRelationTypes nilai Indonesia; id.json grammar), F-003 carried (v-html 5 lokasi), F-036 carried (frontend/locales dead tree), F-012 (languages.json 8 lang vs 3 file). RESOLVED: F-050 (3 kunci ada di 3 kamus root), F-051 (single blok edge_types). Build lulus (npm ci + npm run build exit 0, chunk 773.28 kB, dist dihapus), paritas kamus 925/925/925 root & frontend. Butuh keputusan owner: (a) hapus/sambungkan 5 komponen dead, (b) scope refactor 217 string hardcoded. Semua audit, test, build WAJIB lokal di /home/biezz, dilarang GitHub Actions. Setiap commit/push ke Git WAJIB menyertai [skip ci]. | Cron run 2026-12-10 17:33 WIB: audit ulang — VERDICT FAIL (F-029, F-030 MAJOR; cycle rework 3/3 → ESCALASI owner; BLOCKER 0). Card tetap REWORK, board tetap BLOCKED.",
+          "phase_ref": "p01",
+          "findning_ref": "F-013, F-003, F-029, F-030, F-035",
+          "updated_at": "2026-12-10T17:33:00+07:00"
+        }
+      ]
     },
     "b1": {
       "board_id": "b1",
