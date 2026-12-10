@@ -30,3 +30,14 @@
 
 ## Decision
 **FAIL** (F-029 + F-030 MAJOR terbuka; BLOCKER 0). Card c-mirofish-cron-02 tetap REWORK. PR #48 OPEN draft head 51d6439, tidak ada aksi Jules baru. Butuh keputusan owner: (a) hapus/sambungkan 5 komponen dead, (b) scope refactor string hardcoded, (c) selesaikan PR #48 (conflict) atau buat PR baru. Setiap commit/push ke Git WAJIB menyertakan [skip ci]. Semua audit/test/build WAJIB lokal di /home/biezz, dilarang GitHub Actions.
+
+### Tambahan run 2026-12-10 22:18 WIB (cron, fase p01 audit ulang)
+- Git: HEAD dd4b8ee (commit run 21:42 WIB) == origin/main, 0 behind/0 ahead, worktree bersih; delta nol vs run 21:42 WIB.
+- Kamus: flat keys 925/925/925 (en/zh/id), root `locales/` == `frontend/locales/` byte-identik (en/zh/id/languages.json). Tidak ada perubahan kamus.
+- Probe `$t()`: grep langsung menemukan 328 occurrence di `frontend/src` — skrip `check_i18n.py` bermasalah (melaporkan 0). Metode hitung belum dipin ulang; catatan ini untuk menjaga konsistensi V1/V7 run berikutnya.
+- Probe hardcoded atribut: 21 nilai atribut hardcoded di 10 file (placeholder/title) — metode sempit, tidak dibandingkan langsung dengan pinned rule `i18n_strings.py` (334/23). F-030 tetap terbuka.
+- PR #48: gh API mengonfirmasi mergeable **CONFLICTING**, state OPEN, updatedAt 2026-10-28T09:40:40Z, tanpa gerakan.
+- Jules: status stable, idle ~41 hari, lastAgentMessage 2026-10-15 belum dibalas. Bukan 'busy'.
+- Build: tidak dijalankan ulang (tree tidak berubah; build terakhir diverifikasi 16:21 WIB exit 0, chunk 774.53 kB, dist dihapus).
+- V1–V8: tidak ada perubahan vs run 21:42 WIB.
+- **Verdict: FAIL** (F-029, F-030 MAJOR terbuka; BLOCKER 0; rework cycle 3/3 terlampaui → escalasi owner). Card c-mirofish-cron-02 dan c-phase-board-mirofish-i18n-cron-p01-01 tetap REWORK; board BLOCKED. Laporan dan board disinkronkan ke repo `.state` dan commit [skip ci].
