@@ -398,6 +398,19 @@
       "build_exit_code": 0,
       "dist_size_kb": 773.28,
       "delta": "nol pada source vs run 2026-12-08 23:23"
+    },
+    {
+      "cron_id": "cron-audit-mirofish-i18n-cron-27",
+      "name": "audit:project-daily",
+      "trigger": "scheduled 08:21 WIB",
+      "schedule": "every ~16 mnt (timer)",
+      "last_run": "2026-12-10T08:21:00+07:00",
+      "status": "COMPLETED",
+      "findings": "Jules stable idle ~41d (sessionCompleted 2026-10-28T09:40:19Z); PR #48 OPEN draft head 51d6439 CONFLICTING; kamus parity 925x3 penuh 0 missing/empty; hardcoded 334/23 CJK 0, dead 5; 21 atribut hardcoded verifikasi langsung; F-029+F-030 MAJOR open; F-013 (chunk 773.28 kB > 500 kB), F-035 (__dirname), F-052 MINOR; build npm ci + npm run build exit 0, chunk 773.28 kB, dist dihapus; v-html F-003 carried; verdict FAIL, BLOCKER 0",
+      "board_ref": "audit-board-mirofish-i18n-cron",
+      "card_ref": "c-mirofish-cron-02",
+      "result": "FAIL",
+      "delta": "nol pada source vs run 06:59 + 07:44 WIB"
     }
   ]
 }

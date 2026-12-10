@@ -27,7 +27,7 @@
         "assignee": "critic-subagent",
         "notes": "Run 2026-12-10 06:59 WIB: Jules stable idle ~41d (sessionCompleted 2026-10-28T09:40:19Z), PR #48 OPEN draft head 51d6439 CONFLICTING, HEAD 54e63d1 vs origin/main 2451f6d (1 behind, backend/fastapi Dependabot only, tidak menyentuh i18n), worktree bersih; kamus root 925/925/925 paritas penuh 0 missing/empty; hardcoded pinned 334/23 CJK 0, dead 5; F-050 RESOLVED (3 kunci live ada di 3 kamus), F-051 tidak direproduksi (single blok edge_types), F-012 RESOLVED (languages.json 3 bahasa); F-052 MINOR (zh.json main.generatedRelationTypes nilai Indonesia); build lokal npm ci exit 0 + build exit 0, chunk 773.28 kB, dist dihapus; shipped strings terverifikasi (Prediction Report x2, GENERATED ENTITY TYPES x1, Agen Swarm Aktif x1, Silakan pilih dokumen x1, Waiting for Report Agent x2, Daftar Langganan Webhook Aktif x1, Checkpoints WAL: Aktif x1); v-html 5 lokasi terbuka (F-003 carried); __dirname vite.config.js:10-11 (F-035); verdict FAIL (F-029+F-030 MAJOR open, BLOCKER 0), card REWORK.",
         "phase_ref": "",
-        "updated_at": "2026-12-10T06:59:00+07:00"
+        "updated_at": "2026-12-10T08:21:00+07:00"
       },
       {
         "card_id": "c-mirofish-cron-03",
@@ -281,7 +281,7 @@
     ],
     "coordination": [],
     "created_at": "2026-10-16T15:10:40.584640+00:00",
-    "updated_at": "2026-12-08T22:50:00+07:00"
+    "updated_at": "2026-12-10T08:21:00+07:00"
   },
-  "updated_at": "2026-12-08T22:50:00+07:00"
+  "updated_at": "2026-12-10T08:21:00+07:00"
 }
