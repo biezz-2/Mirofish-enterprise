@@ -375,26 +375,29 @@
     {
       "job": "audit:mirofish-i18n",
       "trigger": "cron scheduled run (phase-gate-orchestrator skill)",
-      "schedule": "2026-12-08 10:11 WIB (UTC+07:00)",
+      "schedule": "2026-12-10 06:59 WIB (UTC+07:00)",
       "verdict": "FAIL",
       "findings": [
-        "F-029 MAJOR: 5 dead components, escalated 3/3",
-        "F-030 MAJOR: 334 hardcoded strings / 23 reachable files, CJK 0",
-        "F-013 MINOR: eager locale glob chunk 773.28 kB",
-        "F-035 MINOR: __dirname di vite.config.js"
+        "F-029 MAJOR: 5 komponen dead code, cycle 3/3 terlampaui, escalasi owner",
+        "F-030 MAJOR: 334 string user-facing hardcoded / 23 komponen reachable, CJK 0 (pinned rule)",
+        "F-013 MINOR: import.meta.glob eager → chunk 773.28 kB > 500 kB",
+        "F-035 MINOR: __dirname di vite.config.js:10-11",
+        "F-052 MINOR: zh.json main.generatedRelationTypes nilai Indonesia",
+        "F-003 MINOR carried: v-html 5 lokasi",
+        "F-036 MINOR carried: frontend/locales dead tree"
       ],
       "report_path": ".state/validation/audit-board-mirofish-i18n-cron/p01-audit.md",
-      "run_time": "2026-12-08 10:11 WIB (UTC+07:00)",
+      "run_time": "2026-12-10 06:59 WIB (UTC+07:00)",
       "jules_status": "stable",
       "jules_last_activity": "2026-10-28T09:40:19.353380Z",
-      "head": "0ee5246",
+      "commit_behind_ahead": "1 behind, 0 ahead (backend/fastapi Dependabot only)",
       "key_parity_root": "925/925/925",
       "key_parity_frontend": "925/925/925",
       "hardcoded_total": 334,
       "hardcoded_cjk": 0,
-      "build": "not rerun (src+locales tree identical to 09:38 run)",
-      "pr48_mergeable": "UNKNOWN",
-      "delta": "nol pada source; PR mergeable CONFLICTING->UNKNOWN"
+      "build_exit_code": 0,
+      "dist_size_kb": 773.28,
+      "delta": "nol pada source vs run 2026-12-08 23:23"
     }
   ]
 }

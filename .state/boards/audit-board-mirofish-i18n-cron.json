@@ -23,11 +23,11 @@
         "title": "Phase-Gate Validation V1–V8 hasil lokalisasi i18n Mirofish Enterprise",
         "status": "REWORK",
         "severity": "FAIL",
-        "finding_ref": "F-029, F-030",
+        "finding_ref": "F-029 (MAJOR), F-030 (MAJOR); F-013 (MINOR), F-035 (MINOR), F-052 (MINOR); F-003 (MINOR carried); F-050, F-051, F-012 RESOLVED",
         "assignee": "critic-subagent",
-        "notes": "Run 2026-12-08 23:23 WIB: delta nol vs 22:50 (satu-satunya commit baru 57b5b48 .state audit 22:50); Jules 3767768341149407718 stable idle ~41d LIVE Omnigate (sessionCompleted 2026-10-28T09:40:19Z); HEAD 57b5b48=origin/main 0/0, src 22f46891 locales c7652cf identik; kamus 925x3 paritas penuh 0 missing/empty; hardcoded pinned 334/23 CJK 0 dead 5; PR #48 OPEN draft head 51d6439 UNKNOWN (flapping vs CONFLICTING/DIRTY 22:50); build lokal lulus exit 0 1.68s (773.28 kB) dist dihapus via shutil; shipped strings terverifikasi; verdict FAIL ringan (F-029+F-030 MAJOR, F-013+F-035 MINOR), card REWORK.",
+        "notes": "Run 2026-12-10 06:59 WIB: Jules stable idle ~41d (sessionCompleted 2026-10-28T09:40:19Z), PR #48 OPEN draft head 51d6439 CONFLICTING, HEAD 54e63d1 vs origin/main 2451f6d (1 behind, backend/fastapi Dependabot only, tidak menyentuh i18n), worktree bersih; kamus root 925/925/925 paritas penuh 0 missing/empty; hardcoded pinned 334/23 CJK 0, dead 5; F-050 RESOLVED (3 kunci live ada di 3 kamus), F-051 tidak direproduksi (single blok edge_types), F-012 RESOLVED (languages.json 3 bahasa); F-052 MINOR (zh.json main.generatedRelationTypes nilai Indonesia); build lokal npm ci exit 0 + build exit 0, chunk 773.28 kB, dist dihapus; shipped strings terverifikasi (Prediction Report x2, GENERATED ENTITY TYPES x1, Agen Swarm Aktif x1, Silakan pilih dokumen x1, Waiting for Report Agent x2, Daftar Langganan Webhook Aktif x1, Checkpoints WAL: Aktif x1); v-html 5 lokasi terbuka (F-003 carried); __dirname vite.config.js:10-11 (F-035); verdict FAIL (F-029+F-030 MAJOR open, BLOCKER 0), card REWORK.",
         "phase_ref": "",
-        "updated_at": "2026-12-08T23:23:00+07:00"
+        "updated_at": "2026-12-10T06:59:00+07:00"
       },
       {
         "card_id": "c-mirofish-cron-03",

@@ -1,13 +1,12 @@
 # Validation Report — audit-board-mirofish-i18n-cron/p01-audit
-- Date: 2026-12-08 23:23 WIB cron audit
+- Date: 2026-12-10 06:59 WIB cron audit
 - Reviewer context: independent cron audit; Jules implementation context separate — yes
 - Repository: https://github.com/biezz-2/Mirofish-enterprise
-- Jules session 3767768341149407718 (LIVE via Omnigate jules::get_session_state sessionId, invoke_write tier1): status stable, idle ~41d, lastActivity sessionCompleted 2026-10-28T09:40:19.353380Z activityId 78c414ea376649dfa23a8e2b83b9e559; PR #48 feat(i18n): Refactor components Process.vue and PlatformChooser.vue
-- PR #48 (gh live run ini): OPEN draft, head 51d6439b9888, mergeable UNKNOWN, mergeStateStatus UNKNOWN (22:50 CONFLICTING/DIRTY — flapping teramati lagi)
-- HEAD 57b5b48 = origin/main (git fetch run ini, rev-list HEAD..origin/main 0, origin/main..HEAD 0; satu-satunya commit baru sejak 22:50 adalah commit .state 57b5b48)
-- Tree hash: frontend/src 22f46891d902f9e81692ba87ed9592ffec21d59e, frontend/locales c7652cf8270a9d1ccecfc3cd98f57f31b149b34a, locales root c7652cf8270a9d1ccecfc3cd98f57f31b149b34a — identik vs 22:50 (delta nol pada source; git diff d19b109..HEAD hanya .state audit 22:50, 5 files)
-- Counting rule: pinned `.state/tools/i18n_strings.py` (user-facing hardcoded, dead files excluded); loose counter i18n_verify.py bukan verdict-bearing.
-- Verdict: FAIL (ringan, tidak berubah)
+- Jules session 3767768341149407718 (LIVE via Omnigate jules::get_session_state sessionId, invoke_write tier1): status stable, idle ~41d, lastActivity sessionCompleted 2026-10-28T09:40:19.353380Z; PR #48 feat(i18n): Refactor components Process.vue and PlatformChooser.vue — OPEN draft, head 51d6439, mergeable CONFLICTING, no pending plan, last agent message 2026-10-15 (unanswered)
+- HEAD 54e63d1 vs origin/main 2451f6d (1 behind: backend/fastapi Dependabot bump only, tidak menyentuh i18n); worktree bersih
+- Tree hash: frontend/src 22f46891d902f9e81692ba87ed9592ffec21d59e, frontend/locales c7652cf8270a9d1ccecfc3cd98f57f31b149b34a, locales root c7652cf8270a9d1ccecfc3cd98f57f31b149b34a — identik vs run 2026-12-08 23:23 (delta nol pada source)
+- Counting rule: pinned `.state/tools/i18n_strings.py` (user-facing hardcoded, dead files excluded); loose counter i18n_verify.py (7519) bukan verdict-bearing.
+- Verdict: FAIL (2 MAJOR terbuka: F-029, F-030; BLOCKER 0)
 
 ## Checklist
 - V1 PARTIAL: kamus zh/en/id 925x3 paritas penuh, 0 missing vs union 925, 0 empty (flatten manual run ini, root dan frontend identik c7652cf8). Kriteria refactor UI belum tuntas.
@@ -23,8 +22,8 @@
 - [F-029] (MAJOR) 5 dead components dari total 30 (reachable 25)
 - [F-030] (MAJOR) hardcoded user-facing 334 di 23 file, CJK 0
 - [F-013] (MINOR), [F-035] (MINOR)
-- F-050/F-012/F-052/F-053 FIXED; F-051 false-positive
+- F-050 FIXED (3 kunci live ada di 3 kamus root: baris 95-97); F-012 FIXED (languages.json 3 bahasa); F-051 tidak direproduksi (single blok edge_types v-if/v-for); F-052 TERBUKA MINOR (zh.json main.generatedRelationTypes = "Jenis Relasi yang Dihasilkan", nilai Indonesia di kamus zh; id.json "Wawasan dalam"/"Cepat Cari")
 - PR #48 mergeable flapping: CONFLICTING/DIRTY (22:50) → UNKNOWN (23:23), tetap OPEN draft head 51d6439
 
 ## Decision
-FAIL ringan (F-029+F-030 MAJOR). Card c-mirofish-cron-02 tetap REWORK. PR #48 tetap draft OPEN. Tidak ada aksi Jules baru.
+FAIL (F-029+F-030 MAJOR terbuka; BLOCKER 0). Card c-mirofish-cron-02 tetap REWORK. PR #48 OPEN draft CONFLICTING head 51d6439; tidak ada aksi Jules baru. Butuh keputusan owner: (a) hapus/sambungkan 5 komponen dead, (b) scope refactor 334 string hardcoded.
