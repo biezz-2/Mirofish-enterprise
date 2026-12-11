@@ -39,3 +39,14 @@
 - Jules session 3767768341149407718: status **stable** (sessionCompleted 2026-10-28T09:40:19.353380Z, idle ~41d) via jules::get_session_state (Omnigate). PR #48 OPEN draft head 51d6439 CONFLICTING. Bukan 'busy'.
 - Repo: git fetch 0 behind/4 ahead, worktree bersih (4 commit ahead = audit `.state/` cron sebelumnya, sumber tidak berubah). Kamus 925/925/925, paritas 100%. scan_hardcoded.py: 217 baris/12 file (komentar & console.error dominan). Build tidak diulang (terakhir exit 0). V4: vue-i18n.intlify.dev v11 guide + vite.dev diverifikasi; tidak ada breaking/deprecasi terkait i18n.
 - VERDICT: FAIL (F-029, F-030 MAJOR; cycle rework 3/3 terlampaui → ESCALASI owner; BLOCKER 0). Card tetap REWORK, board tetap BLOCKED.
+
+# Cron recheck — 2026-12-11 10:28 WIB
+
+- Jules session 3767768341149407718: status **stable** (jules::get_session_state via Omnigate), sessionCompleted 2026-10-28T09:40:19.353380Z, idle ~41 hari; PR #48 OPEN draft head 51d6439 CONFLICTING/DIRTY, tanpa gerakan. Bukan 'busy'.
+- Repo: git fetch 0 behind/5 ahead vs origin/main (5 commit ahead = audit `.state/` cron [skip ci], terakhir 09:54 WIB; sumber tidak berubah); worktree bersih; HEAD = 1163ef0c, origin/main = 175acd2; diff source (excl .state) kosong; sumber identik vs run 09:54 WIB, delta nol.
+- Kamus 954/954/954 (zh/en/id), paritas penuh, 0 empty, root `locales/` == `frontend/locales/` byte-identik. languages.json: 3 bahasa vs 3 file locale (F-012 RESOLVED).
+- Hardcoded (pinned `i18n_strings.py`): 334 string user-facing / 23 komponen reachable, CJK 0 (scan_hardcoded.py 217 baris/12 file, mostly komentar & console.error).
+- Build: tidak diulang (pohon tidak berubah); verifikasi terakhir exit 0, chunk 774.53 kB (F-013).
+- V4: vue-i18n.intlify.dev v11 guide + vite.dev diverifikasi; tidak ada breaking/deprecasi i18n.
+- V1–V8: V1 PARTIAL (paritas MET, refactor UI BELUM); V2 build exit 0; V3 F-003 carried + F-035; V4 MET; V5 F-013; V6 MET (tidak ada regresi, delta nol); V7 F-029 + F-030 MAJOR + F-052 MINOR; V8 MET (laporan + board dicatat).
+- VERDICT: FAIL (F-029 + F-030 MAJOR terbuka; rework cycle 3/3 terlampaui → ESCALASI owner; BLOCKER 0). Card c-mirofish-cron-02 REWORK; board phase BLOCKED. Butuh keputusan owner: (a) hapus/sambungkan 5 komponen dead, (b) scope refactor 334 string/23 komponen, (c) selesaikan PR #48 atau buat PR baru.
