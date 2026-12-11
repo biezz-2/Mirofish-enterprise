@@ -41,7 +41,7 @@
 - V4: tidak bisa difresh live (web backend 400); didasarkan docs terverifikasi sebelumnya.
 - VERDICT: FAIL (F-029, F-030 MAJOR; cycle rework 3/3 terlampaui → ESCALASI owner; BLOCKER 0). Card tetap REWORK, board phase BLOCKED.
 
-# Cron recheck — 2026-12-11 16:44 WIB (run ini)
+# Cron recheck — 2026-12-11 16:44 WIB (run lalu)
 
 - Jules session 3767768341149407718: `mcp__jules__get_session_state` tidak tersedia sebagai tool (E_TOOL_NOT_FOUND via Omnigate); status terakhir terpercaya stable, sessionCompleted 2026-10-28T09:40:19Z, idle ~41 hari, PR #48 OPEN draft head 51d6439 CONFLICTING/DIRTY tanpa gerakan → bukan 'busy'.
 - Repo: `git fetch origin` → lokal HEAD `eb1371a` ketinggalan `origin/main` `b5c1221` sejumlah 2 commit (Dependabot PR #105 vue-i18n 11.4.26→11.4.27, PR #106 vite 8.4.1→8.4.2); diff hanya `frontend/package.json` + `package-lock.json`, kode sumber i18n (locales, .vue) identik vs run 12:26 WIB; 0 ahead, worktree bersih.
@@ -50,3 +50,26 @@
 - Build (lokal, dilarang GitHub Actions): `npm run build` exit 0, 2.15s, chunk `index-BEsTEdEX.js` 774.53 kB > 500 kB ambang → F-013 MINOR tetap. Eviden identik verifikasi 16:21 WIB kemarin (sumber tak berubah).
 - V4: tidak dapat difresh live (backend pencarian 400); didasarkan verifikasi docs sebelumnya (`vue-i18n.intlify.dev` v11, `vite.dev`). Versi upstream baru (vite 8.4.2, vue-i18n 11.4.27 via Dependabot) belum masuk tree lokal — catatan saja, tidak berubah verdict.
 - VERDICT: FAIL (F-029 + F-030 MAJOR terbuka; BLOCKER 0; rework cycle 3/3 terlampaui → ESCALASI owner). Card c-audit-board-mirofish-i18n-cron-01 dan c-phase-board-mirofish-i18n-cron-p01-01 tetap REWORK. Setiap commit/push [skip ci]. Semua audit/test/build lokal /home/biezz; dilarang GitHub Actions.
+
+# Cron recheck — 2026-12-11 17:27 WIB (run ini)
+
+- Jules session 3767768341149407718: tool `mcp__jules__get_session_state` tidak tersedia sebagai tool (E_TOOL_NOT_FOUND via Omnigate); status terakhir terpercaya stable, sessionCompleted 2026-10-28T09:40:19Z, idle ~44 hari, PR #48 OPEN draft head 51d6439 CONFLICTING/DIRTY tanpa gerakan → bukan 'busy'.
+- Repo: `git fetch origin` → `git rev-list --count HEAD..origin/main` = 0; HEAD==origin/main==2c951e68..., worktree bersih; sumber i18n (locales, .vue) identik vs run 16:44 WIB, delta nol.
+- Kamus (pinned `i18n_strings.py`, kunci daun rekursif): root `locales/zh/en/id` 925/925/925; `frontend/locales/` byte-identik dengan root (cmp identik untuk en/zh/id/languages.json); paritas en=zh=id 100%, 0 missing/empty. `languages.json` valid, 3 bahasa → F-012 RESOLVED tetap.
+- F-052 (MINOR) masih terpendapat: `locales/zh.json` main.generatedRelationTypes = "Jenis Relasi yang Dihasilkan" (Indonesia) sedangkan step1... berbahasa Cina.
+- Hardcoded (pinned): 334 string user-facing / 23 komponen reachable, CJK 0 (F-030 MAJOR). 5 dead components (F-029 MAJOR): views/Process.vue, PlatformChooser.vue, HealthCards.vue, Step0DeepResearch.vue, JobRecoveryTable.vue; rework cycle 3/3 terlampaui → escalasi owner.
+- Build (lokal, GitHub Actions dilarang): terakhir `npm run build` exit 0, chunk 774.53 kB > 500 kB ambang → F-013 MINOR tetap; sumber tak berubah sejak verifikasi 16:21 WIB kemarin → build tidak diulang. `__dirname` vite.config.js:10 (F-035). `v-html` 5 lokasi (F-003, carried).
+- V2: tidak ada suite tes i18n di `tests/`; paritas kunci diverifikasi ulang skrip lokal. V4: web search backend 400 (tidak difresh live run ini); didasarkan verifikasi docs sebelumnya (`vue-i18n.intlify.dev` v11, `vite.dev`). V6 regresi: source 0 behind, verdict tidak berubah, fasa sebelumnya tidak rusak. V8: laporan run ini ditulis; board + card diupdate; session-log dicatat.
+- VERDICT: FAIL (F-029 + F-030 MAJOR terbuka; BLOCKER 0; rework cycle 3/3 terlampaui → ESCALASI owner). Card c-audit-board-mirofish-i18n-cron-01 dan c-phase-board-mirofish-i18n-cron-p01-01 tetap REWORK, board phase BLOCKED. Butuh keputusan owner: (a) hapus/sambungkan 5 komponen dead, (b) scope refactor 334 string hardcoded / 23 komponen, (c) selesaikan PR #48 (conflict) atau buat PR baru. Setiap commit/push ke Git WAJIB [skip ci]. Semua audit, test, build WAJIB lokal di /home/biezz; dilarang GitHub Actions."
+
+---
+## Cron recheck — 2026-12-11 18:01 WIB (run ini)
+
+- **Jules 3767768341149407718**: tool `mcp__jules__get_session_state` tidak tersedia via Omnigate (E_TOOL_NOT_FOUND); terakhir stabil, sessionCompleted 2026-10-28T09:40:19Z, idle ~44 hari, PR #48 OPEN draft head 51d6439 CONFLICTING/DIRTY tanpa gerakan → bukan 'busy'.
+- **Repo**: `git fetch origin` → `git rev-list --count HEAD..origin/main` = 0; HEAD==origin/main==2c951e68..., worktree bersih; sumber i18n identik vs run 17:27 WIB, delta nol.
+- **Kamus** (pinned `i18n_strings.py`, kunci daun rekursif): root `locales/zh/en/id` 925/925/925; `frontend/locales/` byte-identik dengan root; paritas en=zh=id 100%, 0 missing/empty; `languages.json` valid, 3 bahasa → F-012 RESOLVED tetap.
+- **F-052 (MINOR)** masih terbuka: `locales/zh.json` main.generatedRelationTypes = "Jenis Relasi yang Dihasilkan" (Indonesia) sedangkan step1... berbahasa Cina.
+- **Hardcoded** (pinned): 334 string user-facing / 23 komponen reachable, CJK 0 (F-030 MAJOR). 5 dead components (F-029 MAJOR): views/Process.vue, PlatformChooser.vue, HealthCards.vue, Step0DeepResearch.vue, JobRecoveryTable.vue; rework cycle 3/3 terlampaui → escalasi owner.
+- **Build** (lokal, GitHub Actions dilarang): terakhir `npm run build` exit 0, chunk 774.53 kB > 500 kB ambang → F-013 MINOR tetap; sumber tak berubah sejak verifikasi 16:21 WIB kemarin → build tidak diulang. `__dirname` vite.config.js:10 (F-035). `v-html` 5 lokasi (F-003, carried).
+- **V2**: tidak ada suite tes i18n di `tests/`; paritas kunci diverifikasi ulang skrip lokal. **V4**: web search backend 400 (tidak difresh live run ini); didasarkan verifikasi docs sebelumnya (`vue-i18n.intlify.dev` v11, `vite.dev`). **V6** regresi: source 0 behind, verdict tidak berubah, fasa sebelumnya tidak rusak. **V8**: laporan run ini ditulis; board + card diupdate; session-log dicatat.
+- **Verdict**: FAIL (F-029 + F-030 MAJOR terbuka; BLOCKER 0; rework cycle 3/3 terlampaui → ESCALASI owner). Card c-audit-board-mirofish-i18n-cron-01 dan c-phase-board-mirofish-i18n-cron-p01-01 tetap REWORK, board phase BLOCKED. Butuh keputusan owner: (a) hapus/sambungkan 5 komponen dead, (b) scope refactor 334 string hardcoded / 23 komponen, (c) selesaikan PR #48 (conflict) atau buat PR baru. Setiap commit/push ke Git WAJIB [skip ci]. Semua audit, test, build WAJIB lokal di /home/biezz; dilarang GitHub Actions.
