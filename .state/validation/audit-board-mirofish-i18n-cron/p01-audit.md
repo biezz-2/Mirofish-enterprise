@@ -40,3 +40,13 @@
 - Build: sebelumnya exit 0, chunk 774.53 kB > 500 kB (F-013). `__dirname` vite.config.js:10 (F-035).
 - V4: tidak bisa difresh live (web backend 400); didasarkan docs terverifikasi sebelumnya.
 - VERDICT: FAIL (F-029, F-030 MAJOR; cycle rework 3/3 terlampaui → ESCALASI owner; BLOCKER 0). Card tetap REWORK, board phase BLOCKED.
+
+# Cron recheck — 2026-12-11 16:44 WIB (run ini)
+
+- Jules session 3767768341149407718: `mcp__jules__get_session_state` tidak tersedia sebagai tool (E_TOOL_NOT_FOUND via Omnigate); status terakhir terpercaya stable, sessionCompleted 2026-10-28T09:40:19Z, idle ~41 hari, PR #48 OPEN draft head 51d6439 CONFLICTING/DIRTY tanpa gerakan → bukan 'busy'.
+- Repo: `git fetch origin` → lokal HEAD `eb1371a` ketinggalan `origin/main` `b5c1221` sejumlah 2 commit (Dependabot PR #105 vue-i18n 11.4.26→11.4.27, PR #106 vite 8.4.1→8.4.2); diff hanya `frontend/package.json` + `package-lock.json`, kode sumber i18n (locales, .vue) identik vs run 12:26 WIB; 0 ahead, worktree bersih.
+- Kamus (pinned `i18n_verify.py`, hitung kunci daun): root `locales/` 925/925/925 (zh/en/id), `frontend/locales/` 925/925/925, paritas en=zh=id, root-only [], frontend-only [], root == frontend byte-identik. `languages.json` 3 bahasa valid. F-012 RESOLVED tetap.
+- Hardcoded (pinned `i18n_strings.py`): komponen total 30, reachable 25, dead 5 (`views/Process.vue`, `PlatformChooser.vue`, `HealthCards.vue`, `Step0DeepResearch.vue`, `JobRecoveryTable.vue`); **334 string user-facing / 23 komponen reachable, CJK 0**. F-029 + F-030 MAJOR tetap terbuka; rework cycle 3/3 terlampaui.
+- Build (lokal, dilarang GitHub Actions): `npm run build` exit 0, 2.15s, chunk `index-BEsTEdEX.js` 774.53 kB > 500 kB ambang → F-013 MINOR tetap. Eviden identik verifikasi 16:21 WIB kemarin (sumber tak berubah).
+- V4: tidak dapat difresh live (backend pencarian 400); didasarkan verifikasi docs sebelumnya (`vue-i18n.intlify.dev` v11, `vite.dev`). Versi upstream baru (vite 8.4.2, vue-i18n 11.4.27 via Dependabot) belum masuk tree lokal — catatan saja, tidak berubah verdict.
+- VERDICT: FAIL (F-029 + F-030 MAJOR terbuka; BLOCKER 0; rework cycle 3/3 terlampaui → ESCALASI owner). Card c-audit-board-mirofish-i18n-cron-01 dan c-phase-board-mirofish-i18n-cron-p01-01 tetap REWORK. Setiap commit/push [skip ci]. Semua audit/test/build lokal /home/biezz; dilarang GitHub Actions.

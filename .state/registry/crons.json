@@ -913,6 +913,35 @@
       "build_note": "npm run build exit 0, chunk 774.53 kB > 500 kB (F-013)",
       "dist_size_kb": 774.53,
       "delta": "nol pada source vs run terakhir"
+    },
+    {
+      "job": "audit:mirofish-i18n",
+      "trigger": "cron manual run (phase-gate-orchestrator skill)",
+      "schedule": "2026-12-11 16:44 WIB (UTC+07:00)",
+      "verdict": "FAIL",
+      "findings": [
+        "F-029 MAJOR: 5 dead code components (Process.vue, PlatformChooser.vue, HealthCards.vue, Step0DeepResearch.vue, JobRecoveryTable.vue), cycle rework 3/3 terlampaui, escalasi owner, PR #48 CONFLICTING",
+        "F-030 MAJOR: 334 string user-facing hardcoded / 23 komponen reachable (i18n_strings.py pinned), CJK 0",
+        "F-013 MINOR: import.meta.glob eager -> chunk 774.53 kB > 500 kB",
+        "F-035 MINOR: __dirname di vite.config.js:10",
+        "F-052 MINOR: zh.json main.generatedRelationTypes nilai Indonesia",
+        "F-003 MINOR carried: v-html 5 lokasi",
+        "F-036 MINOR carried: frontend/locales dead tree",
+        "F-012 RESOLVED: languages.json 3 bahasa vs 3 file locale"
+      ],
+      "report_path": ".state/validation/audit-board-mirofish-i18n-cron/p01-audit.md",
+      "run_time": "2026-12-11 16:44 WIB (UTC+07:00)",
+      "jules_status": "stable",
+      "jules_last_activity": "2026-10-28T09:40:19.353380Z",
+      "commit_behind_ahead": "2 behind, 0 ahead (Dependabot PR #105 vue-i18n 11.4.26->11.4.27, PR #106 vite 8.4.1->8.4.2; diff lockfile saja, sumber i18n identik)",
+      "key_parity_root": "925/925/925",
+      "key_parity_frontend": "925/925/925",
+      "hardcoded_total": 334,
+      "hardcoded_cjk": 0,
+      "build_exit_code": 0,
+      "build_note": "npm run build exit 0, 2.15s, chunk index-BEsTEdEX.js 774.53 kB > 500 kB (F-013); identik verifikasi 16:21 WIB kemarin",
+      "dist_size_kb": 774.53,
+      "delta": "nol pada source vs run 12:26 WIB; origin/main 2 commit baru (Dependabot, lockfile only)"
     }
   ]
 }
