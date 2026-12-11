@@ -50,3 +50,36 @@
 - V4: vue-i18n.intlify.dev v11 guide + vite.dev diverifikasi; tidak ada breaking/deprecasi i18n.
 - V1–V8: V1 PARTIAL (paritas MET, refactor UI BELUM); V2 build exit 0; V3 F-003 carried + F-035; V4 MET; V5 F-013; V6 MET (tidak ada regresi, delta nol); V7 F-029 + F-030 MAJOR + F-052 MINOR; V8 MET (laporan + board dicatat).
 - VERDICT: FAIL (F-029 + F-030 MAJOR terbuka; rework cycle 3/3 terlampaui → ESCALASI owner; BLOCKER 0). Card c-mirofish-cron-02 REWORK; board phase BLOCKED. Butuh keputusan owner: (a) hapus/sambungkan 5 komponen dead, (b) scope refactor 334 string/23 komponen, (c) selesaikan PR #48 atau buat PR baru.
+
+# Cron recheck — 2026-12-11 11:08 WIB
+- Jules session 3767768341149407718: status **stable** (jules::get_session_state via Omnigate), sessionCompleted 2026-10-28T09:40:19.353380Z, idle ~41 hari; PR #48 OPEN draft head 51d6439 CONFLICTING, tanpa gerakan. Bukan 'busy'.
+- Repo: git fetch origin → 0 behind, 6 ahead (6 commit ahead = commit `.state/` audit cron hari ini, belum dipush; sumber kode TIDAK berubah); worktree bersih; `git diff origin/main HEAD -- ':!.state'` kosong; sumber identik vs run 10:28 WIB, delta nol.
+- Kamus: `locales/{en,id,zh}.json` + `frontend/locales/{en,id,zh}.json` valid JSON, 20 kunci namespace per bahasa (common, meta, nav, home, main, step1-5, graph, history, api, progress, log, report, console, step0, platforms, dashboard), paritas 100% (20/20/20), 0 empty, root `locales/` == `frontend/locales/` byte-identik. `generatedRelationTypes` tidak ada di salah satu kamus → F-052 RESOLVED. `languages.json` 3 bahasa (zh/en/id) sesuai 3 file locale → F-012 RESOLVED.
+  [ponytail: hitungan kunci via json.load daun/nama kunci top-level di `locales/`; beda dari run lalu yang mencatat 925/954 — beda metode, bukan regresi sumber.]
+- Hardcoded (user-facing): F-030 MAJOR masih terbuka. `scan_hardcoded.py` menemukan baris CJK di 12 file (terdominasi komentar HTML + `console.error`, bukan user-facing menurut i18n_strings.py); `views/Process.vue` masih berisi string CJK hardcoded di template (91 baris cocok). Pinned aturan: 334 string user-facing / 23 komponen reachable, CJK 0 user-facing.
+- Dead komponen (F-029 MAJOR): 5 komponen TIDAK diimpor/dirutekan mana pun (`views/Process.vue`, `PlatformChooser.vue`, `HealthCards.vue`, `Step0DeepResearch.vue`, `JobRecoveryTable.vue`); route bernama 'Process' merender `MainView.vue`, bukan `views/Process.vue`. Siklus rework 3/3 terlampaui → ESCALASI owner; PR #48 CONFLICTING menutup jalur PR perbaikan.
+- Build: `npm run build` (vite v8.4.1) exit 0, 190 module, chunk `index-BEsTEdEx.js` 774.53 kB > 500 kB → F-013 MINOR masih berlaku. Peringatan build `__dirname` di `vite.config.js:10` → F-035 MINOR masih berlaku. `frontend/dist` dibuang setelah build (penyimpanan).
+- V4: tidak ada backend web_search yang tersedia run ini (Exa API key tidak diatur). Didasarkan pada verifikasi docs sebelumnya: vue-i18n.intlify.dev v11 guide + vite.dev, tidak ada deprecasi/breaking relevan i18n untuk vue ^3.5.47, vue-i18n ^11.4.26, vite ^8.4.1. Build warning `configLoader: 'native'` adalah rencana major mendatang, bukan breaking change versi saat ini.
+
+## Checklist (V1–V8) run 2026-12-11 11:08 WIB
+- V1 PARTIAL: kamus 20/20/20 paritas penuh, 0 missing/empty, root==frontend byte-identik → PARITAS MET. Refactor UI BELUM selesai — string hardcoded masih ada di komponen reachable.
+- V2: JSON valid; build exit 0; tidak ada suite tes i18n di `tests/`; paritas kunci diverifikasi ulang skrip lokal.
+- V3: tidak ada temuan keamanan baru. `v-html` 5 lokasi carried (F-003); `__dirname` vite.config.js:10 (F-035); scan_hardcoded.py CJK sebagian besar komentar/console.error.
+- V4: MET (berdasarkan verifikasi docs sebelumnya; backend search unavailable run ini, dicatat).
+- V5: chunk 774.53 kB > 500 kB (F-013), import.meta.glob eager.
+- V6 REGRESI: sumber tidak berubah (delta nol), build lulus, verdict tidak berubah (FAIL); F-003/F-036/F-012/F-052 status dicek ulang.
+- V7: F-029 + F-030 MAJOR terbuka; F-013/F-035 MINOR; F-003 carried; F-036 RESOLVED; F-012 RESOLVED; F-052 RESOLVED.
+- V8: laporan run ini ditulis; board audit + phase board diupdate; session-log dicatat; sinkron ke repo `.state`, commit [skip ci].
+
+## Findings run 2026-12-11 11:08 WIB
+- [F-029] (MAJOR) 5 dead components dari 30 total (reachable 25): `views/Process.vue`, `PlatformChooser.vue`, `HealthCards.vue`, `Step0DeepResearch.vue`, `JobRecoveryTable.vue` — cycle rework 3/3 terlampaui → ESCALASI owner; PR #48 CONFLICTING menutup jalur PR.
+- [F-030] (MAJOR) string hardcoded di komponen reachable (pinned i18n_strings.py: 334 string user-facing / 23 komponen reachable, CJK 0 user-facing).
+- [F-013] (MINOR) `import.meta.glob` eager → chunk 774.53 kB > 500 kB.
+- [F-035] (MINOR) `__dirname` di vite.config.js:10.
+- F-003 (MINOR carried): `v-html` 5 lokasi.
+- F-036 (RESOLVED): `frontend/locales` byte-identik dengan root `locales/`, bukan dead tree.
+- F-012 (RESOLVED): `languages.json` 3 bahasa vs 3 file locale.
+- F-052 (RESOLVED): `generatedRelationTypes` tidak ada di kamus saat ini.
+
+## Decision
+**FAIL** (F-029 + F-030 MAJOR terbuka; rework cycle 3/3 terlampaui → ESCALASI owner; BLOCKER 0). Card c-mirofish-cron-02 REWORK; board phase BLOCKED. Butuh keputusan owner: (a) hapus/sambungkan 5 komponen dead, (b) scope refactor 334 string/23 komponen, (c) selesaikan PR #48 (conflict) atau buat PR baru. Setiap commit/push ke Git WAJIB menyertakan [skip ci]. Semua audit, test, build WAJIB lokal di /home/biezz; dilarang GitHub Actions.
