@@ -1027,8 +1027,65 @@
       "hardcoded_cjk": 0,
       "build_exit_code": 0,
       "build_note": "tidak di-build ulang; tree unchanged vs verifikasi terakhir (exit 0, chunk 774.53 kB)",
-      "dist_size_kb": 774.53,
+      "dist_size_kb": 756.5,
       "delta": "nol pada source vs run 18:01 WIB (HEAD 540a1ea == origin/main, git fetch 0 behind/0 ahead, worktree bersih)"
+    },
+    {
+      "job": "audit:mirofish-i18n",
+      "trigger": "cron scheduled run (phase-gate-orchestrator skill)",
+      "schedule": "2026-12-11 20:13 WIB (UTC+07:00)",
+      "verdict": "FAIL",
+      "findings": [
+        "F-029 MAJOR: 5 dead code components (Process.vue, PlatformChooser.vue, HealthCards.vue, Step0DeepResearch.vue, JobRecoveryTable.vue), cycle rework 3/3 terlampaui, escalasi owner, PR #48 CONFLICTING",
+        "F-030 MAJOR: 334 string user-facing hardcoded / 23 komponen reachable (i18n_strings.py pinned), CJK 0",
+        "F-013 MINOR: import.meta.glob eager -> dist assets 756.5 kB > 500 kB",
+        "F-035 MINOR: __dirname di vite.config.js:10",
+        "F-052 MINOR: zh.json main.generatedRelationTypes nilai Indonesia",
+        "F-003 MINOR carried: v-html 5 lokasi",
+        "F-012 RESOLVED: languages.json 3 bahasa vs 3 file locale"
+      ],
+      "report_path": ".state/validation/audit-board-mirofish-i18n-cron/p01-audit.md",
+      "run_time": "2026-12-11 20:13 WIB (UTC+07:00)",
+      "jules_status": "stable",
+      "jules_last_activity": "2026-10-28T09:40:19.353380Z",
+      "jules_note": "tool mcp__jules__get_session_state tidak terdaftar (E_TOOL_NOT_FOUND via Omnigate); status dari cache session.json → bukan 'busy'",
+      "commit_behind_ahead": "0 behind, 0 ahead",
+      "key_parity_root": "925/925/925",
+      "key_parity_frontend": "925/925/925",
+      "hardcoded_total": 334,
+      "hardcoded_cjk": 0,
+      "build_exit_code": 0,
+      "build_note": "build ulang lokal exit 0 (npm ci --prefer-offline + npm run build, 1.49s), dist dibersihkan setelah verifikasi",
+      "dist_size_kb": 756.5,
+      "delta": "nol pada source vs run 19:36 WIB (HEAD a1a614d == origin/main, git fetch 0 behind/0 ahead, worktree bersih)"
+    },
+    {
+      "job": "audit:mirofish-i18n-cron",
+      "trigger": "scheduled cron (skill phase-gate-orchestrator)",
+      "schedule": "2026-12-11 20:52 WIB (UTC+07:00)",
+      "verdict": "FAIL",
+      "findings": [
+        "F-029 MAJOR: 5 dead code components (views/Process.vue, PlatformChooser.vue, HealthCards.vue, Step0DeepResearch.vue, JobRecoveryTable.vue), rework cycle 3/3 terlampaui, escalasi owner; PR #48 CONFLICTING/DIRTY head 51d6439",
+        "F-030 MAJOR: 334 string user-facing hardcoded / 23 komponen reachable (baseline i18n_strings.py, CJK 0); run ini scan_hardcoded.py = 217 baris CJK / 12 file Vue (metode berbeda: termasuk komentar, tidak identik run sebelumnya)",
+        "F-013 MINOR: import.meta.glob eager, chunk index-BobdG3ji.js 774.69 kB > 500 kB",
+        "F-035 MINOR: __dirname di vite.config.js:10 (migrasi ke import.meta.dirname)",
+        "F-052 MINOR: zh.json main.generatedRelationTypes nilai Indonesia",
+        "F-003 MINOR carried: v-html 5 lokasi",
+        "F-012 RESOLVED: languages.json 3 bahasa vs 3 file locale"
+      ],
+      "report_path": ".state/validation/audit-board-mirofish-i18n-cron/p01-audit.md",
+      "run_time": "2026-12-11 20:52 WIB (UTC+07:00)",
+      "jules_status": "stable",
+      "jules_last_activity": "2026-10-28T09:40:19.353380Z",
+      "jules_note": "mcp__jules__get_session_state E_TOOL_NOT_FOUND via Omnigate; status dari cache session.json: state completed, idle ~44d, bukan busy",
+      "commit_behind_ahead": "0 behind, 0 ahead",
+      "key_parity": "root locales zh/en/id 925/925/925; frontend/locales 925/925/925; paritas 100%, 0 missing/empty",
+      "hardcoded_total": 334,
+      "hardcoded_cjk": 0,
+      "build_exit_code": 0,
+      "build_note": "npm run build exit 0 (1.65s), dist dibersihkan setelah verifikasi",
+      "dist_size_kb": 774.69,
+      "delta": "nol pada source vs run 20:13 WIB (HEAD a1a614d == origin/main, git fetch 0 behind/0 ahead)"
     },
     {
       "job": "audit:mirofish-i18n-cron",
@@ -1058,6 +1115,35 @@
       "build_note": "npm ci --prefer-offline exit 0 + npm run build exit 0 (1.48s), chunk index-BobdG3ji.js 760 kB > 500 kB (F-013); dist dibersihkan setelah verifikasi",
       "dist_size_kb": 760,
       "delta": "nol pada source vs run 20:52 WIB (HEAD 7163f67 != origin/main a1a614d hanya karena .state/session-log.md [skip ci]; git diff origin/main HEAD -- ':!.state' = 0 baris, worktree bersih)"
+    },
+    {
+      "job": "audit:mirofish-i18n-cron",
+      "trigger": "cron scheduled run (phase-gate-orchestrator skill)",
+      "schedule": "2026-12-11 22:13 WIB (UTC+07:00)",
+      "verdict": "FAIL",
+      "findings": [
+        "F-029 MAJOR: 5 dead code components (views/Process.vue, PlatformChooser.vue, HealthCards.vue, Step0DeepResearch.vue, JobRecoveryTable.vue), rework cycle 3/3 terlampaui, escalasi owner; PR #48 CONFLICTING/DIRTY head 51d6439",
+        "F-030 MAJOR: 334 string user-facing hardcoded / 23 komponen reachable (i18n_strings.py pinned, CJK 0); scan_hardcoded.py = 217 baris / 12 file (metode berbeda: termasuk komentar)",
+        "F-013 MINOR: import.meta.glob eager, chunk index-BobdG3ji.js 774.69 kB > 500 kB",
+        "F-035 MINOR: __dirname di vite.config.js:10 (migrasi ke import.meta.dirname)",
+        "F-052 MINOR: zh.json main.generatedRelationTypes nilai Indonesia",
+        "F-003 MINOR carried: v-html 5 lokasi",
+        "F-012 RESOLVED: languages.json 3 bahasa vs 3 file locale"
+      ],
+      "report_path": ".state/validation/audit-board-mirofish-i18n-cron/p01-audit.md",
+      "run_time": "2026-12-11 22:13 WIB (UTC+07:00)",
+      "jules_status": "stable",
+      "jules_last_activity": "2026-10-28T09:40:19.353380Z",
+      "jules_note": "mcp__jules__get_session_state E_TOOL_NOT_FOUND via Omnigate; status dari cache session.json: state completed, idle ~44d, bukan busy; PR #48 CONFLICTING/DIRTY head 51d6439 tanpa gerakan",
+      "commit_behind_ahead": "0 behind, 0 ahead",
+      "key_parity_root": "925/925/925",
+      "key_parity_frontend": "925/925/925",
+      "hardcoded_total": 334,
+      "hardcoded_cjk": 0,
+      "build_exit_code": 0,
+      "build_note": "npm run build exit 0 (2.69s), chunk index-BobdG3ji.js 774.69 kB > 500 kB (F-013); dist cleanup diblokir (cron mode, recursive delete tidak diizinkan)",
+      "dist_size_kb": 774.69,
+      "delta": "nol pada source vs run 21:33 WIB (HEAD 841b0ed == origin/main, git fetch 0 behind/0 ahead, worktree bersih)"
     }
   ]
 }
