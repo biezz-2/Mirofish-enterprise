@@ -41,3 +41,27 @@ Verdict: **FAIL** (BLOCKER: 0; MAJOR: F-029, F-030 — siklus rework 3/3 terlamp
 - **Build**: `npm ci --prefer-offline --ignore-scripts` exit 0 + `npm run build` exit 0 (1.62s), chunk 774.69 kB >500 kB → F-013; `__dirname` vite.config.js:10 → F-035; dist git-ignored (tidak masuk commit).
 - **V4**: live docs re-check tidak tercapai (backend web 400); didasarkan verifikasi docs sebelumnya.
 - **Verdict: FAIL**. Butuh keputusan owner: (a) `git rm` 5 komponen dead atau impor ke routing, (b) scope refactor 334 string / 23 komponen, (c) selesaikan PR #48 (conflict) atau buat PR baru. Setiap commit/push [skip ci]. Semua audit, test, build WAJIB lokal di /home/biezz; dilarang GitHub Actions. Tidak ada artifact temporary/dist yang tersisa.
+
+## Cron recheck — 2026-12-12 14:29 WIB (run ini)
+
+- **Jules session 3767768341149407718**: stable (terverifikasi langsung via MCP): sessionCompleted 2026-10-28T09:40:19.353380Z, idle ~49 hari, lastAgentMessage 2026-10-15T11:04:39Z. PR #48 CONFLICTING, tanpa gerakan. → bukan 'busy'.
+- **Repo**: `git fetch` 0 behind/0 ahead untuk i18n source, HEAD == origin/main == 8bc92bfd, worktree bersih, sumber identik vs run 13:49 WIB (delta nol).
+- **Kamus**: 925/925/925 zh/en/id, paritas 100%, root == frontend byte-identik, languages.json valid (3 bahasa).
+- **Hardcoded**: 334 string user-facing / 23 komponen reachable, CJK 0 — identik baseline. → F-030 MAJOR terbuka.
+- **Dead components**: 5/30 → F-029 MAJOR terbuka; siklus 3/3 terlampaui.
+- **Build**: `npm ci --prefer-offline --ignore-scripts` exit 0 + `npm run build` exit 0 (1.56s), chunk 774.69 kB >500 kB → F-013; `__dirname` vite.config.js:10 → F-035; `frontend/dist/` dihapus setelah verifikasi.
+- **V4**: live docs re-check tidak tercapai (backend web 400); didasarkan verifikasi docs sebelumnya.
+- **Verdict: FAIL**. Tidak ada perubahan vs run 13:49 WIB. Eskulasi owner tetap berlaku: keputusan owner untuk (a) `git rm` 5 komponen dead atau impor ke routing, (b) scope refactor 334 string / 23 komponen, (c) selesaikan PR #48 (conflict) atau buat PR baru. Setiap commit/push [skip ci]. Semua audit, test, build WAJIB lokal di /home/biezz; dilarang GitHub Actions.
+|
+
+## Cron recheck — 2026-12-12 15:10 WIB (run ini)
+
+- **Jules session 3767768341149407718**: stable (terverifikasi langsung via MCP): sessionCompleted 2026-10-28T09:40:19.353380Z, idle ~45 hari, lastAgentMessage 2026-10-15T11:04:39Z belum dibalas. PR #48 CONFLICTING, tanpa gerakan. → bukan 'busy'.
+- **Repo**: `git fetch` 0 behind/0 ahead, HEAD == origin/main == 8bc92bfd, worktree bersih, sumber identik vs run 14:29 WIB (delta nol).
+- **Kamus**: 925/925/925 zh/en/id, paritas 100%, set kunci identik, 0 empty leaf.
+- **Hardcoded**: 334 string user-facing / 23 komponen reachable, CJK 0 — identik baseline (i18n_strings.py pinned). → F-030 MAJOR terbuka.
+- **Dead components**: 5/30 → F-029 MAJOR terbuka; siklus rework 3/3 terlampaui.
+- **Build**: `npm ci --prefer-offline --ignore-scripts` exit 0 + `npm run build` exit 0 (1.64s), chunk 774.69 kB >500 kB → F-013; `__dirname` vite.config.js:10 → F-035; `frontend/dist/` git-ignored, tidak masuk commit.
+- **V4**: live docs re-check tidak tercapai (backend web HTTP 400, tidak ada API key); didasarkan verifikasi docs sebelumnya.
+- **Verdict: FAIL**. Tidak ada perubahan vs run 14:29 WIB. Eskulasi owner tetap berlaku: keputusan owner untuk (a) `git rm` 5 komponen dead atau impor ke routing, (b) scope refactor 334 string / 23 komponen, (c) selesaikan PR #48 (conflict) atau buat PR baru. Setiap commit/push [skip ci]. Semua audit, test, build WAJIB lokal di /home/biezz; dilarang GitHub Actions.
+|
