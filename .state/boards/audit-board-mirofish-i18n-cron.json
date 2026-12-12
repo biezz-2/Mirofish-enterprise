@@ -15,7 +15,7 @@
         "severity": "MAJOR",
         "finding_ref": "F-029",
         "assignee": "JULES",
-        "notes": "views/Process.vue, components/PlatformChooser.vue, HealthCards.vue, Step0DeepResearch.vue, JobRecoveryTable.vue tidak diimpor. Router memakai MainView.vue untuk /process/:projectId. Hapus, atau sambungkan bila memang dibutuhkan. ESCALATED 2026-11-30 cycle 3/3 \u2014 tidak ada remediasi; perlu keputusan owner: hapus atau sambungkan. UPDATE 2026-12-02 09:35: keputusan makin mendesak \u2014 PR #48 kini CONFLICTING, jadi jalur dead-code + i18n lewat PR itu sudah tertutup. UPDATE 2026-12-02 12:00: masih 5 dead code, tidak ada perubahan; PR #48 tetap CONFLICTING sehingga jalur perbaikan lewat PR itu tertutup.",
+        "notes": "views/Process.vue, components/PlatformChooser.vue, HealthCards.vue, Step0DeepResearch.vue, JobRecoveryTable.vue tidak diimpor. Router memakai MainView.vue untuk /process/:projectId. Hapus, atau sambungkan bila memang dibutuhkan. ESCALATED 2026-11-30 cycle 3/3 — tidak ada remediasi; perlu keputusan owner: hapus atau sambungkan. UPDATE 2026-12-02 09:35: keputusan makin mendesak — PR #48 kini CONFLICTING, jadi jalur dead-code + i18n lewat PR itu sudah tertutup. UPDATE 2026-12-02 12:00: masih 5 dead code, tidak ada perubahan; PR #48 tetap CONFLICTING sehingga jalur perbaikan lewat PR itu tertutup.",
         "phase_ref": ""
       },
       {
@@ -25,7 +25,7 @@
         "severity": "MINOR",
         "finding_ref": "F-039",
         "assignee": "JULES",
-        "notes": "Drift re-cek 2026-12-04 07:57 WIB (registry.npmjs.org live): vue 3.5.47 latest (lock 3.5.46; naik dari 3.5.46 sejak 12-03), vue-i18n 11.4.25 (11.4.24), vue-router 5.6.1 (5.5.3), vite 8.4.1 (8.4.0), @vitejs/plugin-vue 6.1.1 (6.0.11). Semua patch/minor. Dependabot aktif - jangan intervensi manual. | Drift re-cek 2026-12-05 08:12 WIB (registry npm live): vue 3.5.47 (lock 3.5.46), vue-i18n 11.4.25 (11.4.24), vue-router 5.6.1 (5.6.0 \u2014 PR #91 merged), vite 8.4.1 (8.4.0), @vitejs/plugin-vue 6.1.1 (6.0.11). Semua patch/minor; vue-i18n v12 masih alpha \u2192 jangan. Dependabot aktif, jangan intervensi manual.",
+        "notes": "Drift re-cek 2026-12-04 07:57 WIB (registry.npmjs.org live): vue 3.5.47 latest (lock 3.5.46; naik dari 3.5.46 sejak 12-03), vue-i18n 11.4.25 (11.4.24), vue-router 5.6.1 (5.5.3), vite 8.4.1 (8.4.0), @vitejs/plugin-vue 6.1.1 (6.0.11). Semua patch/minor. Dependabot aktif - jangan intervensi manual. | Drift re-cek 2026-12-05 08:12 WIB (registry npm live): vue 3.5.47 (lock 3.5.46), vue-i18n 11.4.25 (11.4.24), vue-router 5.6.1 (5.6.0 — PR #91 merged), vite 8.4.1 (8.4.0), @vitejs/plugin-vue 6.1.1 (6.0.11). Semua patch/minor; vue-i18n v12 masih alpha → jangan. Dependabot aktif, jangan intervensi manual.",
         "phase_ref": ""
       },
       {
@@ -65,7 +65,7 @@
         "severity": "MAJOR",
         "finding_ref": "F-010",
         "assignee": "JULES",
-        "notes": "PR #48 fixes 4/5 Indonesian literals: Kebarua\u2192novelty, Viral\u2192viral, Echo\u2192echo, Maks Teks\u2192maxText. \"Aktif\" badge remains hardcoded: `{{ selectedPlatforms.length }} / {{ Object.keys(platforms).length }} Aktif`. Must add locale key (e.g., common.active) and use $t(). Card IN_PROGRESS. | REWORK: DIDAKTIK 2026-12-05 - F-001/F-003 FAIL verdict; PlatformChooser.vue \"Aktif\" badge dan 4 Indonesian literal perlu finished di locale.",
+        "notes": "PR #48 fixes 4/5 Indonesian literals: Kebarua→novelty, Viral→viral, Echo→echo, Maks Teks→maxText. \"Aktif\" badge remains hardcoded: `{{ selectedPlatforms.length }} / {{ Object.keys(platforms).length }} Aktif`. Must add locale key (e.g., common.active) and use $t(). Card IN_PROGRESS. | REWORK: DIDAKTIK 2026-12-05 - F-001/F-003 FAIL verdict; PlatformChooser.vue \"Aktif\" badge dan 4 Indonesian literal perlu finished di locale.",
         "phase_ref": ""
       },
       {
@@ -115,7 +115,7 @@
         "severity": "MINOR",
         "finding_ref": "F-011",
         "assignee": "JULES",
-        "notes": "CONFIRMED 2026-11-30: DocsView.vue reachable (25/30), 18 string hardcoded user-facing terverifikasi \u2014 termasuk 'Silakan pilih dokumen dari menu sebelah kiri.' (baris 181). Komponen ini masih Options API (this.$i18n). Terkirim di bundle. Bagian dari F-030. | REWORK: DIDAKTIK 2026-12-05 - F-001/F-003 FAIL verdict; DocsView hardcoded strings perlu di-refactor ke locale.",
+        "notes": "CONFIRMED 2026-11-30: DocsView.vue reachable (25/30), 18 string hardcoded user-facing terverifikasi — termasuk 'Silakan pilih dokumen dari menu sebelah kiri.' (baris 181). Komponen ini masih Options API (this.$i18n). Terkirim di bundle. Bagian dari F-030. | REWORK: DIDAKTIK 2026-12-05 - F-001/F-003 FAIL verdict; DocsView hardcoded strings perlu di-refactor ke locale.",
         "phase_ref": ""
       },
       {
@@ -135,7 +135,7 @@
         "severity": "MAJOR",
         "finding_ref": "F-007, F-008",
         "assignee": "JULES",
-        "notes": "UPDATED 2026-10-28 21:30: Step4Report.vue ~25 hardcoded English strings (Prediction Report, Sections, Elapsed, Tools, Simulation, Requirement, sections planned, content ready, Waiting for Report Agent..., section titles). Step5Interaction.vue: duplicate \"Prediction Report\"/\"Waiting for Report Agent...\" + Chinese prompt template with \"\u63d0\u95ee\u8005\"/\"\u4f60\" (lines 742, 744). Keys exist as step4.* \u2014 use $t('step4.*') in both. Card IN_PROGRESS. CONFIRMED 2026-10-29 re-audit.",
+        "notes": "UPDATED 2026-10-28 21:30: Step4Report.vue ~25 hardcoded English strings (Prediction Report, Sections, Elapsed, Tools, Simulation, Requirement, sections planned, content ready, Waiting for Report Agent..., section titles). Step5Interaction.vue: duplicate \"Prediction Report\"/\"Waiting for Report Agent...\" + Chinese prompt template with \"提问者\"/\"你\" (lines 742, 744). Keys exist as step4.* — use $t('step4.*') in both. Card IN_PROGRESS. CONFIRMED 2026-10-29 re-audit.",
         "phase_ref": ""
       },
       {
@@ -165,7 +165,7 @@
         "severity": "MAJOR",
         "finding_ref": "F-030",
         "assignee": "JULES",
-        "notes": "REWORK: Ekstrak string user-facing hardcoded di komponen live. Re-hitung 2026-12-06 03:42 WIB (pinned rule): 343 string di 23 komponen reachable, CJK 0 \u2014 tidak berubah dari run sebelumnya. Teratas: Panel4WebhookManager 40, Panel1CalibrationMatrix 37, Panel6AuditSecurity 37, Panel2GraphExplorer 34, Panel3SwarmConsole 22, DocsView 21. Terkirim di bundle: Prediction Report x2, GENERATED ENTITY TYPES x1, Agen Swarm Aktif x1, Silakan pilih dokumen x1, Waiting for Report Agent x2, Daftar Langganan Webhook Aktif x1, Checkpoints WAL: Aktif x1. ESCALATED cycle 3/3 \u2014 butuh keputusan scope owner. Re-cek 2026-12-06 03:42 WIB (pinned rule): 343 string / 23 file, CJK 0 \u2014 tidak berubah; shipped di bundle: Prediction Report x2, GENERATED ENTITY TYPES x1, Agen Swarm Aktif x1, Silakan pilih dokumen x1, Waiting for Report Agent x2, Daftar Langganan Webhook Aktif x1, Checkpoints WAL: Aktif x1. Validasi laporan p01-audit.md: FAIL. | Re-cek 2026-12-06 10:43 WIB (pinned rule): 343 string / 23 file, CJK 0 \u2014 tidak berubah; ESCALATED cycle 3/3 tetap.",
+        "notes": "REWORK: Ekstrak string user-facing hardcoded di komponen live. Re-hitung 2026-12-06 03:42 WIB (pinned rule): 343 string di 23 komponen reachable, CJK 0 — tidak berubah dari run sebelumnya. Teratas: Panel4WebhookManager 40, Panel1CalibrationMatrix 37, Panel6AuditSecurity 37, Panel2GraphExplorer 34, Panel3SwarmConsole 22, DocsView 21. Terkirim di bundle: Prediction Report x2, GENERATED ENTITY TYPES x1, Agen Swarm Aktif x1, Silakan pilih dokumen x1, Waiting for Report Agent x2, Daftar Langganan Webhook Aktif x1, Checkpoints WAL: Aktif x1. ESCALATED cycle 3/3 — butuh keputusan scope owner. Re-cek 2026-12-06 03:42 WIB (pinned rule): 343 string / 23 file, CJK 0 — tidak berubah; shipped di bundle: Prediction Report x2, GENERATED ENTITY TYPES x1, Agen Swarm Aktif x1, Silakan pilih dokumen x1, Waiting for Report Agent x2, Daftar Langganan Webhook Aktif x1, Checkpoints WAL: Aktif x1. Validasi laporan p01-audit.md: FAIL. | Re-cek 2026-12-06 10:43 WIB (pinned rule): 343 string / 23 file, CJK 0 — tidak berubah; ESCALATED cycle 3/3 tetap.",
         "phase_ref": ""
       },
       {
@@ -185,9 +185,9 @@
         "severity": null,
         "finding_ref": "F-029,F-030",
         "assignee": "HERMES",
-        "notes": "Run 22 (2026-12-12 07:05 WIB): Jules session 3767768341149407718 state completed (stabil, idle ~47h), tidak ada PR/code baru. HEAD==origin/main==eb4cbcd, sumber tidak berubah, worktree clean. Locales 925/925/925 paritas 100%. Hardcoded 334/23 CJK 0. Dead 5 (cycle 3/3). Build exit 0 chunk 774.69 kB (cache, tidak diulang). dist dibersihkan. Verdict FAIL, eskulasi owner (PR #48 + 5 dead). Tidak ada komit baru.",
+        "notes": "Run 22 (2026-12-12 07:05 WIB): Jules session 3767768341149407718 state completed (stabil, idle ~47h), tidak ada PR/code baru. HEAD==origin/main==eb4cbcd, sumber tidak berubah, worktree clean. Locales 925/925/925 paritas 100%. Hardcoded 334/23 CJK 0. Dead 5 (cycle 3/3). Build exit 0 chunk 774.69 kB (cache, tidak diulang). dist dibersihkan. Verdict FAIL, eskulasi owner (PR #48 + 5 dead). Tidak ada komit baru.\n\n| Run 23 (2026-12-12 08:21 WIB): 2026-12-12 08:21 WIB: Jules session 3767768341149407718 state completed (stabil, idle ~48h), tidak busy; PR #48 OPEN draft head 51d6439 CONFLICTING/DIRTY, tanpa gerakan. HEAD==origin/main==a7e9bb0f70b880579c54e614fb360b8d5231bf06, 0 behind/0 ahead, worktree clean, sumber tidak berubah (delta nol vs 07:43 WIB). Locales 925/925/925 paritas 100%, root==frontend byte-identik. Hardcoded 334/23 CJK 0. Dead 5 (cycle 3/3 tercapai). Build exit 0 chunk 774.69 kB (cache). mcp__jules__get_session_state E_TOOL_NOT_FOUND; status dari cache lokal session.json. Verdict FAIL (MAJOR 2, MINOR 4). Eskulasi owner (PR #48 + 5 dead). Tidak ada komit baru.",
         "phase_ref": "",
-        "updated_at": "2026-12-12T06:27:00+07:00"
+        "updated_at": "2026-12-12T08:21:00+07:00"
       },
       {
         "card_id": "c-mirofish-cron-20",
@@ -241,7 +241,7 @@
       },
       {
         "card_id": "c-mirofish-cron-24",
-        "title": "FIX: npm ci before audit build \u2014 node_modules stale vs lock (vue-router 5.5.1 vs 5.5.3)",
+        "title": "FIX: npm ci before audit build — node_modules stale vs lock (vue-router 5.5.1 vs 5.5.3)",
         "status": "VALIDATED",
         "severity": "MINOR",
         "finding_ref": "F-042",
@@ -261,19 +261,19 @@
       },
       {
         "card_id": "c-mirofish-cron-02",
-        "title": "Phase-Gate Validation V1\u2013V8 hasil lokalisasi i18n Mirofish Enterprise",
+        "title": "Phase-Gate Validation V1–V8 hasil lokalisasi i18n Mirofish Enterprise",
         "status": "REWORK",
         "severity": "FAIL",
         "finding_ref": "F-029 (MAJOR), F-030 (MAJOR); F-013 (MINOR), F-035 (MINOR); F-003 (MINOR carried); F-012, F-036, F-052 RESOLVED",
         "assignee": "critic-subagent",
-        "notes": "Recheck 2026-12-12 07:05 WIB (V1-V8): Jules completed idle ~47h. HEAD==origin/main==eb4cbcd, delta nol, worktree clean. Locales paritas 100% (925 leaf key x3, root==frontend). Hardcoded 334 user-facing / 23 reachable, CJK 0. Dead 5: HealthCards, JobRecoveryTable, PlatformChooser, Step0DeepResearch, views/Process. Build exit 0, chunk 774.69 kB. Open: F-029 BLOCKER dead components, F-030 MAJOR hardcoded, F-013/F-035/F-003/F-052 MINOR. Rework cycle 3/3 tercapai \u2192 eskulasi owner. Verdict FAIL. Tidak ada komit baru.",
+        "notes": "Recheck 2026-12-12 07:05 WIB (V1-V8): Jules completed idle ~47h. HEAD==origin/main==eb4cbcd, delta nol, worktree clean. Locales paritas 100% (925 leaf key x3, root==frontend). Hardcoded 334 user-facing / 23 reachable, CJK 0. Dead 5: HealthCards, JobRecoveryTable, PlatformChooser, Step0DeepResearch, views/Process. Build exit 0, chunk 774.69 kB. Open: F-029 BLOCKER dead components, F-030 MAJOR hardcoded, F-013/F-035/F-003/F-052 MINOR. Rework cycle 3/3 tercapai → eskulasi owner. Verdict FAIL. Tidak ada komit baru.\n | Cron recheck 2026-12-12 08:21 WIB: Jules session 3767768341149407718 state completed (stabil, idle ~48h), tidak busy; PR #48 OPEN draft head 51d6439 CONFLICTING/DIRTY, tanpa gerakan. HEAD==origin/main==a7e9bb0f70b880579c54e614fb360b8d5231bf06, 0 behind/0 ahead, worktree clean, sumber tidak berubah (delta nol vs 07:43 WIB). Locales 925/925/925 paritas 100%, root==frontend byte-identik. Hardcoded 334/23 CJK 0. Dead 5 (cycle 3/3 tercapai). Build exit 0 chunk 774.69 kB (cache). mcp__jules__get_session_state E_TOOL_NOT_FOUND; status dari cache lokal session.json. Verdict FAIL (MAJOR 2, MINOR 4). Eskulasi owner (PR #48 + 5 dead). Tidak ada komit baru.",
         "phase_ref": "",
-        "updated_at": "2026-12-12T04:36:00+07:00"
+        "updated_at": "2026-12-12T08:21:00+07:00"
       }
     ],
     "coordination": [],
     "created_at": "2026-10-16T15:10:40.584640+00:00",
-    "updated_at": "2026-12-12T00:11:27.906135+00:00"
+    "updated_at": "2026-12-12T08:21:00+07:00"
   },
   "updated_at": "2026-12-12T06:27:00+07:00"
 }
