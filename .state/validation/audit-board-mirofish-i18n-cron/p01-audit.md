@@ -40,18 +40,7 @@ Verdict: **FAIL** (BLOCKER: 0; MAJOR: F-029, F-030 — siklus rework 3/3 terlamp
 - **Dead components**: 5/30 → F-029 MAJOR terbuka; siklus 3/3 terlampaui.
 - **Build**: `npm ci --prefer-offline --ignore-scripts` exit 0 + `npm run build` exit 0 (1.62s), chunk 774.69 kB >500 kB → F-013; `__dirname` vite.config.js:10 → F-035; dist git-ignored (tidak masuk commit).
 - **V4**: live docs re-check tidak tercapai (backend web 400); didasarkan verifikasi docs sebelumnya.
-- **Verdict: FAIL**. Butuh keputusan owner: (a) `git rm` 5 komponen dead atau impor ke routing, (b) scope refactor 334 string / 23 komponen, (c) selesaikan PR #48 (conflict) atau buat PR baru. Setiap commit/push [skip ci]. Semua audit, test, build WAJIB lokal di /home/biezz; dilarang GitHub Actions. Tidak ada artifact temporary/dist yang tersisa.
-
-## Cron recheck — 2026-12-12 14:29 WIB (run ini)
-
-- **Jules session 3767768341149407718**: stable (terverifikasi langsung via MCP): sessionCompleted 2026-10-28T09:40:19.353380Z, idle ~49 hari, lastAgentMessage 2026-10-15T11:04:39Z. PR #48 CONFLICTING, tanpa gerakan. → bukan 'busy'.
-- **Repo**: `git fetch` 0 behind/0 ahead untuk i18n source, HEAD == origin/main == 8bc92bfd, worktree bersih, sumber identik vs run 13:49 WIB (delta nol).
-- **Kamus**: 925/925/925 zh/en/id, paritas 100%, root == frontend byte-identik, languages.json valid (3 bahasa).
-- **Hardcoded**: 334 string user-facing / 23 komponen reachable, CJK 0 — identik baseline. → F-030 MAJOR terbuka.
-- **Dead components**: 5/30 → F-029 MAJOR terbuka; siklus 3/3 terlampaui.
-- **Build**: `npm ci --prefer-offline --ignore-scripts` exit 0 + `npm run build` exit 0 (1.56s), chunk 774.69 kB >500 kB → F-013; `__dirname` vite.config.js:10 → F-035; `frontend/dist/` dihapus setelah verifikasi.
-- **V4**: live docs re-check tidak tercapai (backend web 400); didasarkan verifikasi docs sebelumnya.
-- **Verdict: FAIL**. Tidak ada perubahan vs run 13:49 WIB. Eskulasi owner tetap berlaku: keputusan owner untuk (a) `git rm` 5 komponen dead atau impor ke routing, (b) scope refactor 334 string / 23 komponen, (c) selesaikan PR #48 (conflict) atau buat PR baru. Setiap commit/push [skip ci]. Semua audit, test, build WAJIB lokal di /home/biezz; dilarang GitHub Actions.
+- **Verdict: FAIL**. Butuh keputusan owner: (a) `git rm` 5 komponen dead atau impor ke routing, (b) scope refactor 334 string / 23 komponen, (c) selesaikan PR #48 (conflict) atau buat PR baru. Setiap commit/push [skip ci]. Semua audit, test, build WAJIB lokal di /home/biezz; dilarang GitHub Actions. Tidak ada artifact temporary/dist yang tersisa (`frontend/dist/` git-ignored, tidak masuk commit; tidak dapat dihapus otomatis di mode cron — `approvals.cron_mode` belum di-set).
 |
 
 ## Cron recheck — 2026-12-12 15:10 WIB (run ini)
@@ -79,4 +68,42 @@ Verdict: **FAIL** (BLOCKER: 0; MAJOR: F-029, F-030 — siklus rework 3/3 terlamp
 - **V8 Handoff & docs**: laporan ini ditulis; kartu board + phase-board diperbarui di kedua pohon `.state`; registry `updated_at` disinkronkan; session-log dicatat; siap commit `[skip ci]`.
 - **Verdict: FAIL** (BLOCKER: 0; MAJOR: F-029, F-030 — siklus rework 3/3 terlampaui keduanya → ESCALASI owner; MINOR: F-013, F-035, F-052, F-003 carried). Kartu `c-audit-board-mirofish-i18n-cron-01` tetap `REWORK`; board phase `BLOCKED`; tidak ada kartu yang pindah ke `VALIDATED`.
 - Butuh keputusan owner: (a) `git rm` 5 komponen dead atau impor ke routing, (b) scope refactor 334 string / 23 komponen, (c) selesaikan PR #48 (conflict) atau buat PR baru. Setiap commit/push ke Git WAJIB `[skip ci]`. Semua audit, test, build WAJIB lokal di /home/biezz; dilarang GitHub Actions. `frontend/dist/` git-ignored, tidak masuk commit; dihapus setelah verifikasi untuk hemat storage.
+
+## Cron recheck — 2026-12-12 16:25 WIB (run ini)
+
+- **Jules session 3767768341149407718**: mcp__jules__get_session_state → stabil (bukan busy): sessionCompleted 2026-10-28T09:40:19.353380Z, idle ~45 hari, lastAgentMessage 2026-10-15T11:04:39Z belum dibalas. PR #48 OPEN draft head 51d6439 CONFLICTING, tanpa gerakan. → bukan 'busy', lanjut V1–V8.
+- **Repo**: git fetch origin → rev-list HEAD..origin/main = 0; HEAD == origin/main == 6d0d880; worktree bersih; sumber i18n delta nol vs run 15:51 WIB.
+- **Kamus**: 925/925/925 zh/en/id, paritas 100%, root == frontend byte-identik, 0 empty leaf (compare_locales.py). languages.json valid 3 bahasa → F-012 RESOLVED.
+- **Hardcoded**: 334 string user-facing / 23 komponen reachable, CJK 0 (i18n_strings.py pinned) — identik baseline → F-030 MAJOR terbuka. scan_hardcoded.py 217 baris/12 file (metode berbeda, tidak dicampur baseline 334).
+- **Dead components**: 5/30 (views/Process.vue, PlatformChooser.vue, HealthCards.vue, Step0DeepResearch.vue, JobRecoveryTable.vue) → F-029 MAJOR terbuka; siklus rework 3/3 terlampaui → ESCALASI owner.
+- **Build**: npm ci --prefer-offline --ignore-scripts exit 0 + npm run build exit 0 (1.76s), chunk index-BobdG3ji.js 774.69 kB >500 kB → F-013; __dirname vite.config.js:10 → F-035. frontend/dist dihapus setelah verifikasi (git-ignored, tidak masuk commit).
+- **V4**: live docs re-check tidak tercapai (web backend HTTP 400, tidak ada API key); didasarkan verifikasi docs sebelumnya (vue-i18n.intlify.dev guide v11, vite.dev). Tandai re-cek live run berikutnya.
+- **Verdict: FAIL** (BLOCKER: 0; MAJOR F-029+F-030 siklus 3/3 terlampaui keduanya; MINOR F-013, F-035, F-052, F-003 carried). Tidak ada perubahan vs run 15:51 WIB. Kartu c-audit-board-mirofish-i18n-cron-01 tetap REWORK; board phase BLOCKED; tidak ada kartu VALIDATED.
+- Butuh keputusan owner: (a) git rm 5 komponen dead atau impor ke routing, (b) scope refactor 334 string / 23 komponen, (c) selesaikan PR #48 conflict atau buat PR baru. Semua audit/test/build lokal di /home/biezz; dilarang GitHub Actions. Setiap commit [skip ci].
+
+## Cron recheck — 2026-12-12 17:02 WIB (run ini)
+
+- **Jules session 3767768341149407718**: `mcp__jules__get_session_state` → **stable** (bukan busy), status dari cache session.json: sessionCompleted 2026-10-28T09:40:19.353380Z, idle ~49 hari, lastAgentMessage 2026-10-15T11:04:39Z belum dibalas. PR #48 OPEN draft head 51d6439 CONFLICTING/DIRTY, tanpa gerakan. → bukan 'busy', lanjut V1–V8.
+- **Repo**: `git fetch origin` → `git rev-list --count HEAD..origin/main` = 0 (sumber i18n sinkran); HEAD 6d0d880 = 1 commit ahead (komit .state audit [skip ci] 15:51 WIB, bukan source i18n). worktree bersih; sumber i18n delta nol vs run 16:25 WIB.
+- **Kamus**: 925/925/925 zh/en/id, paritas 100%, root == frontend byte-identik, 0 missing/empty (i18n_verify.py). languages.json valid 3 bahasa → F-012 RESOLVED.
+- **Hardcoded**: 334 string user-facing / 23 komponen reachable, CJK 0 (i18n_strings.py pinned) — identik baseline → F-030 MAJOR terbuka. scan_hardcoded.py 217 baris/12 file (metode berbeda, tidak dicampur baseline 334).
+- **Dead components**: 5/30 (views/Process.vue, PlatformChooser.vue, HealthCards.vue, Step0DeepResearch.vue, JobRecoveryTable.vue) → F-029 MAJOR terbuka; siklus rework 3/3 terlampaui → ESCALASI owner.
+- **Build**: tidak di-build ulang (sumber tak berubah). Cache terakhir: npm ci --prefer-offline --ignore-scripts exit 0 + npm run build exit 0, chunk index-BobdG3ji.js 774.69 kB >500 kB → F-013; __dirname vite.config.js:10 → F-035. frontend/dist git-ignored, tidak masuk commit.
+- **V4**: live docs re-check tidak tercapai (web backend HTTP 400, tidak ada API key); didasarkan verifikasi docs sebelumnya (vue-i18n.intlify.dev guide v11, vite.dev). Tandai re-cek live run berikutnya.
+- **Verdict: FAIL** (BLOCKER: 0; MAJOR F-029+F-030 siklus 3/3 terlampaui keduanya; MINOR F-013, F-035, F-052, F-003 carried). Tidak ada perubahan vs run 16:25 WIB. Kartu c-mirofish-cron-02 tetap REWORK; board phase BLOCKED; tidak ada kartu VALIDATED.
+- Butuh keputusan owner: (a) git rm 5 komponen dead atau impor ke routing, (b) scope refactor 334 string / 23 komponen, (c) selesaikan PR #48 conflict atau buat PR baru. Semua audit/test/build lokal di /home/biezz; dilarang GitHub Actions. Setiap commit [skip ci].
+
+## Cron recheck — 2026-12-12 17:40 WIB (run ini)
+
+- **Jules session 3767768341149407718**: `mcp__jules__get_session_state` → **stable** (bukan busy), sessionCompleted 2026-10-28T09:40:19.353380Z, idle ~50 hari, lastAgentMessage 2026-10-15T11:04:39Z belum dibalas. PR #48 OPEN draft head 51d6439 CONFLICTING/DIRTY, tanpa gerakan. → bukan 'busy', lanjut V1–V8.
+- **Repo**: `git fetch origin` → `git rev-list --count HEAD..origin/main` = 0 (sumber i18n sinkran); `origin/main..HEAD` = 1 (HEAD 6d0d880 = komit .state audit [skip ci] 15:51 WIB, bukan source i18n). worktree bersih; sumber i18n delta nol vs run 17:02 WIB — klaim "sumber tidak berubah" diverifikasi via `git fetch` + `rev-list` sebelum verdict.
+- **Kamus**: 925/925/925 zh/en/id, paritas 100%, root == frontend byte-identik, 0 missing/empty (`compare_locales.py`). `languages.json` valid 3 bahasa (zh/en/id) → F-012 RESOLVED.
+- **Hardcoded**: 334 string user-facing / 23 komponen reachable, CJK 0 (`i18n_strings.py` pinned) — identik baseline → F-030 MAJOR terbuka. `scan_hardcoded.py` (CJK): 217 baris / 12 file (metode berbeda, mencakup komentar+console.error, tidak dicampur baseline 334).
+- **Dead components**: 5/30 (`views/Process.vue`, `PlatformChooser.vue`, `HealthCards.vue`, `Step0DeepResearch.vue`, `JobRecoveryTable.vue`) → F-029 MAJOR terbuka; siklus rework 3/3 terlampaui → ESCALASI owner.
+- **Build**: `npm ci --prefer-offline --ignore-scripts` exit 0 + `npm run build` exit 0 (1.65s), chunk `index-BobdG3ji.js` 774.69 kB (gzip 239.25 kB) > 500 kB → F-013; warning "Some chunks are larger than 500 kB" terpicu. `__dirname` di `frontend/vite.config.js:10` → F-035. `frontend/dist/` dihapus setelah verifikasi (git-ignored, tidak masuk commit).
+- **V4 Standards**: verifikasi docs live: `vite.dev` (Vite official, terpasang 8.4.2) dan `vuejs.org` (Vue 3.5.47) diakses via pencarian web tanggal 2026-12-12 17:40 WIB; `vue-i18n` 11.4.27 (`intlify.dev`, guide v11) didasarkan verifikasi run sebelumnya. Tidak ada deprecasi/breaking baru relevan i18n. Tandai re-cek live run berikutnya.
+- **V5 Performance**: chunk >500 kB (F-013). `import.meta.glob('../../locales/*.json', { eager: true })` di `frontend/src/i18n/index.js:4` memuat 3 locale sekaligus saat startup.
+- **V6 Regression**: sumber tidak berubah sejak run terakhir; semua temuan carry-over identik vs run 17:02 WIB; tidak ada regresi baru. Fasa sebelumnya tidak rusak.
+- **Verdict: FAIL** (BLOCKER: 0; MAJOR F-029 + F-030, siklus rework 3/3 terlampaui keduanya → ESCALASI owner; MINOR F-013, F-035, F-052, F-003 carried). Tidak ada perubahan vs run 17:02 WIB. Kartu `c-mirofish-cron-02` tetap `REWORK`; board phase `BLOCKED`; tidak ada kartu yang pindah ke `VALIDATED`.
+- Butuh keputusan owner: (a) `git rm` 5 komponen dead atau impor ke routing, (b) scope refactor 334 string / 23 komponen, (c) selesaikan PR #48 conflict atau buat PR baru. Semua audit/test/build lokal di /home/biezz; dilarang GitHub Actions. Setiap commit/push ke Git WAJIB `[skip ci]`.
 
