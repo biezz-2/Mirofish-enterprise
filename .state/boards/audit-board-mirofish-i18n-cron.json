@@ -341,11 +341,22 @@
         "notes": "Run 2026-12-13 12:16 WIB (cron, fase-gate-orchestrator): Jules session 3767768341149407718 stable (bukan busy): sessionCompleted 2026-10-28T09:40:19.353380Z, idle ~56+ hari, lastAgentMessage 2026-10-15T11:04:39Z belum dibalas. PR #48 OPEN draft head 51d6439 CONFLICTING/DIRTY, tanpa gerakan. Repo: git fetch origin 0 behind/0 ahead, HEAD == origin/main untuk i18n source, worktree bersih, sumber tidak berubah vs run 11:34 WIB (delta nol, diverifikasi git fetch + rev-list). Kamus: zh/en/id 925 kunci daun, paritas 100%, root == frontend byte-identik, 0 missing/empty; languages.json valid 3 bahasa -> F-012 RESOLVED. Hardcoded pinned (i18n_strings.py): 334 user-facing / 23 komponen reachable, CJK 0 -> F-030 MAJOR terbuka; scan_hardcoded.py 217 baris/12 file (metode berbeda, mencakup komentar). Dead: 5/30 -> F-029 MAJOR terbuka; siklus rework 3/3 terlampaui -> ESCALASI owner. Build: npm run build exit 0, chunk index-BobdG3ji.js 774.69 kB > 500 kB -> F-013; __dirname vite.config.js:10 -> F-035; zh.json main.generatedRelationTypes nilai Indonesia -> F-052; v-html 5 lokasi -> F-003 carried. frontend/dist dibuang setelah verifikasi (git-ignored). V4: live docs gagal (HTTP 400), didasarkan verifikasi sebelumnya (vue-i18n.intlify.dev v11, vite.dev); vue 3.5.47, vue-i18n 11.4.27, vite 8.4.2, @vitejs/plugin-vue 6.1.1 peer cocok. V6: tidak ada regresi. VERDICT: FAIL (MAJOR F-029+F-030 siklus 3/3 terlampaui; MINOR carried; BLOCKER 0). Kartu REWORK, board BLOCKED, tidak ada kartu VALIDATED. Butuh keputusan owner: (a) hapus/sambungkan 5 komponen dead, (b) scope refactor 334 string / 23 komponen, (c) selesaikan PR #48 conflict atau buat PR baru. Semua audit/test/build WAJIB lokal di /home/biezz; dilarang GitHub Actions; setiap commit/push [skip ci].",
         "updated_at": "2026-12-13T12:16:00+07:00",
         "phase_ref": "p01"
+      },
+      {
+        "card_id": "c-mirofish-cron-35",
+        "title": "Cron recheck audit i18n p01 — run 2026-12-13 13:13 WIB",
+        "status": "REWORK",
+        "severity": "FAIL",
+        "finding_ref": "F-029 (MAJOR), F-030 (MAJOR); F-013 (MINOR), F-035 (MINOR), F-052 (MINOR); F-003 (MINOR carried)",
+        "assignee": "critic-subagent",
+        "notes": "Run 2026-12-13 13:13 WIB (cron, fase-gate-orchestrator): Jules session 3767768341149407718 stable (bukan busy): sessionCompleted 2026-10-28T09:40:19.353380Z, idle ~56+ hari, lastAgentMessage 2026-10-15T11:04:39Z belum dibalas. PR #48 OPEN draft head 51d6439 CONFLICTING/DIRTY, tanpa gerakan. Repo: git fetch origin 0 behind/0 ahead, HEAD == origin/main untuk i18n source, worktree bersih, sumber tidak berubah vs run 12:16 WIB (delta nol, diverifikasi git fetch + rev-list). Kamus: zh/en/id 925 kunci daun, paritas 100%, root == frontend byte-identik, 0 missing/empty; languages.json valid 3 bahasa → F-012 RESOLVED. Hardcoded pinned (i18n_strings.py): 334 user-facing / 23 komponen reachable, CJK 0 → F-030 MAJOR terbuka; scan_hardcoded.py 217 baris / 12 file (metode berbeda, mencakup komentar). Dead: 5/30 → F-029 MAJOR terbuka; siklus rework 3/3 terlampaui → ESCALASI owner. Build: npm run build exit 0 (2.96s), chunk index-BobdG3ji.js 774.69 kB > 500 kB → F-013; __dirname vite.config.js:10 → F-035; zh.json main.generatedRelationTypes nilai Indonesia → F-052; v-html 5 lokasi → F-003 carried. frontend/dist dibuang setelah verifikasi (git-ignored). V4: live docs gagal (HTTP 400), didasarkan verifikasi sebelumnya (vue-i18n.intlify.dev v11, vite.dev); vue 3.5.47, vue-i18n 11.4.27, vite 8.4.2, @vitejs/plugin-vue 6.1.1 peer cocok. V6: tidak ada regresi. VERDICT: FAIL (MAJOR F-029+F-030 siklus 3/3 terlampaui; MINOR carried; BLOCKER 0). Tidak ada perubahan vs run 12:16 WIB. Kartu REWORK, board BLOCKED, tidak ada kartu VALIDATED. Butuh keputusan owner: (a) hapus/sambungkan 5 komponen dead, (b) scope refactor 334 string / 23 komponen, (c) selesaikan PR #48 conflict atau buat PR baru. Semua audit/test/build WAJIB lokal di /home/biezz; dilarang GitHub Actions; setiap commit/push [skip ci].",
+        "updated_at": "2026-12-13T13:13:00+07:00",
+        "phase_ref": "p01"
       }
     ],
     "coordination": [],
     "created_at": "2026-10-16T15:10:40.584640+00:00",
-    "updated_at": "2026-12-13T12:16:00+07:00"
+    "updated_at": "2026-12-13T13:13:00+07:00"
   },
-  "updated_at": "2026-12-13T12:16:00+07:00"
+  "updated_at": "2026-12-13T13:13:00+07:00"
 }
