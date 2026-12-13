@@ -1312,7 +1312,37 @@
       ],
       "card": "c-mirofish-cron-02",
       "dist_cleaned": true
+    },
+    {
+      "job_id": "audit:mirofish-i18n-cron-p01",
+      "name": "Audit i18n Mirofish Enterprise p01",
+      "trigger": "cron",
+      "schedule": "manual/cron",
+      "last_run": "2026-12-14T00:03:00+07:00",
+      "last_status": "FAIL",
+      "verdict": "FAIL",
+      "run_time": "2026-12-14 00:03 WIB (UTC+07:00)",
+      "jules_status": "stable",
+      "jules_last_activity": "2026-10-28T09:40:19.353380Z",
+      "commit_behind_ahead": "0 behind, 2 ahead (hanya komit .state audit [skip ci], belum dipush); sumber i18n delta nol vs origin/main",
+      "head": "HEAD 5322422 vs origin/main b5c1221 (2 ahead, .state audit [skip ci]); i18n source sinkran",
+      "summary": "Jules stable (sessionCompleted 2026-10-28T09:40:19.353380Z, idle ~56+ hari); PR #48 CONFLICTING/DIRTY tanpa gerakan; repo sinkron origin/main (i18n source); kamus 925/925/925 paritas 100%; hardcoded 334/23 reachable CJK 0; dead 5/30; build exit 0 chunk 774.69 kB >500 kB; F-029/F-030 MAJOR rework 3/3 terlampaui; F-013/F-035/F-052/F-003 MINOR carried; eskulasi owner",
+      "findings": [
+        "F-029 (MAJOR)",
+        "F-030 (MAJOR)",
+        "F-013 (MINOR)",
+        "F-035 (MINOR)",
+        "F-052 (MINOR)",
+        "F-003 (MINOR carried)"
+      ],
+      "report_path": ".state/validation/audit-board-mirofish-i18n-cron/p01-audit.md",
+      "board_updated": [
+        "audit-board-mirofish-i18n-cron",
+        "phase-board-mirofish-i18n-cron-p01"
+      ],
+      "card": "c-mirofish-cron-27",
+      "dist_cleaned": true
     }
   ],
-  "updated_at": "2026-12-12T20:26:00+07:00"
+  "updated_at": "2026-12-14T00:03:00+07:00"
 }

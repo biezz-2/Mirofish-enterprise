@@ -6,7 +6,7 @@
     "parent": "",
     "phase_ref": "",
     "owner_agent": "HERMES",
-    "status": "ACTIVE",
+    "status": "BLOCKED",
     "cards": [
       {
         "status": "IN_PROGRESS",
@@ -277,11 +277,33 @@
         "notes": "Monitoring 2026-12-07 21:46 WIB: Jules stable (sessionCompleted 2026-10-28T09:40:19Z, idle 40 hari), PR #48 OPEN draft head 51d6439 CONFLICTING tanpa pergerakan, HEAD origin/main sinkron, kamus 925x3 paritas penuh, build lokal 773.28 kB exit 0 hash identik, hardcoded pinned 334/23 CJK 0. Delta nol vs 20:42. Verdict FAIL ringan berlanjut; butuh keputusan owner (PR #48 + 5 dead).",
         "phase_ref": "",
         "updated_at": "2026-12-07T21:46:00+07:00"
+      },
+      {
+        "card_id": "c-mirofish-cron-27",
+        "title": "Audit cron i18n p01 run 2026-12-14 00:03 WIB — verdict FAIL",
+        "status": "REWORK",
+        "severity": "MAJOR",
+        "finding_ref": "F-029 (MAJOR), F-030 (MAJOR); F-013 (MINOR), F-035 (MINOR), F-052 (MINOR); F-003 (MINOR carried)",
+        "assignee": "owner",
+        "notes": "Run 2026-12-14 00:03 WIB (cron, phase-gate-orchestrator): Jules sesi 3767768341149407718 stable (selesai 2026-10-28, idle ~56+ hari; PR #48 OPEN draft head 51d6439 CONFLICTING/DIRTY, tanpa gerakan) → bukan busy, V1–V8 diulang. Repo: git fetch origin 0 behind, rev-list origin/main..HEAD = 2 (hanya komit .state audit [skip ci], belum dipush), sumber i18n == origin/main, worktree bersih, delta nol vs run 2026-12-13 23:24 WIB. Kamus zh/en/id 925 kunci daun, paritas 100%, root == frontend byte-identik — F-012 RESOLVED, F-036 RESOLVED, platforms.active ada di 3 kamus — F-037 RESOLVED. Hardcoded pinned (i18n_strings.py): 334 user-facing / 23 komponen reachable, CJK 0 → F-030 MAJOR terbuka. Dead: 5/30 → F-029 MAJOR terbuka, siklus rework 3/3 terlampaui → ESCALASI owner. Build: npm run build exit 0 (2.35s), chunk index-BobdG3ji.js 774.69 kB > 500 kB → F-013; __dirname vite.config.js:10 → F-035; v-html 5 lokasi → F-003 carried; zh.json main.generatedRelationTypes nilai Indonesia → F-052. INEFFECTIVE_DYNAMIC_IMPORT src/store/pendingUpload.js (V5). frontend/dist dibersihkan setelah verifikasi (git-ignored). V4 PARTIAL (live docs HTTP 400, no API key). V6 MET (tidak ada regresi). VERDIK: FAIL. Kartu REWORK, board BLOCKED, fase p01 BLOCKED. Action owner: (a) hapus/sambungkan 5 komponen dead, (b) scope refactor 334 string / 23 komponen, (c) selesaikan PR #48 atau buat PR baru. Semua audit/test/build WAJIB lokal di /home/biezz; dilarang GitHub Actions; setiap commit/push [skip ci].",
+        "phase_ref": "p01",
+        "updated_at": "2026-12-14T00:03:00+07:00"
+      },
+      {
+        "card_id": "c-mirofish-cron-28",
+        "title": "Audit cron i18n p01 run 2026-12-14 01:28 WIB — verdict FAIL",
+        "status": "REWORK",
+        "severity": "MAJOR",
+        "finding_ref": "F-029 (MAJOR), F-030 (MAJOR); F-013 (MINOR), F-035 (MINOR), F-052 (MINOR); F-003 (MINOR carried)",
+        "assignee": "owner",
+        "notes": "Run 2026-12-14 01:28 WIB (cron, phase-gate-orchestrator): Jules sesi 3767768341149407718 stable (selesai 2026-10-28, idle ~47 hari; PR #48 OPEN draft head 51d6439 CONFLICTING/DIRTY, tanpa gerakan) → bukan busy, V1–V8 diulang. Repo: git fetch origin 0 behind, rev-list origin/main..HEAD = 0, HEAD == origin/main, worktree bersih, sumber i18n delta nol vs run 2026-12-14 00:03 WIB. Kamus zh/en/id 925 kunci daun, paritas 100%, root == frontend byte-identik — F-012 RESOLVED, F-036 RESOLVED, platforms.active ada di 3 kamus — F-037 RESOLVED. Hardcoded pinned (i18n_strings.py): 334 user-facing / 23 komponen reachable, CJK 0 → F-030 MAJOR terbuka. Dead: 5/30 → F-029 MAJOR terbuka, siklus rework 3/3 terlampaui → ESCALASI owner. Build: npm run build exit 0, chunk index-BobdG3ji.js 774.69 kB > 500 kB → F-013; __dirname vite.config.js:10 → F-035; v-html 5 lokasi → F-003 carried; zh.json main.generatedRelationTypes nilai Indonesia → F-052. INEFFECTIVE_DYNAMIC_IMPORT src/store/pendingUpload.js (V5). V4 PARTIAL (live docs HTTP 400, no API key). V6 MET (tidak ada regresi). VERDIK: FAIL. Kartu REWORK, board BLOCKED, fase p01 BLOCKED. Action owner: (a) hapus/sambungkan 5 komponen dead, (b) scope refactor 334 string / 23 komponen, (c) selesaikan PR #48 atau buat PR baru. Semua audit/test/build WAJIB lokal di /home/biezz; dilarang GitHub Actions; setiap commit/push [skip ci].",
+        "phase_ref": "p01",
+        "updated_at": "2026-12-14T01:28:00+07:00"
       }
     ],
     "coordination": [],
     "created_at": "2026-10-16T15:10:40.584640+00:00",
-    "updated_at": "2026-12-13T19:38:00+07:00"
+    "updated_at": "2026-12-14T01:28:00+07:00"
   },
-  "updated_at": "2026-12-12T22:35:00+07:00"
+  "updated_at": "2026-12-14T01:28:00+07:00"
 }

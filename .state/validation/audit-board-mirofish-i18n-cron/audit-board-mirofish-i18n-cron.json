@@ -277,11 +277,22 @@
         "notes": "Monitoring 2026-12-07 21:46 WIB: Jules stable (sessionCompleted 2026-10-28T09:40:19Z, idle 40 hari), PR #48 OPEN draft head 51d6439 CONFLICTING tanpa pergerakan, HEAD origin/main sinkron, kamus 925x3 paritas penuh, build lokal 773.28 kB exit 0 hash identik, hardcoded pinned 334/23 CJK 0. Delta nol vs 20:42. Verdict FAIL ringan berlanjut; butuh keputusan owner (PR #48 + 5 dead).",
         "phase_ref": "",
         "updated_at": "2026-12-07T21:46:00+07:00"
+      },
+      {
+        "card_id": "c-mirofish-cron-43",
+        "title": "Audit cron i18n p01 run 2026-12-14 00:49 WIB — verdict FAIL",
+        "status": "REWORK",
+        "severity": "MAJOR",
+        "finding_ref": "F-029 (MAJOR), F-030 (MAJOR); F-013 (MINOR), F-035 (MINOR), F-052 (MINOR); F-003 (MINOR carried)",
+        "assignee": "owner",
+        "notes": "Run 2026-12-14 00:49 WIB (cron, phase-gate-orchestrator): Jules sesi 3767768341149407718 stable (selesai 2026-10-28, lastAgentMessage 2026-10-15T11:04:39Z belum dibalas; PR #48 OPEN draft head 51d6439 CONFLICTING/DIRTY, tanpa gerakan) -> bukan busy, V1-V8 diulang. Repo: git fetch origin 0 behind, HEAD..origin/main = 0, origin/main..HEAD = 2 (komit .state audit [skip ci], belum dipush), sumber i18n == origin/main, worktree bersih, delta nol vs run 00:03 WIB — klaim diverifikasi via git fetch + rev-list. Kamus zh/en/id 925 kunci daun, paritas 100%, root == frontend byte-identik, languages.json valid 3 bahasa — F-012, F-036, F-037 RESOLVED. Hardcoded pinned (i18n_strings.py): 334 user-facing / 23 komponen reachable, CJK 0 — identik baseline -> F-030 MAJOR terbuka; teratas: Panel4WebhookManager 40, Panel1CalibrationMatrix 37, Panel6AuditSecurity 37. Dead: 5/30 (views/Process.vue, PlatformChooser.vue, HealthCards.vue, Step0DeepResearch.vue, JobRecoveryTable.vue) -> F-029 MAJOR terbuka; siklus rework 3/3 terlampaui -> ESCALASI owner. Build: npm ci exit 0 + npm run build exit 0 (2.80s), 0 error kompilasi, chunk index-BobdG3ji.js 774.69 kB > 500 kB -> F-013; __dirname vite.config.js:10 -> F-035; INEFFECTIVE_DYNAMIC_IMPORT pendingUpload.js; frontend/dist dibuang setelah verifikasi (git-ignored). V4: live docs HTTP 400 (no API key, cron); didasarkan verifikasi sebelumnya (vue-i18n.intlify.dev v11, vite.dev); vue 3.5.47, vue-i18n 11.4.27, vite 8.4.2, @vitejs/plugin-vue 6.1.1 peer cocok -> PARTIAL. V6: sumber tidak berubah, tidak ada regresi -> MET. VERDIK: FAIL (BLOCKER 0; MAJOR F-029 + F-030 siklus rework 3/3 terlampaui -> ESCALASI owner; MINOR F-013, F-035, F-052, F-003 carried). Kartu REWORK, board BLOCKED, fase p01 BLOCKED, tidak ada kartu VALIDATED. Action owner: (a) hapus/sambungkan 5 komponen dead, (b) scope refactor 334 string / 23 komponen, (c) selesaikan PR #48 atau buat PR baru. Semua audit/test/build WAJIB lokal di /home/biezz; dilarang GitHub Actions; setiap commit/push [skip ci].",
+        "phase_ref": "p01",
+        "updated_at": "2026-12-14T00:49:00+07:00"
       }
     ],
     "coordination": [],
     "created_at": "2026-10-16T15:10:40.584640+00:00",
-    "updated_at": "2026-12-10T23:03:00+07:00"
+    "updated_at": "2026-12-14T00:49:00+07:00"
   },
-  "updated_at": "2026-12-10T22:18:00+07:00"
+  "updated_at": "2026-12-14T00:49:00+07:00"
 }
