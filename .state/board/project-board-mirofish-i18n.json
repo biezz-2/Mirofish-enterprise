@@ -1,0 +1,22 @@
+{
+  "board_id": "project-board-mirofish-i18n",
+  "type": "PROJECT",
+  "parent": "mirofish-i18n",
+  "phase_ref": null,
+  "owner_agent": "HERMES",
+  "status": "ACTIVE",
+  "cards": [
+    {
+      "card_id": "c-project-mirofish-i18n-01",
+      "title": "i18n Audit and Refactor",
+      "status": "BACKLOG",
+      "severity": null,
+      "finding_ref": null,
+      "assignee": "HERMES",
+      "notes": "Comprehensive audit of hardcoded strings, refactor to i18n, key parity verification, JSON validation, build verification."
+    }
+  ],
+  "coordination": [],
+  "created_at": "2026-11-25T09:46:00Z",
+  "updated_at": "2026-11-25T09:46:00Z"
+}

@@ -1,0 +1,46 @@
+{
+  "board": {
+    "board_id": "board-1792160551590",
+    "name": "OSIS SMAIT FI Manual Guidebook & Figma Design",
+    "type": "PROJECT",
+    "parent": "",
+    "phase_ref": "",
+    "owner_agent": "HERMES",
+    "status": "ACTIVE",
+    "cards": [
+      {
+        "card_id": "card-1792163045015",
+        "title": "Rework F-001: Edufest Infinity SSR Fallback & Headless Fix",
+        "status": "BACKLOG",
+        "severity": null,
+        "finding_ref": null,
+        "assignee": "HERMES",
+        "notes": "Finding F-001 (MAJOR): Tambahkan fallback static shell & Suspense untuk portal Edufest Infinity.",
+        "phase_ref": ""
+      },
+      {
+        "card_id": "card-1792163049428",
+        "title": "Rework F-002 s.d F-004: Copy Cleanup, PM2 Port & Sekbid Media",
+        "status": "BACKLOG",
+        "severity": null,
+        "finding_ref": null,
+        "assignee": "HERMES",
+        "notes": "Findings F-002, F-003, F-004: Pembersihan dummy 'ikuu', ejaan Fithrah Insani, port 3004 Next.js, dan thumbnail sekbid.",
+        "phase_ref": ""
+      },
+      {
+        "card_id": "card-1792163044946",
+        "title": "Phase-Gate Validation V1-V8 Manual Guidebook OSIS",
+        "status": "VALIDATED",
+        "severity": null,
+        "finding_ref": null,
+        "assignee": "HERMES",
+        "notes": "Evaluasi independen V1-V8 selesai. Laporan di .state/validation/validation-report-osis-guidebook.md. Verdict: CONDITIONAL PASS.",
+        "phase_ref": ""
+      }
+    ],
+    "coordination": [],
+    "created_at": "2026-10-16T14:22:31.590232+00:00",
+    "updated_at": "2026-12-12T00:21:39.983413+00:00"
+  }
+}

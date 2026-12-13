@@ -1,0 +1,10 @@
+{
+  "decisions": [
+    {
+      "date": "2026-10-21",
+      "scope": "mirofish-i18n",
+      "decision": "Audit i18n tetap CONDITIONAL dan card `c-mirofish-cron-02` tetap IN_PROGRESS meski build frontend lulus dan parity zh/en/id 100%, karena F-005 (3 key 7-platform hilang di root `locales/` yang dimuat dev build) adalah cacat user-visible nyata di jalur deploy dev/CI. Verdict tidak dipromosikan ke PASS tanpa perbaikan F-005 + progress F-001/F-002.",
+      "escalated_to": "owner (Discord)"
+    }
+  ]
+}

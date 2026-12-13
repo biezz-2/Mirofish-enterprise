@@ -1,0 +1,66 @@
+{
+  "board": {
+    "board_id": "board-1792083811802",
+    "name": "mcp-langgraph-secure-ingress",
+    "type": "PROJECT",
+    "parent": "",
+    "phase_ref": "",
+    "owner_agent": "HERMES",
+    "status": "ACTIVE",
+    "cards": [
+      {
+        "card_id": "card-1792083855920",
+        "title": "SA3 - Hardening Server LangGraph MCP",
+        "status": "VALIDATED",
+        "severity": null,
+        "finding_ref": null,
+        "assignee": "SA3-Server",
+        "notes": "Binding 127.0.0.1:8787, Middleware autentikasi Bearer, Validasi input payload tool, Rate limit aplikasi, OWASP LLM Top 10 hardening",
+        "phase_ref": ""
+      },
+      {
+        "card_id": "card-1792083855535",
+        "title": "SA2 - Autentikasi & Otorisasi (RFC 9728 & Scopes)",
+        "status": "VALIDATED",
+        "severity": null,
+        "finding_ref": null,
+        "assignee": "SA2-Auth",
+        "notes": "RFC 9728 Protected Resource Metadata, Bearer token policy, Scopes granular matrix, Token validator, Rotasi token 90 hari",
+        "phase_ref": ""
+      },
+      {
+        "card_id": "card-1792083856046",
+        "title": "SA4 - Reverse Proxy & Observability (Nginx SSE)",
+        "status": "VALIDATED",
+        "severity": null,
+        "finding_ref": null,
+        "assignee": "SA4-Proxy",
+        "notes": "Nginx reverse proxy untuk SSE (buffering off, timeouts 3600s, keepalive), Rate limit per-client zone, Structured JSON logging, Health check",
+        "phase_ref": ""
+      },
+      {
+        "card_id": "card-1792083855408",
+        "title": "SA1 - Ingress & Jaringan (Cloudflare Tunnel)",
+        "status": "VALIDATED",
+        "severity": null,
+        "finding_ref": null,
+        "assignee": "SA1-Ingress",
+        "notes": "Subdomain DNS, Cloudflare Tunnel config, Ingress rules ke localhost:8787, Zero-Trust Access Service Token policy, Systemd service, Host firewall",
+        "phase_ref": ""
+      },
+      {
+        "card_id": "card-1792083856250",
+        "title": "SA5 - Integrasi, Testing & Discord/Slack Reporting",
+        "status": "VALIDATED",
+        "severity": null,
+        "finding_ref": null,
+        "assignee": "SA5-Integration",
+        "notes": "E2E test suite, security tests bypass/replay, Discord 5 threads real-time reporting wiring, Slack consolidated report delivery, Incident playbook",
+        "phase_ref": ""
+      }
+    ],
+    "coordination": [],
+    "created_at": "2026-10-15T17:03:31.802703+00:00",
+    "updated_at": "2026-12-12T00:21:41.119435+00:00"
+  }
+}

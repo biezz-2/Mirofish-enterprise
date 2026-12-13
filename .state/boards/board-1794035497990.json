@@ -1,0 +1,186 @@
+{
+  "board": {
+    "board_id": "board-1794035497990",
+    "name": "Musico All-in-One Discord Bot",
+    "type": "PROJECT",
+    "parent": "",
+    "phase_ref": "",
+    "owner_agent": "HERMES",
+    "status": "ACTIVE",
+    "cards": [
+      {
+        "card_id": "card-1794035507825",
+        "title": "Phase 1: Lavalink v4 & Audio Backend Infrastructure",
+        "status": "VALIDATED",
+        "severity": null,
+        "finding_ref": null,
+        "assignee": "HERMES",
+        "notes": "Setup Lavalink v4 with LavaSrc and YouTube plugins, docker-compose configuration, and system requirements",
+        "phase_ref": ""
+      },
+      {
+        "card_id": "card-1794051395651",
+        "title": "Feature 3: Autoplay Engine & Smart Recommendations",
+        "status": "VALIDATED",
+        "severity": null,
+        "finding_ref": null,
+        "assignee": "HERMES",
+        "notes": "Continuous playback via Spotify Recommendation API / YouTube Related Track when queue ends (with toggle command and premium gate)",
+        "phase_ref": ""
+      },
+      {
+        "card_id": "card-1794051395454",
+        "title": "Feature 1: Advanced Queue Controls & Playback Utility",
+        "status": "VALIDATED",
+        "severity": null,
+        "finding_ref": null,
+        "assignee": "HERMES",
+        "notes": "Implement /shuffle, /loop (track/queue/off), /playnext, /skipto, /move, /remove, /removedups, /voteskip, /grab, /history, and /sleeptimer in music cog",
+        "phase_ref": ""
+      },
+      {
+        "card_id": "card-1794054246266",
+        "title": "Batch 3: Direct File & Attachment Audio Playback",
+        "status": "VALIDATED",
+        "severity": null,
+        "finding_ref": null,
+        "assignee": "HERMES",
+        "notes": "/playfile command and attachment listener for mp3/wav/flac/ogg and direct audio URLs",
+        "phase_ref": ""
+      },
+      {
+        "card_id": "card-1794054246564",
+        "title": "Batch 3: In-Bot Custom Internal Playlists System",
+        "status": "VALIDATED",
+        "severity": null,
+        "finding_ref": null,
+        "assignee": "HERMES",
+        "notes": "Custom in-bot user & guild playlists stored in DB (/customplaylist create, add, remove, play, list, delete)",
+        "phase_ref": ""
+      },
+      {
+        "card_id": "card-1794054247059",
+        "title": "Batch 3: Music Quiz & Guess The Song Interactive Game",
+        "status": "VALIDATED",
+        "severity": null,
+        "finding_ref": null,
+        "assignee": "HERMES",
+        "notes": "Music Quiz / Guess The Song trivia game with timed snippet playback, chat answering, and leaderboards",
+        "phase_ref": ""
+      },
+      {
+        "card_id": "card-1794035508265",
+        "title": "Phase 6: Web Dashboard & Live Web Player",
+        "status": "VALIDATED",
+        "severity": null,
+        "finding_ref": null,
+        "assignee": "HERMES",
+        "notes": "Web Dashboard with Discord OAuth2 login, server settings, guild role selector, and live Web Player control",
+        "phase_ref": ""
+      },
+      {
+        "card_id": "card-1794035508105",
+        "title": "Phase 4: RBAC & Discord Server Role Permissions",
+        "status": "VALIDATED",
+        "severity": null,
+        "finding_ref": null,
+        "assignee": "HERMES",
+        "notes": "Server role-based access control (Owner, Admin, DJ, Member) and dynamic command permissions",
+        "phase_ref": ""
+      },
+      {
+        "card_id": "card-1794035508183",
+        "title": "Phase 5: Premium Tier & Audio Filters System",
+        "status": "VALIDATED",
+        "severity": null,
+        "finding_ref": null,
+        "assignee": "HERMES",
+        "notes": "Server & user premium tiers, 24/7 playback mode, audio filters (bassboost, 8D, nightcore), queue limits",
+        "phase_ref": ""
+      },
+      {
+        "card_id": "card-1794035508019",
+        "title": "Phase 3: Spotify User OAuth2 & Personal Playlists",
+        "status": "VALIDATED",
+        "severity": null,
+        "finding_ref": null,
+        "assignee": "HERMES",
+        "notes": "Spotify User OAuth2 login, token storage, private playlist loading, and liked songs playback",
+        "phase_ref": ""
+      },
+      {
+        "card_id": "card-1794054246828",
+        "title": "Batch 3: Join to Create Voice Channels (Temp VC)",
+        "status": "VALIDATED",
+        "severity": null,
+        "finding_ref": null,
+        "assignee": "HERMES",
+        "notes": "Join to create temporary dynamic voice channels with automatic cleanup on voice empty",
+        "phase_ref": ""
+      },
+      {
+        "card_id": "card-1794051395786",
+        "title": "Feature 4: Lyrics (LRCLIB), Radio Presets & Channel Restrictions",
+        "status": "VALIDATED",
+        "severity": null,
+        "finding_ref": null,
+        "assignee": "HERMES",
+        "notes": "Implement /lyrics with LRCLIB API integration (synced & plain), /radio with curated internet radio stations, and /restrict channel for channel-level bot whitelisting",
+        "phase_ref": ""
+      },
+      {
+        "card_id": "card-1794058814112",
+        "title": "Batch 4: Clone Auto-Shutdown & Session State Persistence",
+        "status": "VALIDATED",
+        "severity": null,
+        "finding_ref": null,
+        "assignee": "HERMES",
+        "notes": "Implement idle auto-shutdown for clone instances (instance > 1) to conserve RAM/CPU, with persistent player state & queue saved to database and full resume capability via /resume-session",
+        "phase_ref": ""
+      },
+      {
+        "card_id": "card-1794070350406",
+        "title": "Batch 5: Self-Hosted Supabase / PostgreSQL Database Integration",
+        "status": "VALIDATED",
+        "severity": null,
+        "finding_ref": null,
+        "assignee": "HERMES",
+        "notes": "Add Supabase / PostgreSQL async storage driver (asyncpg / supabase-py / postgrest) alongside SQLite, SQL schema migration script, and environment configuration (DATABASE_URL / SUPABASE_URL / SUPABASE_KEY)",
+        "phase_ref": ""
+      },
+      {
+        "card_id": "card-1794051395553",
+        "title": "Feature 2: Dedicated Music Panel / Setup Channel",
+        "status": "VALIDATED",
+        "severity": null,
+        "finding_ref": null,
+        "assignee": "HERMES",
+        "notes": "Dedicated song-request channel with live updating pinned player embed, interactive control buttons (play/pause, skip, stop, loop, shuffle), and text-to-play auto message cleaner",
+        "phase_ref": ""
+      },
+      {
+        "card_id": "card-1794035507925",
+        "title": "Phase 2: Base Discord Bot Core & Music Engine",
+        "status": "VALIDATED",
+        "severity": null,
+        "finding_ref": null,
+        "assignee": "HERMES",
+        "notes": "Base Discord bot architecture in Python with slash commands, music queue, and LavaSrc audio driver",
+        "phase_ref": ""
+      },
+      {
+        "card_id": "card-1794054246042",
+        "title": "Batch 3: Multi-Bot Instance / Clone Architecture",
+        "status": "VALIDATED",
+        "severity": null,
+        "finding_ref": null,
+        "assignee": "HERMES",
+        "notes": "Support running 4 bot clones/instances using same Lavalink and shared SQLite DB with worker ID configuration",
+        "phase_ref": ""
+      }
+    ],
+    "coordination": [],
+    "created_at": "2026-11-07T07:11:37.990089+00:00",
+    "updated_at": "2026-12-12T00:21:40.436427+00:00"
+  }
+}

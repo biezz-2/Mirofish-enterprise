@@ -1,0 +1,15 @@
+{
+  "board": {
+    "board_id": "project-fix-kpt-vscode-reconnect",
+    "name": "project-fix-kpt-vscode-reconnect",
+    "type": "PROJECT",
+    "parent": "",
+    "phase_ref": "",
+    "owner_agent": "HERMES",
+    "status": "ACTIVE",
+    "cards": [],
+    "coordination": [],
+    "created_at": "2026-10-18T06:38:36.006686+00:00",
+    "updated_at": "2026-12-12T00:21:40.194639+00:00"
+  }
+}

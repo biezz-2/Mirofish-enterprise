@@ -1,0 +1,106 @@
+{
+  "board": {
+    "board_id": "project-osis-manual-guidebook",
+    "name": "project-osis-manual-guidebook",
+    "type": "PROJECT",
+    "parent": "",
+    "phase_ref": "",
+    "owner_agent": "HERMES",
+    "status": "ACTIVE",
+    "cards": [
+      {
+        "card_id": "c-rework-02-copy-cleanup",
+        "title": "Pembersihan Dummy Developer 'ikuu' & Standardisasi Ejaan",
+        "status": "BACKLOG",
+        "severity": "MINOR",
+        "finding_ref": "F-002",
+        "assignee": "HERMES",
+        "notes": "Bersihkan teks dummy di Strapi beranda-config dan profil-sekolah",
+        "phase_ref": ""
+      },
+      {
+        "card_id": "c-rework-01-edufest-ssr",
+        "title": "Edufest Infinity SSR Fallback & Suspense Skeleton",
+        "status": "BACKLOG",
+        "severity": "MAJOR",
+        "finding_ref": "F-001",
+        "assignee": "HERMES",
+        "notes": "Tambahkan fallback static shell untuk bot crawler & headless browser",
+        "phase_ref": ""
+      },
+      {
+        "card_id": "c-rework-03-pm2-port-align",
+        "title": "Penyesuaian Port PM2 dan Skrip Start Solo Next.js",
+        "status": "BACKLOG",
+        "severity": "MINOR",
+        "finding_ref": "F-003",
+        "assignee": "HERMES",
+        "notes": "Perbarui script start:solo di package.json dengan port 3004 eksplisit",
+        "phase_ref": ""
+      },
+      {
+        "card_id": "c-rework-04-sekbid-images",
+        "title": "Upload Lambang Resmi Sekbid 1-8 ke Strapi Media Library",
+        "status": "BACKLOG",
+        "severity": "MINOR",
+        "finding_ref": "F-004",
+        "assignee": "HERMES",
+        "notes": "Atasi broken thumbnail lambang sekbid pada rute /anggota",
+        "phase_ref": ""
+      },
+      {
+        "card_id": "c-project-osis-manual-guidebook-03",
+        "title": "Penyusunan Konten Lengkap Guidebook",
+        "status": "VALIDATED",
+        "severity": null,
+        "finding_ref": null,
+        "assignee": "HERMES",
+        "notes": "50KB+ markdown tersimpan di docs/MANUAL_BOOK_GUIDEBOOK_OSIS_SMAIT_FI.md dengan 0 placeholder",
+        "phase_ref": ""
+      },
+      {
+        "card_id": "c-project-osis-manual-guidebook-05",
+        "title": "Validasi Gate V1-V8 & Quality Review",
+        "status": "VALIDATED",
+        "severity": null,
+        "finding_ref": null,
+        "assignee": "HERMES",
+        "notes": "Laporan tersimpan di .state/validation/validation-report-osis-guidebook.md (Verdict: CONDITIONAL)",
+        "phase_ref": ""
+      },
+      {
+        "card_id": "c-project-osis-manual-guidebook-02",
+        "title": "Capture 4K Screenshots Website & CMS",
+        "status": "VALIDATED",
+        "severity": null,
+        "finding_ref": null,
+        "assignee": "HERMES",
+        "notes": "8 screenshot 4K UHD dan manifest.json tersimpan di scratch cache",
+        "phase_ref": ""
+      },
+      {
+        "card_id": "c-project-osis-manual-guidebook-04",
+        "title": "Pembuatan File & Desain Guidebook di Figma",
+        "status": "VALIDATED",
+        "severity": null,
+        "finding_ref": null,
+        "assignee": "HERMES",
+        "notes": "5 frame kanvas terverifikasi pada file raS26hJvkHX7tunCTHdlHA",
+        "phase_ref": ""
+      },
+      {
+        "card_id": "c-project-osis-manual-guidebook-01",
+        "title": "Audit Codebase osis-FI-website & Isi [VERIFIKASI]",
+        "status": "VALIDATED",
+        "severity": null,
+        "finding_ref": null,
+        "assignee": "HERMES",
+        "notes": "Selesai 22 item terverifikasi pada audit-osis-codebase-findings.json",
+        "phase_ref": ""
+      }
+    ],
+    "coordination": [],
+    "created_at": "2026-10-16T15:10:41.039356+00:00",
+    "updated_at": "2026-12-12T00:21:41.253646+00:00"
+  }
+}

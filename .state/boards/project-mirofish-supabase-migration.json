@@ -1,0 +1,66 @@
+{
+  "board": {
+    "board_id": "project-mirofish-supabase-migration",
+    "name": "project-mirofish-supabase-migration",
+    "type": "PROJECT",
+    "parent": "",
+    "phase_ref": "",
+    "owner_agent": "HERMES",
+    "status": "ACTIVE",
+    "cards": [
+      {
+        "card_id": "c-mig-02",
+        "title": "Phase 2: Desain Skema Terpadu Supabase PostgreSQL & Extensions",
+        "status": "VALIDATED",
+        "severity": null,
+        "finding_ref": null,
+        "assignee": "HERMES",
+        "notes": "Schema mirofish beserta 8 tabel inti dan indeks dieksekusi via Supabase MCP apply_migration.",
+        "phase_ref": ""
+      },
+      {
+        "card_id": "c-mig-01",
+        "title": "Phase 1: Analisis Skema & Fragmentasi Data MiroFish",
+        "status": "VALIDATED",
+        "severity": null,
+        "finding_ref": null,
+        "assignee": "HERMES",
+        "notes": "Analisis komprehensif SQLite, filesystem JSON storage, in-memory tasks, dan relasi selesai.",
+        "phase_ref": ""
+      },
+      {
+        "card_id": "c-mig-03",
+        "title": "Phase 3: Migrasi Skema & ETL Data (SQLite + JSON File -> Supabase)",
+        "status": "VALIDATED",
+        "severity": null,
+        "finding_ref": null,
+        "assignee": "HERMES",
+        "notes": "Database SQLite kosong (0 record), verifikasi migrasi siap dan schema mirofish aktif.",
+        "phase_ref": ""
+      },
+      {
+        "card_id": "c-mig-04",
+        "title": "Phase 4: Integrasi Backend MiroFish (ORM, Connection Pool & Driver)",
+        "status": "VALIDATED",
+        "severity": null,
+        "finding_ref": null,
+        "assignee": "HERMES",
+        "notes": "psycopg binary terpasang, config.py & db_session.py diarahkan default ke Supabase PostgreSQL, .env terkonfigurasi.",
+        "phase_ref": ""
+      },
+      {
+        "card_id": "c-mig-05",
+        "title": "Phase 5: Validasi Phase-Gate V1-V8, Testing Endpoint & Rollout",
+        "status": "VALIDATED",
+        "severity": null,
+        "finding_ref": null,
+        "assignee": "HERMES",
+        "notes": "Verifikasi create_app, CRUD test table mirofish.projects, dan execute_sql via Supabase MCP sukses.",
+        "phase_ref": ""
+      }
+    ],
+    "coordination": [],
+    "created_at": "2026-10-16T15:10:39.816230+00:00",
+    "updated_at": "2026-12-12T00:21:39.482898+00:00"
+  }
+}

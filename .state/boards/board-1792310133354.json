@@ -1,0 +1,66 @@
+{
+  "board": {
+    "board_id": "board-1792310133354",
+    "name": "Parallel Multi-Provider Embedding Fabric",
+    "type": "PROJECT",
+    "parent": "",
+    "phase_ref": "",
+    "owner_agent": "HERMES",
+    "status": "ACTIVE",
+    "cards": [
+      {
+        "card_id": "card-1792310144276",
+        "title": "Phase 1: Core Embedding Fabric & Provider Registry",
+        "status": "VALIDATED",
+        "severity": null,
+        "finding_ref": null,
+        "assignee": "HERMES",
+        "notes": "Model registry (Gemini, OpenRouter, Mistral), token bucket rate limiting, batching, PII redaction gate, L2 norm, and dimension alignment (1024/raw).",
+        "phase_ref": ""
+      },
+      {
+        "card_id": "card-1792310144431",
+        "title": "Phase 2: FalkorDB Vector Indexing & RRF Fusion",
+        "status": "VALIDATED",
+        "severity": null,
+        "finding_ref": null,
+        "assignee": "HERMES",
+        "notes": "Deklarasi db.idx.vector eksplisit per embedding_space_id, HNSW cosine, dan RRF fusion retriever.",
+        "phase_ref": ""
+      },
+      {
+        "card_id": "card-1792310147171",
+        "title": "Phase 5: Pytest Suite & Phase-Gate Validation",
+        "status": "VALIDATED",
+        "severity": null,
+        "finding_ref": null,
+        "assignee": "HERMES",
+        "notes": "Unit test komprehensif pytest dan audit independen Phase-Gate V1-V8.",
+        "phase_ref": ""
+      },
+      {
+        "card_id": "card-1792310144832",
+        "title": "Phase 3: API Endpoints, Telemetry & Dashboard Integration",
+        "status": "VALIDATED",
+        "severity": null,
+        "finding_ref": null,
+        "assignee": "HERMES",
+        "notes": "Endpoint /api/embedding/fabric/*, SSE telemetry, UMAP 2D/3D streaming adapter untuk dashboard Next.js.",
+        "phase_ref": ""
+      },
+      {
+        "card_id": "card-1792310145029",
+        "title": "Phase 4: CORS Whitelist & Critical Dimension Fixes",
+        "status": "VALIDATED",
+        "severity": null,
+        "finding_ref": null,
+        "assignee": "HERMES",
+        "notes": "CORS whitelist environment variable di apps/api/main.py, koreksi EOL model, dan update graphiti.py.",
+        "phase_ref": ""
+      }
+    ],
+    "coordination": [],
+    "created_at": "2026-10-18T07:55:33.354604+00:00",
+    "updated_at": "2026-12-12T00:21:40.625205+00:00"
+  }
+}

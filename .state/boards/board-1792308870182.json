@@ -1,0 +1,26 @@
+{
+  "board": {
+    "board_id": "board-1792308870182",
+    "name": "LangGraph Enterprise — Architecture Assessment",
+    "type": "PROJECT",
+    "parent": "",
+    "phase_ref": "",
+    "owner_agent": "HERMES",
+    "status": "ACTIVE",
+    "cards": [
+      {
+        "card_id": "card-1792308887640",
+        "title": "P01 — Analisis arsitektur LangGraph Enterprise",
+        "status": "IN_VALIDATION",
+        "severity": null,
+        "finding_ref": null,
+        "assignee": "HERMES",
+        "notes": "Inventaris arsitektur, alur data, keamanan, operasi, dan risiko; deliverable berupa laporan teknis untuk bahan brainstorming makalah.",
+        "phase_ref": ""
+      }
+    ],
+    "coordination": [],
+    "created_at": "2026-10-18T07:34:30.182276+00:00",
+    "updated_at": "2026-12-12T00:21:40.708960+00:00"
+  }
+}

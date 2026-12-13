@@ -1,0 +1,46 @@
+{
+  "board": {
+    "board_id": "board-1792319540371",
+    "name": "Embedding Atlas Visualizer & Supabase Ingress Tokens",
+    "type": "PROJECT",
+    "parent": "",
+    "phase_ref": "",
+    "owner_agent": "HERMES",
+    "status": "ACTIVE",
+    "cards": [
+      {
+        "card_id": "card-1792319556985",
+        "title": "P03: Validasi Phase-Gate V1-V8",
+        "status": "VALIDATED",
+        "severity": null,
+        "finding_ref": null,
+        "assignee": "HERMES",
+        "notes": "Menjalankan pengujian integrasi database Supabase ingress_tokens, validasi rendering endpoint Next.js, dan test suite lengkap pytest untuk memastikan nol regresi.",
+        "phase_ref": ""
+      },
+      {
+        "card_id": "card-1792319556167",
+        "title": "P02: Visualizer Scatter 2D UMAP di Dashboard",
+        "status": "VALIDATED",
+        "severity": null,
+        "finding_ref": null,
+        "assignee": "HERMES",
+        "notes": "Menambahkan mode toggle 'Atlas (UMAP 2D)' pada komponen NeuronGraph, mengambil proyeksi 2D koordinat semantik dari endpoint /api/embedding/atlas atau /api/embedding/umap, merender titik klaster memori dengan metadata model dan ruang embedding, serta menghubungkan kontrol visualisasi interaktif.",
+        "phase_ref": ""
+      },
+      {
+        "card_id": "card-1792319548676",
+        "title": "P01: Migrasi Ingress Tokens ke Supabase",
+        "status": "VALIDATED",
+        "severity": null,
+        "finding_ref": null,
+        "assignee": "HERMES",
+        "notes": "Membuat tabel langgraph.ingress_tokens di Supabase, mengadaptasi secure_mcp_ingress/auth/token_manager.py agar mendukung persistensi Supabase dengan fallback atomic JSON, dan memigrasikan token aktif yang ada.",
+        "phase_ref": ""
+      }
+    ],
+    "coordination": [],
+    "created_at": "2026-10-18T10:32:20.371651+00:00",
+    "updated_at": "2026-12-12T00:21:40.086502+00:00"
+  }
+}

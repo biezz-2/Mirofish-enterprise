@@ -1,0 +1,66 @@
+{
+  "board": {
+    "board_id": "project-mirofish-security-audit",
+    "name": "project-mirofish-security-audit",
+    "type": "PROJECT",
+    "parent": "",
+    "phase_ref": "",
+    "owner_agent": "HERMES",
+    "status": "ACTIVE",
+    "cards": [
+      {
+        "card_id": "c-sec-05",
+        "title": "Fase 5: Phase-Gate Validation (V1-V8) & Regression Verification",
+        "status": "VALIDATED",
+        "severity": null,
+        "finding_ref": null,
+        "assignee": "Jules",
+        "notes": "Verified and released in v3.5.0-enterprise",
+        "phase_ref": ""
+      },
+      {
+        "card_id": "c-sec-01",
+        "title": "Fase 1: Automated SAST & Dependency Vulnerability Scan",
+        "status": "VALIDATED",
+        "severity": null,
+        "finding_ref": null,
+        "assignee": "Jules",
+        "notes": "Verified and released in v3.5.0-enterprise",
+        "phase_ref": ""
+      },
+      {
+        "card_id": "c-sec-02",
+        "title": "Fase 2: Deep Manual Code Review & OWASP Top 10 Assessment",
+        "status": "VALIDATED",
+        "severity": null,
+        "finding_ref": null,
+        "assignee": "Jules",
+        "notes": "Verified and released in v3.5.0-enterprise",
+        "phase_ref": ""
+      },
+      {
+        "card_id": "c-sec-03",
+        "title": "Fase 3: Penyusunan Laporan Audit (SECURITY_AUDIT_REPORT.md)",
+        "status": "VALIDATED",
+        "severity": null,
+        "finding_ref": null,
+        "assignee": "Jules",
+        "notes": "Verified and released in v3.5.0-enterprise",
+        "phase_ref": ""
+      },
+      {
+        "card_id": "c-sec-04",
+        "title": "Fase 4: Patching & Remediasi Temuan Critical & High",
+        "status": "VALIDATED",
+        "severity": null,
+        "finding_ref": null,
+        "assignee": "Jules",
+        "notes": "Verified and released in v3.5.0-enterprise",
+        "phase_ref": ""
+      }
+    ],
+    "coordination": [],
+    "created_at": "2026-10-16T15:10:41.110691+00:00",
+    "updated_at": "2026-12-12T00:21:41.343262+00:00"
+  }
+}

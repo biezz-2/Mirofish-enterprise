@@ -1,0 +1,216 @@
+{
+  "board": {
+    "board_id": "board-1792124334979",
+    "name": "Mirofish Enterprise v3.1 — 20 Subagents Swarm",
+    "type": "PROJECT",
+    "parent": "",
+    "phase_ref": "",
+    "owner_agent": "HERMES",
+    "status": "ACTIVE",
+    "cards": [
+      {
+        "card_id": "card-1792124335527",
+        "title": "Agent 17: Canonical MCP Server Architect",
+        "status": "BACKLOG",
+        "severity": null,
+        "finding_ref": null,
+        "assignee": "coder",
+        "notes": "Divisi F: FastMCP HTTP port 8080, OAuth 2.1, 11 Canonical Tools strictly-typed",
+        "phase_ref": ""
+      },
+      {
+        "card_id": "card-1792124335360",
+        "title": "Agent 11: 3-Stage RecSys Funnel",
+        "status": "BACKLOG",
+        "severity": null,
+        "finding_ref": null,
+        "assignee": "simulator",
+        "notes": "Divisi D: Candidate Gen, Heavy Ranking, Re-Ranking (echo chamber damping 0.40–0.80)",
+        "phase_ref": ""
+      },
+      {
+        "card_id": "card-1792124335166",
+        "title": "Agent 05: GraphRAG Ontology & Chunker",
+        "status": "BACKLOG",
+        "severity": null,
+        "finding_ref": null,
+        "assignee": "riset",
+        "notes": "Divisi B: Pemotongan semantik adaptif, ontologi PascalCase & SCREAMING_SNAKE",
+        "phase_ref": ""
+      },
+      {
+        "card_id": "card-1792124335387",
+        "title": "Agent 12: 7-Platform Algorithm Matrix",
+        "status": "BACKLOG",
+        "severity": null,
+        "finding_ref": null,
+        "assignee": "simulator",
+        "notes": "Divisi D: Kalibrasi bobot algoritma 7 platform (Twitter, X, Reddit, TikTok, IG, FB, Threads)",
+        "phase_ref": ""
+      },
+      {
+        "card_id": "card-1792124335413",
+        "title": "Agent 13: Hawkes Process & Cascade Modeler",
+        "status": "BACKLOG",
+        "severity": null,
+        "finding_ref": null,
+        "assignee": "simulator",
+        "notes": "Divisi D: Rescorla-Wagner dopamine loop & Hawkes self-exciting point process",
+        "phase_ref": ""
+      },
+      {
+        "card_id": "card-1792124335472",
+        "title": "Agent 15: ReACT ReportAgent Multi-Turn",
+        "status": "BACKLOG",
+        "severity": null,
+        "finding_ref": null,
+        "assignee": "coder",
+        "notes": "Divisi E: ReACT deduction loop, safe abstention, sitasi graf [VERIFIED]",
+        "phase_ref": ""
+      },
+      {
+        "card_id": "card-1792124335137",
+        "title": "Agent 04: Domain Credibility Scorer",
+        "status": "BACKLOG",
+        "severity": null,
+        "finding_ref": null,
+        "assignee": "riset",
+        "notes": "Divisi A: Epistemic grounding & domain credibility scoring >= 0.7",
+        "phase_ref": ""
+      },
+      {
+        "card_id": "card-1792124335306",
+        "title": "Agent 09: Humanoid ODE Basic Needs",
+        "status": "BACKLOG",
+        "severity": null,
+        "finding_ref": null,
+        "assignee": "simulator",
+        "notes": "Divisi C: Peluruhan kebutuhan System 1 ODE (dN/dt = -lambda*N), 7 emosi Ekman",
+        "phase_ref": ""
+      },
+      {
+        "card_id": "card-1792124335205",
+        "title": "Agent 06: Graphiti & FalkorDB Control",
+        "status": "BACKLOG",
+        "severity": null,
+        "finding_ref": null,
+        "assignee": "coder",
+        "notes": "Divisi B: Subgraf lokal performa tinggi (<100ms kueri) data enterprise",
+        "phase_ref": ""
+      },
+      {
+        "card_id": "card-1792124335440",
+        "title": "Agent 14: BSP Parallel Runner & Recovery",
+        "status": "BACKLOG",
+        "severity": null,
+        "finding_ref": null,
+        "assignee": "simulator",
+        "notes": "Divisi D: BSP sync barrier, snapshot SQLite WAL + SHA-256 crash recovery",
+        "phase_ref": ""
+      },
+      {
+        "card_id": "card-1792124335276",
+        "title": "Agent 08: Whole Trait & Cybernetic Big Five",
+        "status": "BACKLOG",
+        "severity": null,
+        "finding_ref": null,
+        "assignee": "simulator",
+        "notes": "Divisi C: Fleeson Whole Trait Theory & Cybernetic Big Five DeYoung",
+        "phase_ref": ""
+      },
+      {
+        "card_id": "card-1792124335333",
+        "title": "Agent 10: Nested Logit & DDM Engineer",
+        "status": "BACKLOG",
+        "severity": null,
+        "finding_ref": null,
+        "assignee": "simulator",
+        "notes": "Divisi C: Nested Logit hierarki keputusan & Ratcliff DDM dwell time",
+        "phase_ref": ""
+      },
+      {
+        "card_id": "card-1792124335588",
+        "title": "Agent 19: Vue 3 Enterprise 7-Panel Dash",
+        "status": "BACKLOG",
+        "severity": null,
+        "finding_ref": null,
+        "assignee": "coder",
+        "notes": "Divisi F: 7 Panel Enterprise (Calibration Matrix, Graph Explorer, dll)",
+        "phase_ref": ""
+      },
+      {
+        "card_id": "card-1792124335500",
+        "title": "Agent 16: BettaFish Analytics Integrator",
+        "status": "BACKLOG",
+        "severity": null,
+        "finding_ref": null,
+        "assignee": "coder",
+        "notes": "Divisi E: ReportEngine C-level executive summary, sentiment analysis",
+        "phase_ref": ""
+      },
+      {
+        "card_id": "card-1792124335556",
+        "title": "Agent 18: OpenAPI 3.1 REST & Webhooks",
+        "status": "BACKLOG",
+        "severity": null,
+        "finding_ref": null,
+        "assignee": "coder",
+        "notes": "Divisi F: OpenAPI 3.1.0 endpoints, SSE stream, Webhook HMAC-SHA256 & DLQ",
+        "phase_ref": ""
+      },
+      {
+        "card_id": "card-1792124335243",
+        "title": "Agent 07: Zep Cloud & NLI Barrier",
+        "status": "BACKLOG",
+        "severity": null,
+        "finding_ref": null,
+        "assignee": "riset",
+        "notes": "Divisi B: Graph Readiness Barrier, evaluasi NLI entailment >= 0.85",
+        "phase_ref": ""
+      },
+      {
+        "card_id": "card-1792124335619",
+        "title": "Agent 20: DevOps, AES Vault & QA Guard",
+        "status": "BACKLOG",
+        "severity": null,
+        "finding_ref": null,
+        "assignee": "qa",
+        "notes": "Divisi F: Envelope AES-256-GCM, failover 9Router, automated test suite & V1-V8 audit",
+        "phase_ref": ""
+      },
+      {
+        "card_id": "card-1792124335078",
+        "title": "Agent 02: SearXNG Private Search Specialist",
+        "status": "IN_PROGRESS",
+        "severity": null,
+        "finding_ref": null,
+        "assignee": "riset",
+        "notes": "Divisi A: Klaster SearXNG privat tanpa pelacakan (zero-tracking), latensi < 1.2s",
+        "phase_ref": ""
+      },
+      {
+        "card_id": "card-1792124335051",
+        "title": "Agent 01: Lead Orchestrator & Swarm Dispatcher",
+        "status": "IN_PROGRESS",
+        "severity": null,
+        "finding_ref": null,
+        "assignee": "koordinator",
+        "notes": "Divisi A: State machine 6 langkah & koordinasi antar-agen",
+        "phase_ref": ""
+      },
+      {
+        "card_id": "card-1792124335108",
+        "title": "Agent 03: CaMeL 3-Layer Shield Guard",
+        "status": "IN_PROGRESS",
+        "severity": null,
+        "finding_ref": null,
+        "assignee": "coder",
+        "notes": "Divisi A: CaMeL DeepMind L1 Regex, L2 XML Spotlighting, L3 Ekstraktor",
+        "phase_ref": ""
+      }
+    ],
+    "coordination": [],
+    "created_at": "2026-10-16T04:18:54.979895+00:00",
+    "updated_at": "2026-12-12T00:21:41.452004+00:00"
+  }
+}

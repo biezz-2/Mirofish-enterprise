@@ -1,0 +1,86 @@
+{
+  "board": {
+    "board_id": "board-1791787866961",
+    "name": "Autonomous Coding Agent Platform (Jules-style)",
+    "type": "PROJECT",
+    "parent": "",
+    "phase_ref": "",
+    "owner_agent": "HERMES",
+    "status": "ACTIVE",
+    "cards": [
+      {
+        "card_id": "card-1791787882259",
+        "title": "Fase 1 — CLI Prototype",
+        "status": "VALIDATED",
+        "severity": null,
+        "finding_ref": null,
+        "assignee": "claude-biezz-2",
+        "notes": "CLI prototype agent run --repo <url> --prompt: local clone, Docker container, loop ReAct with 5 ACI tools, clean commit, diff output, budget guardrail (max_turns, max_tokens).",
+        "phase_ref": ""
+      },
+      {
+        "card_id": "card-1791787882356",
+        "title": "Fase 3 — GitHub App & PR Otomatis",
+        "status": "VALIDATED",
+        "severity": null,
+        "finding_ref": null,
+        "assignee": "claude-biezz-2",
+        "notes": "GitHub App webhook signature verification, installation tokens, agent:fix trigger, automatic branch push and pull request opening.",
+        "phase_ref": ""
+      },
+      {
+        "card_id": "card-1791787882197",
+        "title": "Fase 0 — Fondasi (Monorepo, Compose, CI, PLAN.md)",
+        "status": "VALIDATED",
+        "severity": null,
+        "finding_ref": null,
+        "assignee": "claude-biezz-2",
+        "notes": "Init monorepo structure (5.4), docker-compose.dev.yml (postgres, redis), .env.example, ruff/mypy configs, CI, PLAN.md copy. DoD: docker compose up runs healthy, tests/lint pass, README ready.",
+        "phase_ref": ""
+      },
+      {
+        "card_id": "card-1791787882438",
+        "title": "Fase 4 — Integrasi Hermes",
+        "status": "VALIDATED",
+        "severity": null,
+        "finding_ref": null,
+        "assignee": "claude-biezz-2",
+        "notes": "FastMCP Streamable HTTP server, Hermes skill SKILL.md, asynchronous webhook callback to Hermes gateway for Discord alerts.",
+        "phase_ref": ""
+      },
+      {
+        "card_id": "card-1791787882490",
+        "title": "Fase 5 — Web Dashboard",
+        "status": "VALIDATED",
+        "severity": null,
+        "finding_ref": null,
+        "assignee": "claude-biezz-2",
+        "notes": "Next.js + Monaco diff viewer, live SSE streaming, mid-run steering, interactive approval mode, token & cost monitoring.",
+        "phase_ref": ""
+      },
+      {
+        "card_id": "card-1791787882313",
+        "title": "Fase 2 — API, Worker, Sandbox Abstrak",
+        "status": "VALIDATED",
+        "severity": null,
+        "finding_ref": null,
+        "assignee": "claude-biezz-2",
+        "notes": "FastAPI control plane (CRUD sessions, SSE events, reply, cancel), ARQ worker, Redis queue, Postgres state & event logs, SandboxProvider abstraction.",
+        "phase_ref": ""
+      },
+      {
+        "card_id": "card-1791787882531",
+        "title": "Fase 6 — Hardening & Skala",
+        "status": "VALIDATED",
+        "severity": null,
+        "finding_ref": null,
+        "assignee": "claude-biezz-2",
+        "notes": "E2B/Firecracker microVM provider, full secret redaction (PII/tokens), rate limits, eval benchmark suite (>=10 tasks).",
+        "phase_ref": ""
+      }
+    ],
+    "coordination": [],
+    "created_at": "2026-10-12T06:51:06.961090+00:00",
+    "updated_at": "2026-12-12T00:21:40.333972+00:00"
+  }
+}

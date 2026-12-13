@@ -1,11 +1,12 @@
 {
   "board": {
     "board_id": "project-mirofish-epistemic-mitigation",
+    "name": "project-mirofish-epistemic-mitigation",
     "type": "PROJECT",
     "parent": "",
     "phase_ref": "",
     "owner_agent": "HERMES",
-    "status": "CLOSED",
+    "status": "ACTIVE",
     "cards": [
       {
         "card_id": "c-project-mirofish-epistemic-mitigation-01",
@@ -14,7 +15,8 @@
         "severity": null,
         "finding_ref": null,
         "assignee": "HERMES",
-        "notes": "PR #2 verified. CLAUDE.md, 3 hook scripts, and settings.json created."
+        "notes": "PR #2 verified. CLAUDE.md, 3 hook scripts, and settings.json created.",
+        "phase_ref": ""
       },
       {
         "card_id": "c-project-mirofish-epistemic-mitigation-02",
@@ -23,16 +25,8 @@
         "severity": null,
         "finding_ref": null,
         "assignee": "HERMES",
-        "notes": "PR #2 verified. All 11 agents in .claude/agents/*.md updated with Epistemic Protocol and 3-level return status."
-      },
-      {
-        "card_id": "c-project-mirofish-epistemic-mitigation-03",
-        "title": "Gerbang Epistemik & Safe Abstention pada ReportAgent (backend/app/services/report_agent.py)",
-        "status": "VALIDATED",
-        "severity": null,
-        "finding_ref": null,
-        "assignee": "HERMES",
-        "notes": "PR #2 verified. ReportAgent updated with anti-speculation graceful degradation and verified graph citations."
+        "notes": "PR #2 verified. All 11 agents in .claude/agents/*.md updated with Epistemic Protocol and 3-level return status.",
+        "phase_ref": ""
       },
       {
         "card_id": "c-project-mirofish-epistemic-mitigation-04",
@@ -41,7 +35,8 @@
         "severity": null,
         "finding_ref": null,
         "assignee": "HERMES",
-        "notes": "PR #2 verified. WebResearchService updated with [VERIFIED]/[UNVERIFIED] credibility labeling."
+        "notes": "PR #2 verified. WebResearchService updated with [VERIFIED]/[UNVERIFIED] credibility labeling.",
+        "phase_ref": ""
       },
       {
         "card_id": "c-project-mirofish-epistemic-mitigation-05",
@@ -50,11 +45,22 @@
         "severity": null,
         "finding_ref": null,
         "assignee": "HERMES",
-        "notes": "PR #2 verified. Non-interference guarantee strictly honored, zero modifications to simulation runner/swarm."
+        "notes": "PR #2 verified. Non-interference guarantee strictly honored, zero modifications to simulation runner/swarm.",
+        "phase_ref": ""
+      },
+      {
+        "card_id": "c-project-mirofish-epistemic-mitigation-03",
+        "title": "Gerbang Epistemik & Safe Abstention pada ReportAgent (backend/app/services/report_agent.py)",
+        "status": "VALIDATED",
+        "severity": null,
+        "finding_ref": null,
+        "assignee": "HERMES",
+        "notes": "PR #2 verified. ReportAgent updated with anti-speculation graceful degradation and verified graph citations.",
+        "phase_ref": ""
       }
     ],
     "coordination": [],
-    "created_at": "2026-10-14T17:43:54.844083+00:00",
-    "updated_at": "2026-10-14T18:39:45.720444+00:00"
+    "created_at": "2026-10-16T15:10:40.976315+00:00",
+    "updated_at": "2026-12-12T00:21:41.193891+00:00"
   }
 }

@@ -1,0 +1,56 @@
+{
+  "board": {
+    "board_id": "project-dataset-komentar-sosmed",
+    "name": "project-dataset-komentar-sosmed",
+    "type": "PROJECT",
+    "parent": "",
+    "phase_ref": "",
+    "owner_agent": "HERMES",
+    "status": "ACTIVE",
+    "cards": [
+      {
+        "card_id": "c-p01-setup-notion-composio",
+        "title": "Setup Notion Structure & Composio Connections",
+        "status": "VALIDATED",
+        "severity": null,
+        "finding_ref": null,
+        "assignee": "HERMES",
+        "notes": "Notion structure ready (Parent page, DB 1 Komentar, DB 2 Sumber & Statistik, DB 3 Log Pengumpulan). Platform connections authenticated.",
+        "phase_ref": ""
+      },
+      {
+        "card_id": "c-p04-qa-export",
+        "title": "QA Kalibrasi & Ekspor JSONL",
+        "status": "VALIDATED",
+        "severity": null,
+        "finding_ref": null,
+        "assignee": "HERMES",
+        "notes": "Audit Phase-Gate V1-V8 lulus 100%: 0 author_id (UU PDP), 0 raw mention (100% scrubbed @user), per-post cap maks 25, ultra-short 12.3% ditandai, inter-rater sample 50 agreement 100%. Master JSONL 958 baris diekspor.",
+        "phase_ref": ""
+      },
+      {
+        "card_id": "c-p02-pilot-collection",
+        "title": "Pilot 50 Komentar per Platform & Verifikasi Label",
+        "status": "VALIDATED",
+        "severity": null,
+        "finding_ref": null,
+        "assignee": "HERMES",
+        "notes": "Pilot selesai dan dievaluasi. Seluruh 9 delta perbaikan diimplementasikan (penghapusan author_id, JSON object lang_mix, hash source_post_id, toleransi ultra_short, skema sampling bertingkat).",
+        "phase_ref": ""
+      },
+      {
+        "card_id": "c-p03-main-collection",
+        "title": "Pengumpulan Utama (Target Multi-Platform & Kontras Banjir)",
+        "status": "VALIDATED",
+        "severity": null,
+        "finding_ref": null,
+        "assignee": "HERMES",
+        "notes": "Pengumpulan multi-event (2019 langit merah, 2023 Palangka Raya, 2026) dan topik kontras banjir. Total 958 baris retained: Karhutla 663 baris (TikTok 411, IG 252) + Banjir 295 baris (TikTok). Lolos kurva saturasi leksikal per 100 baris.",
+        "phase_ref": ""
+      }
+    ],
+    "coordination": [],
+    "created_at": "2026-10-18T06:38:36.200539+00:00",
+    "updated_at": "2026-12-12T00:21:40.663894+00:00"
+  }
+}

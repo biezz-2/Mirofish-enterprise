@@ -1,9 +1,10 @@
 {
   "board": {
     "board_id": "task-board-mirofish-i18n-jules",
-    "type": "TASK",
-    "parent": "mirofish-enterprise",
-    "phase_ref": "p01",
+    "name": "task-board-mirofish-i18n-jules",
+    "type": "PROJECT",
+    "parent": "",
+    "phase_ref": "",
     "owner_agent": "HERMES",
     "status": "ACTIVE",
     "cards": [
@@ -14,16 +15,12 @@
         "severity": null,
         "finding_ref": null,
         "assignee": "Jules",
-        "notes": "Jules session 3767768341149407718 status: stable (agentMessaged @ 2026-10-15T11:04:39.788410Z). Terhenti setelah syntax error pada batch refactor, menunggu izin strategi per-file. Tidak ada commit/PR baru."
+        "notes": "Jules session 3767768341149407718 status: stable (agentMessaged @ 2026-10-15T11:04:39.788410Z). Terhenti setelah syntax error pada batch refactor, menunggu izin strategi per-file. Tidak ada commit/PR baru.",
+        "phase_ref": ""
       }
     ],
-    "coordination": [
-      {
-        "edge": "DEPENDS_ON",
-        "board_id": "mirofish-enterprise"
-      }
-    ],
-    "created_at": "2026-10-15T00:26:00Z",
-    "updated_at": "2026-10-15T19:06:58.937574+00:00"
+    "coordination": [],
+    "created_at": "2026-10-16T15:10:40.654963+00:00",
+    "updated_at": "2026-12-12T00:21:40.129417+00:00"
   }
 }

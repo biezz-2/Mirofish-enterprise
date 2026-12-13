@@ -1,0 +1,15 @@
+{
+  "board": {
+    "board_id": "validation-mirofish-i18n-cron-p01",
+    "name": "validation-mirofish-i18n-cron-p01",
+    "type": "PROJECT",
+    "parent": "",
+    "phase_ref": "",
+    "owner_agent": "HERMES",
+    "status": "ACTIVE",
+    "cards": [],
+    "coordination": [],
+    "created_at": "2026-11-27T03:15:28.446237+00:00",
+    "updated_at": "2026-12-12T00:21:41.330975+00:00"
+  }
+}

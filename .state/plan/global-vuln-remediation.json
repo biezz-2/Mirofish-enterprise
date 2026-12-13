@@ -1,0 +1,29 @@
+{
+  "project_id": "global-vuln-remediation",
+  "title": "Remediasi Vulnerabilitas Menyeluruh di Semua Repositori biezz-2",
+  "created_at": "2026-11-08T10:33:48.369095+00:00",
+  "status": "IN_PROGRESS",
+  "phases": [
+    {
+      "phase_id": "p01-aegis-jkn",
+      "name": "Remediasi Keamanan Aegis-JKN",
+      "target_repo": "biezz-2/Aegis-JKN",
+      "status": "IN_PROGRESS",
+      "description": "Validasi & merge HTTP security headers (PR #28), tutup PR duplikat #2-#26, verifikasi Dependabot #27."
+    },
+    {
+      "phase_id": "p02-osis-smait-fi",
+      "name": "Remediasi Keamanan OSIS-SMAIT-FI-WEBSITE-WITH-CMS",
+      "target_repo": "biezz-2/OSIS-SMAIT-FI-WEBSITE-WITH-CMS",
+      "status": "BACKLOG",
+      "description": "Tutup PR analisis duplikat, verifikasi & merge PR keamanan #30, #23-#29, dan dependensi #10."
+    },
+    {
+      "phase_id": "p03-mirofish-enterprise",
+      "name": "Remediasi Keamanan Mirofish-Enterprise",
+      "target_repo": "biezz-2/Mirofish-enterprise",
+      "status": "BACKLOG",
+      "description": "Verifikasi & merge PR keamanan #25 dan dependensi kritis Dependabot (#15, #20, #21, #40, #50, dll)."
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "lessons": [
+    {
+      "date": "2026-10-17",
+      "scope": "mirofish-i18n",
+      "lesson": "Audit clean clone harus memasang dependency sebelum menilai build; jika tidak, pisahkan temuan build-blocker dari temuan implementasi dan jangan mewarisi hasil build audit lama."
+    },
+    {
+      "date": "2026-10-18",
+      "scope": "mirofish-i18n",
+      "lesson": "Build frontend dapat lulus setelah dependency tersedia, tetapi keberhasilan build tidak membuktikan lokalisasi lengkap; scan literal user-visible tetap wajib dan harus dipisahkan dari warning chunk/performa."
+    },
+    {
+      "date": "2026-10-21",
+      "scope": "mirofish-i18n",
+      "lesson": "Paritas antar-bahasa (zh/en/id) tidak cukup: yang wajib diuji adalah key yang dipakai kode live benar-benar ada di direktori locale yang benar-benar dimuat runtime. Dua direktori locale (root `locales/` untuk import.meta.glob vs `frontend/locales/` untuk Docker image) bisa divergen dan hanya terlihat lewat resolusi key end-to-end, bukan lewat hitung key per direktori."
+    },
+    {
+      "date": "2026-10-21",
+      "scope": "mirofish-i18n",
+      "lesson": "Angka temuan hardcoded-string dari audit sebelumnya harus di-reproduce ulang dengan strip komentar penuh dan scoping dead code, lalu direkonsiliasi. Selisih 303 baris vs 0 baris CJK template muncul karena komentar dan file mati ikut terhitung; perbedaan semantik ini harus dikoreksi eksplisit di laporan, bukan dibiarkan bertentangan antar-audit."
+    }
+  ]
+}

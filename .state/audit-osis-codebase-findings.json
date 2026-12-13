@@ -1,0 +1,342 @@
+{
+  "audit_version": "1.0.0",
+  "audit_timestamp": "2026-10-16T22:30:00+07:00",
+  "project_root": "/home/biezz/Documents/Project/coding/website/osis-FI-website",
+  "status": "COMPLETED",
+  "summary": "Audit menyeluruh codebase osis-FI-website berhasil memvalidasi dan menjawab seluruh item [VERIFIKASI] dan [ISI] dari draf manual book.",
+  "core_findings": {
+    "1_schemas": {
+      "anggota_osis": {
+        "content_type_kind": "collectionType",
+        "collection_name": "anggota_oses",
+        "singular_name": "anggota-osis",
+        "plural_name": "anggota-oses",
+        "display_name": "🌐 [VISITOR] Anggota OSIS",
+        "rest_endpoint": "/api/anggota-oses",
+        "db_table": "anggota_oses",
+        "draft_and_publish": true,
+        "attributes": {
+          "nama_lengkap": { "type": "string", "required": true },
+          "jabatan": { "type": "string", "required": true },
+          "divisi": {
+            "type": "enumeration",
+            "enum": [
+              "BPH",
+              "Kepala_Departemen",
+              "Sekbid_1",
+              "Sekbid_2",
+              "Sekbid_3",
+              "Sekbid_4",
+              "Sekbid_5",
+              "Sekbid_6",
+              "Sekbid_7",
+              "Sekbid_8"
+            ],
+            "required": true
+          },
+          "kelas": { "type": "string", "required": false },
+          "deskripsi": { "type": "string", "required": false },
+          "foto": { "type": "media", "multiple": false, "allowedTypes": ["images", "files", "videos", "audios"] },
+          "medsos_instagram": { "type": "string", "required": false },
+          "medsos_linkedin": { "type": "string", "required": false },
+          "medsos_twitter": { "type": "string", "required": false },
+          "periode": { "type": "string", "default": "2025-2026" },
+          "status_aktif": { "type": "enumeration", "enum": ["aktif", "alumni"], "default": "aktif" },
+          "urutan": { "type": "integer", "required": false },
+          "sekbid": { "type": "relation", "relation": "manyToOne", "target": "api::sekbid.sekbid" }
+        },
+        "frontend_integration": {
+          "page_path": "/anggota (osis-smait-fi/src/app/anggota/page.tsx)",
+          "component": "AnggotaList.tsx",
+          "query": "/api/anggota-oses?filters[status_aktif][$eq]=aktif&pagination[limit]=200&sort[0]=urutan:asc&sort[1]=id:asc&fields[0]=nama_lengkap&fields[1]=jabatan&fields[2]=deskripsi&fields[3]=divisi&populate[foto][fields][0]=url",
+          "pengurus_inti_storage": "CMS Strapi (divisi: 'BPH' pada anggota-oses) — bukan hardcode"
+        }
+      },
+      "inbox_saran_ide_konten": {
+        "content_type_kind": "collectionType",
+        "collection_name": "inboxes",
+        "singular_name": "inbox",
+        "plural_name": "inboxes",
+        "display_name": "🌐 [VISITOR] Kotak Aspirasi / Pesan",
+        "description": "Kotak Masuk Saran Ide Konten dan Feedback dari Pengunjung / Siswa",
+        "rest_endpoint": "/api/inboxes",
+        "db_table": "inboxes",
+        "draft_and_publish": false,
+        "attributes": {
+          "nama": { "type": "string", "required": true },
+          "kelas": { "type": "string", "required": false },
+          "kategori": { "type": "string", "default": "instagram" },
+          "saran_ide": { "type": "text", "required": true },
+          "status": { "type": "enumeration", "enum": ["Baru", "Dibaca", "Diproses", "Selesai"], "default": "Baru" },
+          "urgensi": { "type": "enumeration", "enum": ["low", "medium", "high"], "default": "low" }
+        },
+        "submission_flow": {
+          "ui_component": "SosmedHub.tsx (halaman /media-sosial)",
+          "frontend_handler": "POST /api/inbox (osis-smait-fi/src/app/api/inbox/route.ts)",
+          "rate_limit": "In-memory rate limit: maksimal 3 request per 10 menit per IP",
+          "telegram_alert": "Notifikasi instan via Bot Telegram @OSISSMAITFIADMIN_bot menggunakan TELEGRAM_FEEDBACK_BOT_TOKEN ke TELEGRAM_CHAT_ID",
+          "strapi_storage": "POST ${STRAPI_INTERNAL_URL}/api/inboxes dengan payload { data: { nama, kelas, kategori, saran_ide, status: 'Baru' } }",
+          "strapi_lifecycle": "afterCreate hook di strapi-cms/src/api/inbox/content-types/inbox/lifecycles.ts mengirim log ke bot Telegram",
+          "resend_route": "POST /api/inboxes/:id/resend-telegram"
+        }
+      }
+    },
+    "2_database_and_redundancy": {
+      "primary_database": {
+        "engine": "MySQL 8.x / MariaDB",
+        "host": "192.168.101.19",
+        "port": 3306,
+        "database": "strapi-osis-agoraacta",
+        "ssl": false,
+        "driver": "mysql2 (DATABASE_CLIENT=mysql)",
+        "backup_command": "mysqldump -h 192.168.101.19 -P 3306 -u root -p strapi-osis-agoraacta > strapi_backup.sql"
+      },
+      "secondary_redundancy": {
+        "engine": "Self-hosted Supabase PostgreSQL",
+        "host": "127.0.0.1",
+        "port": 5432,
+        "database": "postgres",
+        "schema": "osis_strapi",
+        "service_name": "osis-supabase-redundancy",
+        "runner_script": "strapi-cms/scripts/sync-supabase-redundancy.js",
+        "daemon_wrapper": "scripts/supabase-redundancy-daemon.js",
+        "interval_minutes": 30,
+        "replication_mechanism": "Snapshot-based replication with session_replication_role = 'replica', auto-schema drift migration (CREATE/ALTER TABLE), TRUNCATE CASCADE, and batch inserts (500 records/batch) followed by _sync_metadata logging"
+      }
+    },
+    "3_pm2_process_manager": {
+      "config_file": "/home/biezz/Documents/Project/coding/website/osis-FI-website/ecosystem.config.js",
+      "services": [
+        {
+          "name": "osis-strapi-backend",
+          "cwd": "./strapi-cms",
+          "script": "npm",
+          "args": "run start",
+          "port": 1337,
+          "env": { "NODE_ENV": "production", "PORT": 1337 },
+          "runtime_status": "online (id 19)"
+        },
+        {
+          "name": "osis-next-frontend",
+          "cwd": "./osis-smait-fi",
+          "script": "npm",
+          "args": "run start:solo",
+          "port": 3002,
+          "env": { "NODE_ENV": "production", "PORT": 3002 },
+          "runtime_status": "defined in ecosystem.config.js"
+        },
+        {
+          "name": "osis-supabase-redundancy",
+          "script": "./scripts/supabase-redundancy-daemon.js",
+          "restart_delay_ms": 5000,
+          "runtime_status": "online (id 18)"
+        },
+        {
+          "name": "telegram-logger",
+          "script": "./scripts/telegram-logger-daemon.js",
+          "restart_delay_ms": 5000,
+          "runtime_status": "defined in ecosystem.config.js"
+        }
+      ],
+      "operational_commands": {
+        "restart_all": "pm2 restart ecosystem.config.js",
+        "restart_strapi": "pm2 restart osis-strapi-backend",
+        "restart_frontend": "pm2 restart osis-next-frontend",
+        "restart_redundancy": "pm2 restart osis-supabase-redundancy",
+        "view_logs": "pm2 logs osis-strapi-backend --lines 100",
+        "save_state": "pm2 save"
+      }
+    },
+    "4_nextjs_build_and_caching": {
+      "versions": {
+        "nextjs": "16.2.11",
+        "react": "19.2.4",
+        "strapi": "5.51.0",
+        "sharp": "^0.33.5"
+      },
+      "isr_policy": {
+        "home_page": { "path": "/", "revalidate": 10800, "note": "3 jam" },
+        "content_pages": {
+          "paths": ["/about", "/events", "/events/[slug]", "/anggota", "/media-sosial", "/program-kerja", "/program-kerja/[slug]", "/sekbid/*", "/privacy-policy"],
+          "revalidate": 60,
+          "note": "60 detik ISR"
+        },
+        "dynamic_pages": {
+          "paths": ["/partners", "/api/sse/notifications"],
+          "revalidate": 0,
+          "note": "Dinamis / no-store / realtime"
+        }
+      },
+      "on_demand_revalidation": {
+        "webhook_endpoint": "POST /api/strapi-webhook?secret=...",
+        "authorized_by": "process.env.REVALIDATE_SECRET / x-webhook-secret header",
+        "actions": [
+          "revalidatePath(path) berdasarkan mapping model Strapi (sekbid, anggota-osis, program-kerja, media-asset, halaman, galeri-foto, event, artikel-mading, edufest-*)",
+          "Cloudflare Cache Purge via API https://api.cloudflare.com/client/v4/zones/${CF_ZONE_ID}/purge_cache",
+          "Pengiriman log update ke Telegram via sendTelegramMessage"
+        ]
+      },
+      "image_compression_pipeline": {
+        "cms_controls": {
+          "enable_compression": "boolean (default: true)",
+          "compression_quality": "integer 0-100 (default: 75)",
+          "mode_ukuran_frame": "enum ['auto', 'contain', 'cover', 'square'] (default: 'auto')",
+          "layout_grid_dokumentasi": "enum ['grid_3_col', 'grid_2_col', 'grid_4_col', 'grid_1_col', 'masonry'] (pada sekbid) & ['split_landscape_portrait', 'grid_3_col', 'grid_2_col', 'grid_4_col', 'grid_1_col', 'masonry'] (pada program-kerja)"
+        },
+        "frontend_processing": {
+          "context_provider": "ImageQualityContext.tsx (membaca preferensi Strapi dan menyuplai getOptimizedImageUrl)",
+          "proxy_route": "GET /api/compress-image?url=...&q=...&compress=true",
+          "ssrf_protection": "Allowlist hostname: osisstrapi.biezz.my.id, osissmaitfi.biezz.my.id, localhost, 127.0.0.1, 100.100.68.83",
+          "engine": "sharp (WebP conversion: effort=4, smartSubsample=true)",
+          "cache_storage": "Lokal direktori .image-cache/ dengan nama SHA-256 hash",
+          "cache_headers": "Cache-Control: public, max-age=31536000, immutable; X-Cache: HIT / MISS",
+          "cache_pruning": "Auto-prune saat jumlah file melampaui MAX_CACHE_FILES (500 file)"
+        }
+      }
+    },
+    "5_domain_clarification": {
+      "live_production_domain": "osissmaitfi.biezz.my.id",
+      "institutional_canonical_domain": "osissmaitfithrahinsani.sch.id",
+      "clarification": "Domain osissmaitfi.biezz.my.id adalah domain produksi aktif yang live saat ini dan digunakan sebagai default fallback baseUrl di sitemap (process.env.NEXT_PUBLIC_SITE_URL || 'https://osissmaitfi.biezz.my.id'). Sedangkan domain osissmaitfithrahinsani.sch.id adalah nama domain kanonikal resmi institusi sekolah SMAIT Fithrah Insani yang dicantumkan pada metadataBase di layout.tsx dan schema JSON-LD. Kedua domain tersebut diarahkan oleh Nginx reverse proxy ke port Next.js lokal 3002.",
+      "dns_management": "Cloudflare DNS (*.biezz.my.id)",
+      "ssl_termination": "Cloudflare SSL / Nginx reverse proxy SSL Let's Encrypt"
+    }
+  },
+  "manual_book_placeholders_resolved": [
+    {
+      "tag": "[ISI: penyedia VPS/lokasi server]",
+      "location": "Tabel 1.1 baris 83",
+      "resolution": "VPS Host Ubuntu Linux (IP Server: [REDACTED]/Localhost binding). Menggunakan konfigurasi PM2 & Nginx reverse proxy."
+    },
+    {
+      "tag": "[VERIFIKASI: server mana]",
+      "location": "Tabel 1.1 baris 84",
+      "resolution": "Berjalan di server yang SAMA dengan Frontend (Next.js port 3002, Strapi port 1337, keduanya di-reverse proxy oleh Nginx lokal)."
+    },
+    {
+      "tag": "[VERIFIKASI: jenis DB — PostgreSQL/MySQL/SQLite]",
+      "location": "Tabel 1.1 baris 85 & Bagian 6 baris 541",
+      "resolution": "Primary DB: MySQL (host 192.168.101.19:3306, nama database strapi-osis-agoraacta). Redundansi secondary: PostgreSQL Supabase (host 127.0.0.1:5432 schema osis_strapi). Perintah dump utama menggunakan mysqldump."
+    },
+    {
+      "tag": "[ISI: pemilik akun + email Cloudflare]",
+      "location": "Tabel 1.1 baris 86 & Tabel 2.1 baris 138",
+      "resolution": "Akun Cloudflare pengelola domain *.biezz.my.id tersimpan di vault Bitwarden 'OSIS SMAITFI — Production Infrastructure'."
+    },
+    {
+      "tag": "[ISI: status & tanggal perpanjangan sch.id]",
+      "location": "Tabel 1.1 baris 87",
+      "resolution": "Domain institusional osissmaitfithrahinsani.sch.id disiapkan sebagai canonical URL resmi; status pendaftaran dan masa perpanjangan dikoordinasikan dengan pihak IT Yayasan/Sekolah."
+    },
+    {
+      "tag": "[VERIFIKASI: rute persisnya Galeri Foto]",
+      "location": "Tabel 1.2 baris 103",
+      "resolution": "/galeri/galeri-preview-infinity (halaman /galeri otomatis redirect ke /galeri/galeri-preview-infinity). Tipe konten: galeri-foto (koleksi: galeri_fotos)."
+    },
+    {
+      "tag": "[VERIFIKASI: rute persisnya Dokumentasi Kegiatan]",
+      "location": "Tabel 1.2 baris 104",
+      "resolution": "/galeri/galeri-preview-infinity. Tipe konten: galeri-foto (kategori: 'dokumentasi' / 'kegiatan') serta dokumentasi pada program-kerja."
+    },
+    {
+      "tag": "[VERIFIKASI: nama tipe di Content Manager Anggota per Sekbid]",
+      "location": "Tabel 1.3 baris 120 & Tabel 4.6 baris 411",
+      "resolution": "Tipe konten: 🌐 [VISITOR] Anggota OSIS (singular: anggota-osis, plural/endpoint: anggota-oses, tabel: anggota_oses). Memiliki relasi manyToOne ke tipe sekbid dan field enum divisi: ['BPH', 'Kepala_Departemen', 'Sekbid_1', ... 'Sekbid_8']."
+    },
+    {
+      "tag": "[VERIFIKASI: tipe konten Saran Ide Konten]",
+      "location": "Tabel 1.3 baris 121, Tabel 4.6 baris 414, dan SOP-06 baris 504",
+      "resolution": "Tipe konten: 🌐 [VISITOR] Kotak Aspirasi / Pesan (singular: inbox, plural/endpoint: inboxes, tabel: inboxes). Field mencakup nama, kelas, kategori, saran_ide, status ('Baru', 'Dibaca', 'Diproses', 'Selesai'), dan urgensi ('low', 'medium', 'high')."
+    },
+    {
+      "tag": "[ISI: nama vault/akun password manager]",
+      "location": "Bagian 2 baris 164",
+      "resolution": "Bitwarden Koleksi: 'OSIS SMAITFI — Production Infrastructure'."
+    },
+    {
+      "tag": "[VERIFIKASI: label persis di Strapi Settings -> Users]",
+      "location": "Bagian 3 baris 176",
+      "resolution": "Administration panel: Settings → Administration Panel → Users (menu standar Strapi 5)."
+    },
+    {
+      "tag": "[VERIFIKASI: apakah email provider sudah aktif]",
+      "location": "Bagian 3 baris 178 & Tabel 7.1 baris 580",
+      "resolution": "Email provider khusus (SendGrid/SMTP) BELUM diaktifkan pada config/plugins.ts. Undangan atau reset password akun admin dilakukan manual oleh Super Admin."
+    },
+    {
+      "tag": "[VERIFIKASI: apakah ada single type di proyek ini]",
+      "location": "Bagian 4.1 baris 208",
+      "resolution": "TIDAK ADA Single Type terpisah. Seluruh pengaturan menggunakan Collection Types (halaman, navbar-config, footer-config, telemetri-kunjungan) untuk fleksibilitas skema."
+    },
+    {
+      "tag": "[VERIFIKASI: fitur history versi di Strapi]",
+      "location": "Bagian 4.2 baris 246",
+      "resolution": "Draft & Publish aktif di seluruh collection publik. Riwayat revisi visual per-field adalah fitur Strapi Enterprise/Cloud. Pada Strapi Community v5 ini, audit log menggunakan created_by / updated_by serta log notifikasi Telegram."
+    },
+    {
+      "tag": "[VERIFIKASI: perilaku kompresi otomatisnya]",
+      "location": "Bagian 4.2 baris 258 & Bagian 8.3 baris 654",
+      "resolution": "Kompresi dijalankan on-the-fly oleh API frontend Next.js (/api/compress-image) menggunakan Sharp engine mengonversi gambar ke WebP (effort=4, quality disesuaikan dari atribut CMS 0-100, default 75) dan menyimpannya di disk cache lokal (.image-cache/)."
+    },
+    {
+      "tag": "[VERIFIKASI: apakah frontend pakai token, dan di env mana disimpan]",
+      "location": "Bagian 4.3 baris 268",
+      "resolution": "Frontend Next.js membaca konten publik Strapi menggunakan role 'Public' pada plugin Users & Permissions tanpa API Token Authorization header. Webhook Strapi ke Next.js dilindungi oleh REVALIDATE_SECRET."
+    },
+    {
+      "tag": "[VERIFIKASI: daftar pilihan kategori program kerja]",
+      "location": "Tabel 4.4 baris 287",
+      "resolution": "Enum kategori program-kerja: ['rutin', 'insidental']."
+    },
+    {
+      "tag": "[VERIFIKASI: format field warna di sekbid]",
+      "location": "Tabel 4.5 baris 326",
+      "resolution": "Field 'warna' bertipe string opsional (boleh kosong). Frontend mengandalkan palet warna default terdefinisi gradients[nomor] (1 s/d 8) di komponen Navbar dan SekbidDetail."
+    },
+    {
+      "tag": "[VERIFIKASI: daftar kategori galeri foto]",
+      "location": "Tabel 4.5 baris 346",
+      "resolution": "Enum kategori galeri-foto: ['kegiatan', 'dokumentasi', 'prestasi', 'lainnya']."
+    },
+    {
+      "tag": "[VERIFIKASI: nama field media foto di galeri-foto]",
+      "location": "Tabel 4.5 baris 347",
+      "resolution": "Nama field media: 'foto' (tipe media, single, allowedTypes: images, files, videos, audios, required: true)."
+    },
+    {
+      "tag": "[VERIFIKASI: struktur & pemakaian metadata_json]",
+      "location": "Tabel 4.5 baris 373",
+      "resolution": "JSON field fleksibel untuk backward-compatibility dan override teks/styling: badge_text, heading_bold, heading_light, paragraph_1/2/3, cta_text, cta_url, stat_reach_label, stat_reach_value, stat_reach_trend, symbols (makna lambang), embed_youtube, styling hex (bg_color, dot_color, dot_size, dot_gap)."
+    },
+    {
+      "tag": "[VERIFIKASI: statistik media sosial di-hardcode atau CMS]",
+      "location": "Tabel 4.6 baris 413 & SOP-05 baris 477",
+      "resolution": "Dikelola di CMS Strapi pada entri halaman (slug: 'media-sosial') dengan atribut ig_followers, tiktok_followers, youtube_subscribers, spotify_listeners, stat_reach_value, stat_reach_label, dan stat_reach_trend. Jika kosong, frontend menggunakan fallback statis default."
+    },
+    {
+      "tag": "[VERIFIKASI: pengurus inti CMS atau hardcoded]",
+      "location": "Tabel 4.6 baris 415",
+      "resolution": "Dikelola di CMS Strapi (tipe anggota-oses dengan field divisi = 'BPH'). Bukan hardcoded."
+    },
+    {
+      "tag": "[VERIFIKASI: manajer proses persis dan nama service]",
+      "location": "Tabel 6.1 baris 532, 574, 619, 628",
+      "resolution": "Process Manager: PM2. Nama service: 'osis-strapi-backend' (port 1337), 'osis-next-frontend' (port 3002), 'osis-supabase-redundancy' (daemon replikasi DB), 'telegram-logger'."
+    },
+    {
+      "tag": "[VERIFIKASI: versi Strapi dan Next.js persis]",
+      "location": "Bagian 8.2 baris 641",
+      "resolution": "Strapi CMS versi 5.51.0, Next.js versi 16.2.11 (React 19.2.4)."
+    },
+    {
+      "tag": "[VERIFIKASI: mode SSL Cloudflare]",
+      "location": "Bagian 6 baris 553",
+      "resolution": "Cloudflare SSL Mode: Full (Strict) dengan origin certificate / Let's Encrypt pada Nginx reverse proxy VPS."
+    },
+    {
+      "tag": "[VERIFIKASI: satu repo atau dua repo Git]",
+      "location": "Bagian 8.2 baris 632",
+      "resolution": "Satu monorepo Git terpadu di /home/biezz/Documents/Project/coding/website/osis-FI-website memuat strapi-cms/ dan osis-smait-fi/."
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "board": {
+    "board_id": "board-1791789035974",
+    "name": "LGP v2.0 - LangGraph Enterprise Migration",
+    "type": "PROJECT",
+    "parent": "",
+    "phase_ref": "",
+    "owner_agent": "HERMES",
+    "status": "ACTIVE",
+    "cards": [
+      {
+        "card_id": "card-1791789115531",
+        "title": "Fase 4: Integrasi Modul Unggulan (FastMCP, Graphiti L2, Matriks NPMI)",
+        "status": "VALIDATED",
+        "severity": null,
+        "finding_ref": null,
+        "assignee": "claude-biezz-2",
+        "notes": "FastMCP Admin Server sebagai node tool provider, Graphiti Memory L2 bi-temporal, dan Telemetry Correlation NPMI 10x10 sebagai asynchronous consumer. Jadwal otomatis: 2026-11-23.",
+        "phase_ref": ""
+      },
+      {
+        "card_id": "card-1791789115568",
+        "title": "Fase 5: Sandbox gVisor/Docker, Tracing & Deployment Manifest",
+        "status": "VALIDATED",
+        "severity": null,
+        "finding_ref": null,
+        "assignee": "claude-biezz-2",
+        "notes": "Manifest langgraph.json, Docker/gVisor sandboxing untuk Vulcan, tracing OTel/LangSmith, multi-tenant RBAC hardening, dan load testing Supavisor. Jadwal otomatis: 2026-12-07.",
+        "phase_ref": ""
+      },
+      {
+        "card_id": "card-1791789105517",
+        "title": "Fase 0: Stabilisasi Fondasi, PostgreSQL Native & Decision Gate",
+        "status": "VALIDATED",
+        "severity": null,
+        "finding_ref": null,
+        "assignee": "claude-biezz-2",
+        "notes": "Perbaiki SQL Postgres native, limit pool connection Supabase, perbaiki audit chain test, ADR Strategi A/B",
+        "phase_ref": ""
+      },
+      {
+        "card_id": "card-1791789115497",
+        "title": "Fase 3: Native HITL (interrupt & Command resume) + Time Travel",
+        "status": "VALIDATED",
+        "severity": null,
+        "finding_ref": null,
+        "assignee": "claude-biezz-2",
+        "notes": "Native HITL interrupt() dan resume via Command(resume=payload). Idempotensi efek samping pra-interrupt. Time travel & forking state via checkpoint history. Jadwal otomatis: 2026-11-09.",
+        "phase_ref": ""
+      },
+      {
+        "card_id": "card-1791789115420",
+        "title": "Fase 1: LangGraph 1.2 Core & AsyncPostgresSaver (psycopg 3)",
+        "status": "VALIDATED",
+        "severity": null,
+        "finding_ref": null,
+        "assignee": "claude-biezz-2",
+        "notes": "Pin dependensi langgraph~=1.2, langgraph-checkpoint-postgres~=3.1. Refaktor AtlasOrchestrator ke StateGraph dengan reducer eksplisit. AsyncPostgresSaver dengan psycopg 3. Jadwal otomatis: 2026-10-19.",
+        "phase_ref": ""
+      },
+      {
+        "card_id": "card-1791789115459",
+        "title": "Fase 2: LangGraph Server API Parity & Task Queue (Postgres-First)",
+        "status": "VALIDATED",
+        "severity": null,
+        "finding_ref": null,
+        "assignee": "claude-biezz-2",
+        "notes": "Paritas LangGraph Server API (/assistants, /threads, /runs), 7 mode SSE streaming (resumable Last-Event-ID), Postgres Queue FOR UPDATE SKIP LOCKED. Jadwal otomatis: 2026-10-26.",
+        "phase_ref": ""
+      }
+    ],
+    "coordination": [],
+    "created_at": "2026-10-12T07:10:35.974817+00:00",
+    "updated_at": "2026-12-12T00:21:40.574467+00:00"
+  }
+}

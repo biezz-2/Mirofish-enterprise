@@ -1,0 +1,56 @@
+{
+  "board": {
+    "board_id": "project-web-ide-collab",
+    "name": "project-web-ide-collab",
+    "type": "PROJECT",
+    "parent": "",
+    "phase_ref": "",
+    "owner_agent": "HERMES",
+    "status": "ACTIVE",
+    "cards": [
+      {
+        "card_id": "c-web-ide-03",
+        "title": "Fase 3: Integrasi Web UI & Ekstensi Kolaborasi (Live Share)",
+        "status": "IN_PROGRESS",
+        "severity": null,
+        "finding_ref": null,
+        "assignee": "HERMES",
+        "notes": "Awaiting one-time device code auth (code 29B2-C061). Live Share extension pre-configured.",
+        "phase_ref": ""
+      },
+      {
+        "card_id": "c-web-ide-01",
+        "title": "Fase 1: Setup Standalone VS Code CLI & Binaries",
+        "status": "IMPLEMENTED",
+        "severity": null,
+        "finding_ref": null,
+        "assignee": "HERMES",
+        "notes": "Installed code CLI to ~/.local/bin/code and verified on PATH",
+        "phase_ref": ""
+      },
+      {
+        "card_id": "c-web-ide-04",
+        "title": "Fase 4: Pengujian E2E & Watchdog Monitoring",
+        "status": "IMPLEMENTED",
+        "severity": null,
+        "finding_ref": null,
+        "assignee": "HERMES",
+        "notes": "Watchdog script created and registered as cronjob 0838745c0904 (every 6h)",
+        "phase_ref": ""
+      },
+      {
+        "card_id": "c-web-ide-02",
+        "title": "Fase 2: Service Systemd 24/7 & Cgroup Memory Limit (<500MB)",
+        "status": "IMPLEMENTED",
+        "severity": null,
+        "finding_ref": null,
+        "assignee": "HERMES",
+        "notes": "code-tunnel.service active with MemoryHigh=380M, MemoryMax=450M, linger enabled",
+        "phase_ref": ""
+      }
+    ],
+    "coordination": [],
+    "created_at": "2026-10-16T15:10:40.700281+00:00",
+    "updated_at": "2026-12-12T00:21:40.147791+00:00"
+  }
+}

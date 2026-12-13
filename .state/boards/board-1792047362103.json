@@ -1,0 +1,66 @@
+{
+  "board": {
+    "board_id": "board-1792047362103",
+    "name": "project-mirofish-supabase-migration",
+    "type": "PROJECT",
+    "parent": "",
+    "phase_ref": "",
+    "owner_agent": "HERMES",
+    "status": "ACTIVE",
+    "cards": [
+      {
+        "card_id": "card-1792047369375",
+        "title": "Phase 5: Validasi Phase-Gate V1-V8, Testing Endpoint & Rollout PM2",
+        "status": "BACKLOG",
+        "severity": null,
+        "finding_ref": null,
+        "assignee": "HERMES",
+        "notes": "Uji fungsionalitas end-to-end, integritas data, dan reload process di PM2.",
+        "phase_ref": ""
+      },
+      {
+        "card_id": "card-1792047369300",
+        "title": "Phase 4: Integrasi Backend MiroFish (ORM, Connection Pool & Driver)",
+        "status": "BACKLOG",
+        "severity": null,
+        "finding_ref": null,
+        "assignee": "HERMES",
+        "notes": "Install psycopg binary, update db_session.py, config.py, models, dan ecosystem.config.js.",
+        "phase_ref": ""
+      },
+      {
+        "card_id": "card-1792047369231",
+        "title": "Phase 3: Migrasi Skema & ETL Data (SQLite + JSON File -> Supabase)",
+        "status": "BACKLOG",
+        "severity": null,
+        "finding_ref": null,
+        "assignee": "HERMES",
+        "notes": "Script migrasi data historis dari uploads/projects dan mirofish.db ke PostgreSQL Supabase.",
+        "phase_ref": ""
+      },
+      {
+        "card_id": "card-1792047369160",
+        "title": "Phase 2: Desain Skema Terpadu Supabase PostgreSQL & Extensions",
+        "status": "IN_PROGRESS",
+        "severity": null,
+        "finding_ref": null,
+        "assignee": "HERMES",
+        "notes": "DDL PostgreSQL, JSONB fields, foreign keys, indeks, dan pgvector.",
+        "phase_ref": ""
+      },
+      {
+        "card_id": "card-1792047369093",
+        "title": "Phase 1: Analisis Skema & Fragmentasi Data MiroFish",
+        "status": "IMPLEMENTED",
+        "severity": null,
+        "finding_ref": null,
+        "assignee": "HERMES",
+        "notes": "Analisis komprehensif SQLite, filesystem JSON storage, in-memory tasks, dan relasi selesai.",
+        "phase_ref": ""
+      }
+    ],
+    "coordination": [],
+    "created_at": "2026-10-15T06:56:02.103381+00:00",
+    "updated_at": "2026-12-12T00:21:39.926846+00:00"
+  }
+}

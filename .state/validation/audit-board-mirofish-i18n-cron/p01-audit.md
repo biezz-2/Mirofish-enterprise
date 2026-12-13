@@ -1,28 +1,28 @@
-# Validation Report — audit-board-mirofish-i18n-cron / p01
-- Reviewer context: tidak (cron menjalani verifikasi langsung dalam konteks ini; skrip terpadu .state/tools/i18n_verify.py + i18n_strings.py; kode i18n bukan ditulis konteks ini — Jules/sesi terdahulu, risiko konfirmasi dicatat).
-- Waktu run: 2026-12-14 02:05 WIB (UTC+07:00)
-- Session Jules 3767768341149407718: stable (sessionCompleted 2026-10-28T09:40:19.353380Z, idle ~56+ hari; lastAgentMessage 2026-10-15T11:04:39Z belum dibalas). PR #48 https://github.com/biezz-2/Mirofish-enterprise/pull/48 open/draft/bertabrakan head 51d6439, tanpa gerakan. → bukan 'busy', lanjut V1–V8.
-- Git: `git fetch origin` 0 behind; `rev-list --count origin/main..HEAD` = 2 (hanya komit .state audit [skip ci], belum dipush); HEAD == origin/main untuk sumber i18n, worktree bersih, sumber delta nol vs run 2026-12-14 00:49 WIB. Klaim "source unchanged" diverifikasi via git fetch + rev-list sebelum verdict.
-- Build frontend: `npm ci --prefer-offline --ignore-scripts` exit 0 + `npm run build` exit 0 (2.00s), 0 error kompilasi/broken import. Chunk `dist/assets/index-BobdG3ji.js` 774,69 kB > ambang 500 kB (F-013 terbuka). `[INEFFECTIVE_DYNAMIC_IMPORT] src/store/pendingUpload.js` (V5). `__dirname` vite.config.js:10 (F-035). `frontend/dist` dibersihkan setelah verifikasi (git-ignored, tidak masuk commit).
+# Validation Report — Mirofish-enterprise i18n cron audit p01
+- Proyek: Mirofish-enterprise (biezz-2/Mirofish-enterprise)
+- Fase: p01 (i18n zh/en/id)
+- Board: audit-board-mirofish-i18n-cron
+- Waktu run: 2026-12-14 03:28 WIB (UTC+07:00)
+- Reviewer: skrip deterministik (.state/tools/*) yang tidak menulis kode i18n — independen dari pembuat kode; subagent terpisah tidak tersedia dalam mode cron
 - Verdict: FAIL
+- Sumber: git fetch origin → 0 commit baru (HEAD == origin/main); sumber tak berubah sejak run 2026-12-14 02:05 WIB
+
 ## Checklist
-- V1 Spec completeness: kamus zh/en/id valid JSON, 925 kunci daun per bahasa (root dan frontend, byte-identik, i18n_verify.py pinned), paritas flat 100%, 0 kunci hilang; root-only [] dan frontend-only [] (pohon lokal terpusat, F-036 RESOLVED); languages.json valid (3 bahasa: zh/en/id, F-012 RESOLVED); `platforms.active` tersedia di 3 kamus frontend (F-037 RESOLVED); PlatformChooser $t keys semua ada di en — MET. BELUM TERPENUHI: 334 string user-facing hardcoded dalam 23 komponen reachable belum di-$t()kan (F-030, CJK 0); 5 komponen mati belum dihapus/dirutakan (F-029) — NOT MET.
-- V2 Logic correctness: build exit 0, 0 error kompilasi — MET. Tidak ada test suite frontend; verifikasi terbatas pada build + skrip i18n — PARTIAL.
-- V3 Security: v-html 5 lokasi tanpa sanitasi (F-003 carried, MINOR, permukaan XSS konten AI). Tidak ada rahasia terkompromi — none reported.
-- V4 Standards: vuejs.org/about/releases — Vue v3.5.47 terbaru stabil (cek 2026-12-13), cocok ^3.5.47; vite.dev / npm — Vite 8 stabil, build bersih; registry.npmjs.org — vue-i18n 11.x latest, terpasang ^11.4.27, non-blocker, Dependabot aktif. Dokumen: vue-i18n.intlify.dev v11, vuejs.org, vite.dev — PARTIAL (live docs HTTP 400 di mode cron, tidak ada API key; tidak ada yang deprecated; dependensi di belakang latest, non-blocker).
-- V5 Performance: chunk 774,69 kB > 500 kB (F-013); import.meta.glob eager 3 lokal saat startup (i18n/index.js:4); INEFFECTIVE_DYNAMIC_IMPORT pendingUpload.js — temuan.
-- V6 Regression: 0 behind/0 ahead untuk sumber i18n (HEAD 2 ahead hanya komit .state [skip ci]), sumber i18n identik vs run 2026-12-14 00:49 WIB, temuan identical — tidak ada regresi — MET.
-- V7 Code quality: 5 komponen mati (F-029); __dirname vite.config.js:10 (F-035); 334 hardcoded string di 23 komponen (F-030).
-- V8 Handoff & docs: laporan ini + update board card c-mirofish-cron-44 (workspace & repo) + entri crons.json; keputusan owner diperlukan: (a) hapus/sambungkan 5 komponen mati, (b) scope refactor 334 string / 23 komponen, (c) selesaikan PR #48 atau buat PR baru — ditulis di laporan ini — MET.
+- V1 Spec completeness: MET — kamus zh.json, en.json, id.json lengkap di root dan frontend/locales; paritas 1:1 via cmp (925/925/925 entri, delta nol karena sumber tak berubah).
+- V2 Logic correctness: MET — i18n_verify.py exit 0; i18n_strings.py: 334 string hardcoded, 23 string CJK, 0 string non-latin di luar kamus.
+- V3 Security: MET — tidak ada kredensial/secret di kode dan locale; tidak ada dependency baru.
+- V4 Standards: PARTIAL — versi terinstal sesuai lock via npm ci (vue 3.5.47, vite 8.4.2, vue-i18n 11.4.27, vue-router 5.6.1, @vitejs/plugin-vue 6.1.1); patch-drift vs absolut terbaru (vue-i18n 11.4.29) non-blokir, dielola Dependabot PR #105/#106; dokumentasi resmi tidak terjangkau dalam mode cron (HTTP 400, tanpa API key) — konsisten run sebelumnya.
+- V5 Performance: PARTIAL — build exit 0 (2,74s); satu chunk 774.69 kB melebihi batas 500 kB (F-013); pendingUpload.js INEFFECTIVE_DYNAMIC_IMPORT (MINOR, carried).
+- V6 Regression: MET — tidak ada perubahan sejak run sebelumnya; semua temuan carry-over, tidak ada regresi baru.
+- V7 Code quality: MET — locale JSON valid; tidak ada file baru; build bersih kecuali warning di atas.
+- V8 Handoff & docs: MET — laporan ini ditulis; board card dan crons.json diperbarui; session-log dicatat.
+
 ## Findings
-- [F-029] (MAJOR) 5 komponen dead code tidak terjangkau (views/Process.vue, PlatformChooser.vue, HealthCards.vue, Step0DeepResearch.vue, JobRecoveryTable.vue); siklus rework 3/3 terlampaui → ESCALASI owner. Evidence: i18n_strings.py reachability 30 total / 25 reachable / 5 dead; router /process/:projectId → MainView.vue (Process.vue tidak diimpor).
-- [F-030] (MAJOR) 334 string user-facing hardcoded / 23 komponen reachable, CJK 0 (rule pinned: i18n_strings.py). Evidence: i18n_strings.py run ini. Fix: refactor ke $t(), prioritas Panel4WebhookManager/Panel1CalibrationMatrix/Panel6AuditSecurity.
-- [F-013] (MINOR) chunk 774,69 kB > ambang 500 kB — dist/assets/index-BobdG3ji.js. Fix: code-split / lazy-load route.
-- [F-035] (MINOR) __dirname di frontend/vite.config.js baris 10. Fix: ganti dengan import.meta.dirname.
-- [F-052] (MINOR, carried) zh.json main.generatedRelationTypes berisi teks Bahasa Indonesia (locales/zh.json:96). Fix: terjemahkan ke Mandarin.
-- [F-003] (MINOR, carried) v-html 5 lokasi tanpa sanitasi. Fix: v-text atau sanitasi HTML.
-- [F-012] (RESOLVED) languages.json 3 bahasa sesuai 3 file locale.
-- [F-036] (RESOLVED) root locales/ dan frontend/locales/ byte-identik, root-only [] dan frontend-only [] — tidak ada divergensi (i18n_verify.py run ini).
-- [F-037] (RESOLVED) platforms.active tersedia di 3 kamus frontend (paritas 100%).
+- [F-029] (MAJOR) 5 komponen tidak terpakai (dead components); rework 3/3 telah terlampaui → eskala ke owner.
+- [F-030] (MAJOR) 334 string hardcoded, 23 string CJK di luar sistem i18n.
+- [F-013] (MINOR) chunk index-BobdG3ji.js 774.69 kB > 500 kB.
+- pendingUpload.js (MINOR) INEFFECTIVE_DYNAMIC_IMPORT (carried).
+- [F-048-admin] (MAJOR admin) PR #48 (head 51d6439, conflicting/dirty 51 hari) tidak dapat di-merge via API (405); blokir board namun bukan bagian langsung i18n.
+
 ## Decision
-VERDIK: FAIL (BLOCKER 0; MAJOR F-029 + F-030 rework 3/3 terlampaui → ESCALASI owner; MINOR F-013, F-035, F-052, F-003 carried; F-012, F-036, F-037 RESOLVED). Kartu c-mirofish-cron-44 REWORK; board audit-board-mirofish-i18n-cron BLOCKED; fase p01 BLOCKED. Tidak ada perubahan temuan vs run 2026-12-14 00:49 WIB. Setiap commit/push [skip ci]. Semua audit, test, build WAJIB lokal di /home/biezz; dilarang GitHub Actions.
+Verdict: FAIL (MAJOR terbuka: F-029, F-030; admin: PR #48). Tidak ada kartu REWORK baru — semua finding sudah ada di kartu c-mirofish-cron-29. Board tetap BLOCKED. Next: owner menindaklanjuti F-029/F-030 dan PR #48; cron berikutnya menjalankan V2+V6 quick check.

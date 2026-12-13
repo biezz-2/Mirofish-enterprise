@@ -1,0 +1,76 @@
+{
+  "board": {
+    "board_id": "board-1791996401991",
+    "name": "Mirofish Enterprise - Full UI Localization & Release v3.3.0",
+    "type": "PROJECT",
+    "parent": "",
+    "phase_ref": "",
+    "owner_agent": "HERMES",
+    "status": "ACTIVE",
+    "cards": [
+      {
+        "card_id": "card-1791996413973",
+        "title": "P2 - Sinkronisasi Paritas en.json & zh.json",
+        "status": "VALIDATED",
+        "severity": null,
+        "finding_ref": null,
+        "assignee": "HERMES",
+        "notes": "Sinkronisasi 54 key dashboard/platforms/step0 yang hilang di locales/en.json dan locales/zh.json.",
+        "phase_ref": ""
+      },
+      {
+        "card_id": "card-1791996414098",
+        "title": "P3 - Pembersihan Teks Hardcoded di Komponen Vue",
+        "status": "VALIDATED",
+        "severity": null,
+        "finding_ref": null,
+        "assignee": "HERMES",
+        "notes": "Membersihkan teks hardcoded di HealthCards.vue, JobRecoveryTable.vue, GraphPanel.vue, Step1-5.",
+        "phase_ref": ""
+      },
+      {
+        "card_id": "card-1791996414273",
+        "title": "P5 - Validasi Build & Phase Gate",
+        "status": "VALIDATED",
+        "severity": null,
+        "finding_ref": null,
+        "assignee": "HERMES",
+        "notes": "Validasi build frontend npm run build dan verifikasi konsistensi tanpa error translasi.",
+        "phase_ref": ""
+      },
+      {
+        "card_id": "card-1791996414192",
+        "title": "P4 - Konfigurasi Fallback i18n",
+        "status": "VALIDATED",
+        "severity": null,
+        "finding_ref": null,
+        "assignee": "HERMES",
+        "notes": "Konfigurasi fallbackLocale ke en atau dynamic fallback di frontend/src/i18n/index.js.",
+        "phase_ref": ""
+      },
+      {
+        "card_id": "card-1791996414342",
+        "title": "P6 - Changelog, Tag, Git Push & GitHub Release",
+        "status": "VALIDATED",
+        "severity": null,
+        "finding_ref": null,
+        "assignee": "HERMES",
+        "notes": "Update CHANGELOG.md, commit git, buat tag v3.3.0-enterprise, push ke GitHub repo, dan terbitkan GitHub Release.",
+        "phase_ref": ""
+      },
+      {
+        "card_id": "card-1791996413860",
+        "title": "P1 - Translasi Penuh locales/id.json",
+        "status": "VALIDATED",
+        "severity": null,
+        "finding_ref": null,
+        "assignee": "HERMES",
+        "notes": "Menerjemahkan 597 string bahasa Inggris yang belum diterjemahkan di locales/id.json ke Bahasa Indonesia profesional baku.",
+        "phase_ref": ""
+      }
+    ],
+    "coordination": [],
+    "created_at": "2026-10-14T16:46:41.991702+00:00",
+    "updated_at": "2026-12-12T00:21:40.279665+00:00"
+  }
+}

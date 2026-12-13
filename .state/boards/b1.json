@@ -1,0 +1,26 @@
+{
+  "board": {
+    "board_id": "b1",
+    "name": "B1",
+    "type": "PROJECT",
+    "parent": "",
+    "phase_ref": "",
+    "owner_agent": "HERMES",
+    "status": "ACTIVE",
+    "cards": [
+      {
+        "card_id": "c-b1-1794676357620",
+        "title": "card B",
+        "status": "IN_PROGRESS",
+        "severity": null,
+        "finding_ref": null,
+        "assignee": "HERMES",
+        "notes": "",
+        "phase_ref": ""
+      }
+    ],
+    "coordination": [],
+    "created_at": "2026-11-14T21:27:01.930451+00:00",
+    "updated_at": "2026-12-12T00:21:40.033923+00:00"
+  }
+}
