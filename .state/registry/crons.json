@@ -3,32 +3,6 @@
     {
       "job": "audit:mirofish-i18n",
       "trigger": "cron manual run",
-      "schedule": "2026-12-03 09:48 WIB (UTC+07:00)",
-      "verdict": "FAIL",
-      "findings": [
-        "F-013 MINOR: import.meta.glob eager → chunk 632.29 kB",
-        "F-003 MINOR: v-html usage terbuka sejak run sebelumnya",
-        "F-029 MAJOR: 5 komponen dead code cycle 3/3 terlampaui",
-        "F-035 MINOR: __dirname di vite.config.js",
-        "F-030 MINOR: 221 string user-facing hardcoded (turun dari 343)",
-        "F-012 MINOR: languages.json 8 lang tapi hanya 3 file locale"
-      ],
-      "report_path": ".state/validation/audit-board-mirofish-i18n-cron/p01-audit.md",
-      "run_time": "2026-12-06 18:58 WIB (UTC+07:00)",
-      "jules_status": "stable",
-      "jules_last_activity": "2026-10-28T09:40:19.353380Z",
-      "commit_behind_ahead": "0 behind, 0 ahead",
-      "key_parity_root": "100% (20/20/20)",
-      "key_parity_frontend": "100% (20/20/20)",
-      "hardcoded_total": 221,
-      "hardcoded_cjk": 0,
-      "build_exit_code": 0,
-      "dist_size_kb": 632.29,
-      "delta": "nol vs run sebelumnya"
-    },
-    {
-      "job": "audit:mirofish-i18n",
-      "trigger": "cron manual run",
       "schedule": "2026-12-03 23:14 WIB (UTC+07:00)",
       "verdict": "FAIL",
       "findings": [
@@ -47,29 +21,6 @@
       "build_exit_code": 0,
       "dist_size_kb": 632.29,
       "delta": "nol vs run 22:37"
-    },
-    {
-      "job": "audit:phase-gate-mirofish-i18n",
-      "trigger": "cron manual run",
-      "schedule": "once",
-      "latest_run": "2026-12-03T21:22:43.541251+00:00",
-      "status": "completed",
-      "verdict": "FAIL",
-      "findings": [
-        "F-029",
-        "F-030",
-        "F-031",
-        "F-012",
-        "F-013",
-        "F-034",
-        "F-039",
-        "F-040",
-        "F-041",
-        "F-042",
-        "F-043"
-      ],
-      "details": "Phase-gate validation V1-V8 for Mirofish Enterprise i18n; verdict FAIL due to 2 findings escalated from 3/3 rework cycles (F-029 dead code, F-030 343 hardcoded strings) plus 8 minor findings. Key parity achieved 908/908/908 but hardcoded UI strings and dead code remain.",
-      "report_path": ".state/validation/audit-board-mirofish-i18n-cron/p01/p01-audit.md"
     },
     {
       "job": "audit:mirofish-i18n",
@@ -245,6 +196,32 @@
       "build_exit_code": 0,
       "dist_size_kb": 632.29,
       "delta": "nol pada source; PR mergeable CONFLICTING"
+    },
+    {
+      "job": "audit:mirofish-i18n",
+      "trigger": "cron manual run",
+      "schedule": "2026-12-03 09:48 WIB (UTC+07:00)",
+      "verdict": "FAIL",
+      "findings": [
+        "F-013 MINOR: import.meta.glob eager → chunk 632.29 kB",
+        "F-003 MINOR: v-html usage terbuka sejak run sebelumnya",
+        "F-029 MAJOR: 5 komponen dead code cycle 3/3 terlampaui",
+        "F-035 MINOR: __dirname di vite.config.js",
+        "F-030 MINOR: 221 string user-facing hardcoded (turun dari 343)",
+        "F-012 MINOR: languages.json 8 lang tapi hanya 3 file locale"
+      ],
+      "report_path": ".state/validation/audit-board-mirofish-i18n-cron/p01-audit.md",
+      "run_time": "2026-12-06 18:58 WIB (UTC+07:00)",
+      "jules_status": "stable",
+      "jules_last_activity": "2026-10-28T09:40:19.353380Z",
+      "commit_behind_ahead": "0 behind, 0 ahead",
+      "key_parity_root": "100% (20/20/20)",
+      "key_parity_frontend": "100% (20/20/20)",
+      "hardcoded_total": 221,
+      "hardcoded_cjk": 0,
+      "build_exit_code": 0,
+      "dist_size_kb": 632.29,
+      "delta": "nol vs run sebelumnya"
     },
     {
       "job": "audit:mirofish-i18n",
@@ -426,19 +403,6 @@
       "build_exit_code": 0,
       "dist_size_kb": 773.28,
       "delta": "nol pada source vs run 06:59 WIB hari ini"
-    },
-    {
-      "cron_id": "cron-audit-mirofish-i18n-cron-27",
-      "name": "audit:project-daily",
-      "trigger": "scheduled 08:21 WIB",
-      "schedule": "every ~16 mnt (timer)",
-      "last_run": "2026-12-10T08:21:00+07:00",
-      "status": "COMPLETED",
-      "findings": "Jules stable idle ~41d (sessionCompleted 2026-10-28T09:40:19Z); PR #48 OPEN draft head 51d6439 CONFLICTING; kamus parity 925x3 penuh 0 missing/empty; hardcoded 334/23 CJK 0, dead 5; 21 atribut hardcoded verifikasi langsung; F-029+F-030 MAJOR open; F-013 (chunk 773.28 kB > 500 kB), F-035 (__dirname), F-052 MINOR; build npm ci + npm run build exit 0, chunk 773.28 kB, dist dihapus; v-html F-003 carried; verdict FAIL, BLOCKER 0",
-      "board_ref": "audit-board-mirofish-i18n-cron",
-      "card_ref": "c-mirofish-cron-02",
-      "result": "FAIL",
-      "delta": "nol pada source vs run 06:59 + 07:44 WIB"
     },
     {
       "job": "audit:mirofish-i18n",
@@ -860,6 +824,19 @@
       "delta": "nol pada source vs run 22:18 WIB"
     },
     {
+      "cron_id": "cron-audit-mirofish-i18n-cron-27",
+      "name": "audit:project-daily",
+      "trigger": "scheduled 08:21 WIB",
+      "schedule": "every ~16 mnt (timer)",
+      "last_run": "2026-12-10T08:21:00+07:00",
+      "status": "COMPLETED",
+      "findings": "Jules stable idle ~41d (sessionCompleted 2026-10-28T09:40:19Z); PR #48 OPEN draft head 51d6439 CONFLICTING; kamus parity 925x3 penuh 0 missing/empty; hardcoded 334/23 CJK 0, dead 5; 21 atribut hardcoded verifikasi langsung; F-029+F-030 MAJOR open; F-013 (chunk 773.28 kB > 500 kB), F-035 (__dirname), F-052 MINOR; build npm ci + npm run build exit 0, chunk 773.28 kB, dist dihapus; v-html F-003 carried; verdict FAIL, BLOCKER 0",
+      "board_ref": "audit-board-mirofish-i18n-cron",
+      "card_ref": "c-mirofish-cron-02",
+      "result": "FAIL",
+      "delta": "nol pada source vs run 06:59 + 07:44 WIB"
+    },
+    {
       "job": "audit:mirofish-i18n",
       "trigger": "cron manual run (phase-gate-orchestrator skill)",
       "schedule": "2026-12-11 09:14 WIB (UTC+07:00)",
@@ -1146,25 +1123,6 @@
       "delta": "nol pada source vs run 21:33 WIB (HEAD 841b0ed == origin/main, git fetch 0 behind/0 ahead, worktree bersih)"
     },
     {
-      "job_id": "cron-audit-board-mirofish-i18n-cron-20261212-0317",
-      "name": "audit-board-mirofish-i18n-cron",
-      "trigger": "cron recheck manual",
-      "schedule": "setiap jalan cron (tidak membuat cron baru)",
-      "status": "COMPLETED",
-      "run_at": "2026-12-12T03:17:00+07:00",
-      "jules_session": "3767768341149407718",
-      "jules_state": "completed",
-      "commit_behind_ahead": "0 behind, 0 ahead",
-      "key_parity_root": "925/925/925",
-      "key_parity_frontend": "925/925/925",
-      "hardcoded_total": 334,
-      "hardcoded_cjk": 0,
-      "build_exit_code": 0,
-      "build_note": "npm run build exit 0 (1.73s), chunk index-BobdG3ji.js 774.69 kB > 500 kB (F-013); cleanup dist diblokir mode cron",
-      "dist_size_kb": 774.69,
-      "delta": "nol pada source vs run 21:33 WIB (HEAD afff8ce4 == origin/main, git fetch 0 behind/0 ahead, worktree bersih)"
-    },
-    {
       "job": "audit:mirofish-i18n-cron",
       "trigger": "scheduled cron (phase-gate-orchestrator skill)",
       "schedule": "2026-12-12 06:27 WIB (UTC+07:00)",
@@ -1240,24 +1198,6 @@
       "name": "Audit i18n Mirofish Enterprise p01",
       "trigger": "cron",
       "schedule": "manual/cron",
-      "last_run": "2026-12-12T15:10:00+07:00",
-      "last_status": "FAIL",
-      "verdict": "FAIL",
-      "summary": "Jules stable; repo sinkron origin/main; kamus 925/925/925 paritas 100%; hardcoded 334/23 CJK 0; dead 5/30; build exit 0 chunk 774.69 kB; F-029/F-030 MAJOR, rework 3/3; eskulasi owner",
-      "findings": [
-        "F-029 (MAJOR)",
-        "F-030 (MAJOR)",
-        "F-013 (MINOR)",
-        "F-035 (MINOR)",
-        "F-052 (MINOR)",
-        "F-003 (MINOR carried)"
-      ]
-    },
-    {
-      "job_id": "audit:mirofish-i18n-cron-p01",
-      "name": "Audit i18n Mirofish Enterprise p01",
-      "trigger": "cron",
-      "schedule": "manual/cron",
       "last_run": "2026-12-12T17:40:00+07:00",
       "last_status": "FAIL",
       "verdict": "FAIL",
@@ -1314,6 +1254,24 @@
       "dist_cleaned": true
     },
     {
+      "job_id": "audit:mirofish-i18n-cron-p01",
+      "name": "Audit i18n Mirofish Enterprise p01",
+      "trigger": "cron",
+      "schedule": "manual/cron",
+      "last_run": "2026-12-12T15:10:00+07:00",
+      "last_status": "FAIL",
+      "verdict": "FAIL",
+      "summary": "Jules stable; repo sinkron origin/main; kamus 925/925/925 paritas 100%; hardcoded 334/23 CJK 0; dead 5/30; build exit 0 chunk 774.69 kB; F-029/F-030 MAJOR, rework 3/3; eskulasi owner",
+      "findings": [
+        "F-029 (MAJOR)",
+        "F-030 (MAJOR)",
+        "F-013 (MINOR)",
+        "F-035 (MINOR)",
+        "F-052 (MINOR)",
+        "F-003 (MINOR carried)"
+      ]
+    },
+    {
       "job": "audit:mirofish-i18n-cron",
       "trigger": "scheduled cron (phase-gate-orchestrator skill)",
       "schedule": "2026-12-13 08:35 WIB (UTC+07:00)",
@@ -1359,32 +1317,6 @@
         "F-030 MAJOR: 334 string user-facing hardcoded / 23 komponen (cycle 3/3 terlampaui)",
         "F-052 MINOR: zh.json main.generatedRelationTypes berisi nilai bahasa Indonesia"
       ]
-    },
-    {
-      "job": "audit:mirofish-i18n",
-      "trigger": "cron manual run",
-      "schedule": "2026-12-13 17:41 WIB (UTC+07:00)",
-      "verdict": "FAIL",
-      "findings": [
-        "F-029 MAJOR: 5 komponen dead code, rework cycle 3/3 terlampaui -> eskulasi owner",
-        "F-030 MAJOR: 334 string hardcoded / 23 komponen reachable, CJK 0, rule pinned i18n_strings.py",
-        "F-013 MINOR: chunk 774.69 kB > ambang 500 kB",
-        "F-035 MINOR: __dirname vite.config.js:10-11",
-        "F-052 MINOR: zh.json main.generatedRelationTypes Bahasa Indonesia",
-        "F-003 MINOR carried: v-html x5 tanpa sanitasi"
-      ],
-      "report_path": ".state/validation/audit-board-mirofish-i18n-cron/p01-audit.md",
-      "run_time": "2026-12-13 17:41 WIB (UTC+07:00)",
-      "jules_status": "stable",
-      "jules_last_activity": "2026-10-28T09:40:19.353380Z",
-      "commit_behind_ahead": "1 behind (e1762d4 16:24 WIB), 3 ahead (commit audit cron [skip ci]); sumber i18n delta nol",
-      "key_parity_root": "100% (925/925/925)",
-      "key_parity_frontend": "100% (925/925/925)",
-      "hardcoded_total": 334,
-      "hardcoded_cjk": 0,
-      "build_exit_code": 0,
-      "dist_size_kb": 774.69,
-      "delta": "nol vs run 16:55 WIB (sumber i18n identik HEAD vs origin/main)"
     },
     {
       "job": "audit:mirofish-i18n",
@@ -1494,6 +1426,87 @@
       "delta": "nol vs run 2026-12-14 00:03 WIB (sumber i18n identik HEAD vs origin/main, git fetch 0/0, worktree bersih)"
     },
     {
+      "job_id": "cron-mirofish-i18n-p01-20261214-0750",
+      "job_name": "audit:m_i18n-cron p01",
+      "trigger": "cron",
+      "schedule": "2026-12-14 07:50 WIB (run tunggal)",
+      "run_time": "2026-12-14 07:50 WIB (UTC+07:00)",
+      "verdict": "FAIL",
+      "findings": [
+        "F-029 MAJOR: 5 komponen dead code, cycle 3/3 terlampaui, escalasi owner",
+        "F-030 MAJOR: 334 string user-facing hardcoded / 23 komponen reachable, CJK 0 (pinned rule i18n_strings.py)",
+        "F-013 MINOR: chunk 774.69 kB > 500 kB, import.meta.glob eager 3 locale",
+        "F-035 MINOR: __dirname di vite.config.js:10",
+        "F-052 MINOR: zh.json main.generatedRelationTypes nilai Indonesia",
+        "F-003 MINOR carried: v-html 5 lokasi tanpa sanitasi",
+        "F-048-admin MAJOR: PR #48 head 51d6439 CONFLICTING/DIRTY, tidak bisa merge via API (405)"
+      ],
+      "report_path": ".state/validation/audit-board-mirofish-i18n-cron/p01-audit.md",
+      "jules_status": "stable",
+      "jules_last_activity": "2026-10-28T09:40:19.353380Z",
+      "commit_behind_ahead": "0 behind, 6 ahead (hanya komit .state audit [skip ci], belum dipush); sumber i18n delta nol vs origin/main",
+      "key_parity_root": "925/925/925",
+      "key_parity_frontend": "925/925/925",
+      "hardcoded_total": 334,
+      "hardcoded_cjk": 0,
+      "build_exit_code": 0,
+      "dist_size_kb": 774.69,
+      "delta": "nol vs run 2026-12-14 07:12 WIB"
+    },
+    {
+      "job": "audit:mirofish-i18n",
+      "trigger": "cron manual run",
+      "schedule": "2026-12-14 09:00 WIB (UTC+07:00)",
+      "verdict": "FAIL",
+      "findings": [
+        "F-029 MAJOR: 5 komponen dead, rework 3/3 terlampaui → ESCALASI owner",
+        "F-030 MAJOR: 334 string user-facing hardcoded dalam 23 komponen reachable, CJK 0",
+        "F-013 MINOR: chunk 774.69 kB > 500 kB",
+        "F-035 MINOR: __dirname di vite.config.js:10-11",
+        "F-052 MINOR: zh.json main.generatedRelationTypes nilai Indonesia",
+        "F-003 MINOR carried: v-html 5 lokasi tanpa sanitasi"
+      ],
+      "report_path": ".state/validation/audit-board-mirofish-i18n-cron/p01-audit.md",
+      "run_time": "2026-12-14 09:00 WIB (UTC+07:00)",
+      "jules_status": "stable",
+      "jules_last_activity": "2026-10-28T09:40:19.353380Z",
+      "commit_behind_ahead": "0 behind, 7 ahead (hanya komit .state audit [skip ci], belum dipush); sumber i18n delta nol vs run 07:50 WIB",
+      "key_parity_root": "929/929/929 (set kunci identik, 100%)",
+      "key_parity_frontend": "929/929/929 (set kunci identik, 100%)",
+      "hardcoded_total": 334,
+      "hardcoded_cjk": 0,
+      "build_exit_code": 0,
+      "dist_size_kb": 774.69,
+      "delta": "nol vs run 2026-12-14 07:50 WIB"
+    },
+    {
+      "job": "audit:mirofish-i18n",
+      "trigger": "cron manual run",
+      "schedule": "2026-12-14 19:24 WIB (run tunggal)",
+      "verdict": "FAIL",
+      "findings": [
+        "F-029 MAJOR: 5 komponen dead code, cycle 3/3 terlampaui, escalasi owner",
+        "F-030 MAJOR: 334 string user-facing hardcoded / 23 komponen reachable, CJK 0 (pinned rule i18n_strings.py)",
+        "F-013 MINOR: chunk 774.69 kB > 500 kB, import.meta.glob eager 3 locale",
+        "F-035 MINOR: __dirname di vite.config.js:10",
+        "F-052 MINOR: zh.json main.generatedRelationTypes nilai Indonesia",
+        "F-003 MINOR carried: v-html 5 lokasi tanpa sanitasi",
+        "F-048-admin MAJOR: PR #48 head 51d6439 CONFLICTING/DIRTY, tidak bisa merge via API (405)"
+      ],
+      "report_path": ".state/validation/audit-board-mirofish-i18n-cron/p01-audit.md",
+      "run_time": "2026-12-14 19:24 WIB (UTC+07:00)",
+      "jules_status": "stable",
+      "jules_last_activity": "2026-10-28T09:40:19.353380Z",
+      "commit_behind_ahead": "4 behind, 13 ahead (13 ahead hanya komit .state audit [skip ci], belum dipush); sumber i18n delta nol vs origin/main",
+      "key_parity_root": "925/925/925",
+      "key_parity_frontend": "925/925/925",
+      "hardcoded_total": 334,
+      "hardcoded_cjk": 0,
+      "build_exit_code": 0,
+      "dist_size_kb": 774.69,
+      "delta": "nol vs run 2026-12-14 17:21 WIB"
+    },
+    {
       "job_id": "cron-mirofish-i18n-p01-20261214-0328",
       "job_name": "audit:m_i18n-cron p01",
       "trigger": "cron",
@@ -1539,60 +1552,77 @@
       "delta": "nol vs run 2026-12-14 06:03 WIB"
     },
     {
-      "job_id": "cron-mirofish-i18n-p01-20261214-0750",
+      "job_id": "cron-mirofish-i18n-p01-20261214-1128",
       "job_name": "audit:m_i18n-cron p01",
       "trigger": "cron",
-      "schedule": "2026-12-14 07:50 WIB (run tunggal)",
-      "run_time": "2026-12-14 07:50 WIB (UTC+07:00)",
+      "schedule": "2026-12-14 11:28 WIB (run tunggal)",
+      "last_run": "2026-12-14T11:28:00+07:00",
+      "next_run": null,
+      "status": "completed",
       "verdict": "FAIL",
-      "findings": [
-        "F-029 MAJOR: 5 komponen dead code, cycle 3/3 terlampaui, escalasi owner",
-        "F-030 MAJOR: 334 string user-facing hardcoded / 23 komponen reachable, CJK 0 (pinned rule i18n_strings.py)",
-        "F-013 MINOR: chunk 774.69 kB > 500 kB, import.meta.glob eager 3 locale",
-        "F-035 MINOR: __dirname di vite.config.js:10",
-        "F-052 MINOR: zh.json main.generatedRelationTypes nilai Indonesia",
-        "F-003 MINOR carried: v-html 5 lokasi tanpa sanitasi",
-        "F-048-admin MAJOR: PR #48 head 51d6439 CONFLICTING/DIRTY, tidak bisa merge via API (405)"
-      ],
-      "report_path": ".state/validation/audit-board-mirofish-i18n-cron/p01-audit.md",
-      "jules_status": "stable",
-      "jules_last_activity": "2026-10-28T09:40:19.353380Z",
-      "commit_behind_ahead": "0 behind, 6 ahead (hanya komit .state audit [skip ci], belum dipush); sumber i18n delta nol vs origin/main",
-      "key_parity_root": "925/925/925",
-      "key_parity_frontend": "925/925/925",
-      "hardcoded_total": 334,
-      "hardcoded_cjk": 0,
-      "build_exit_code": 0,
-      "dist_size_kb": 774.69,
-      "delta": "nol vs run 2026-12-14 07:12 WIB"
+      "board_ref": "audit-board-mirofish-i18n-cron",
+      "card_ref": "c-mirofish-cron-31",
+      "report_ref": "/home/biezz/Mirofish-enterprise/.state/validation/audit-board-mirofish-i18n-cron/p01-audit.md",
+      "notes": "Jules stable (bukan busy); sumber i18n delta nol vs run 09:37 WIB (git status bersih, rev-list HEAD..origin/main = 0, HEAD:locales == origin/main:locales); kamus 925/925/925 paritas 100%, root == frontend byte-identik; hardcoded 334/23 (F-030 MAJOR), dead 5 (F-029 MAJOR), rework 3/3 escalasi owner; build carry-over exit 0 chunk 774.69 kB > 500 kB (F-013); __dirname vite.config.js:10 (F-035); zh.json main.generatedRelationTypes nilai Indonesia (F-052 MINOR); v-html 5 lokasi (F-003 carried); PR #48 CONFLICTING/DIRTY tidak bisa merge via API (405). VERDIK FAIL. Board audit-board-mirofish-i18n-cron BLOCKED, kartu c-mirofish-cron-31 REWORK. Semua lokal, [skip ci], dist dibersihkan.",
+      "delta": "nol vs run 2026-12-14 09:00 WIB"
     },
     {
-      "job": "audit:mirofish-i18n",
+      "job_id": "cron-mirofish-i18n-p01-20261214-2130",
+      "job_name": "audit:m_i18n-cron p01",
+      "trigger": "cron",
+      "schedule": "2026-12-14 21:30 WIB (run tunggal)",
+      "last_run": "2026-12-14T21:30:00+07:00",
+      "next_run": null,
+      "status": "completed",
+      "verdict": "FAIL",
+      "board_ref": "audit-board-mirofish-i18n-cron",
+      "card_ref": "c-mirofish-cron-56",
+      "report_ref": "/home/biezz/Mirofish-enterprise/.state/validation/audit-board-mirofish-i18n-cron/p01-audit.md",
+      "notes": "Jules stable (bukan busy); sumber i18n delta nol vs run 20:48 WIB (git rev-parse HEAD:locales == origin/main:locales, worktree bersih); kamus 925/925/925 parity 100%, root == frontend byte-identik; hardcoded 334/23 (F-030 MAJOR), dead 5 (F-029 MAJOR), rework 3/3 escalasi owner; build exit 0 chunk 774.69 kB > 500 kB (F-013); __dirname vite.config.js:10 (F-035); zh.json main.generatedRelationTypes nilai Indonesia (F-052 MINOR); v-html 5 lokasi (F-003 carried); PR #48 CONFLICTING/DIRTY tidak bisa merge via API (405). VERDIK FAIL. Board BLOCKED, kartu c-mirofish-cron-56 REWORK. Semua lokal, [skip ci], dist dibersihkan.",
+      "delta": "nol vs run 2026-12-14 20:48 WIB"
+    },
+    {
+      "job": "audit:phase-gate-mirofish-i18n",
       "trigger": "cron manual run",
-      "schedule": "2026-12-14 19:24 WIB (run tunggal)",
+      "schedule": "once",
+      "latest_run": "2026-12-03T21:22:43.541251+00:00",
+      "status": "completed",
       "verdict": "FAIL",
       "findings": [
-        "F-029 MAJOR: 5 komponen dead code, cycle 3/3 terlampaui, escalasi owner",
-        "F-030 MAJOR: 334 string user-facing hardcoded / 23 komponen reachable, CJK 0 (pinned rule i18n_strings.py)",
-        "F-013 MINOR: chunk 774.69 kB > 500 kB, import.meta.glob eager 3 locale",
-        "F-035 MINOR: __dirname di vite.config.js:10",
-        "F-052 MINOR: zh.json main.generatedRelationTypes nilai Indonesia",
-        "F-003 MINOR carried: v-html 5 lokasi tanpa sanitasi",
-        "F-048-admin MAJOR: PR #48 head 51d6439 CONFLICTING/DIRTY, tidak bisa merge via API (405)"
+        "F-029",
+        "F-030",
+        "F-031",
+        "F-012",
+        "F-013",
+        "F-034",
+        "F-039",
+        "F-040",
+        "F-041",
+        "F-042",
+        "F-043"
       ],
-      "report_path": ".state/validation/audit-board-mirofish-i18n-cron/p01-audit.md",
-      "run_time": "2026-12-14 19:24 WIB (UTC+07:00)",
-      "jules_status": "stable",
-      "jules_last_activity": "2026-10-28T09:40:19.353380Z",
-      "commit_behind_ahead": "4 behind, 13 ahead (13 ahead hanya komit .state audit [skip ci], belum dipush); sumber i18n delta nol vs origin/main",
+      "details": "Phase-gate validation V1-V8 for Mirofish Enterprise i18n; verdict FAIL due to 2 findings escalated from 3/3 rework cycles (F-029 dead code, F-030 343 hardcoded strings) plus 8 minor findings. Key parity achieved 908/908/908 but hardcoded UI strings and dead code remain.",
+      "report_path": ".state/validation/audit-board-mirofish-i18n-cron/p01/p01-audit.md"
+    },
+    {
+      "job_id": "cron-audit-board-mirofish-i18n-cron-20261212-0317",
+      "name": "audit-board-mirofish-i18n-cron",
+      "trigger": "cron recheck manual",
+      "schedule": "setiap jalan cron (tidak membuat cron baru)",
+      "status": "COMPLETED",
+      "run_at": "2026-12-12T03:17:00+07:00",
+      "jules_session": "3767768341149407718",
+      "jules_state": "completed",
+      "commit_behind_ahead": "0 behind, 0 ahead",
       "key_parity_root": "925/925/925",
       "key_parity_frontend": "925/925/925",
       "hardcoded_total": 334,
       "hardcoded_cjk": 0,
       "build_exit_code": 0,
+      "build_note": "npm run build exit 0 (1.73s), chunk index-BobdG3ji.js 774.69 kB > 500 kB (F-013); cleanup dist diblokir mode cron",
       "dist_size_kb": 774.69,
-      "delta": "nol vs run 2026-12-14 17:21 WIB"
+      "delta": "nol pada source vs run 21:33 WIB (HEAD afff8ce4 == origin/main, git fetch 0 behind/0 ahead, worktree bersih)"
     }
   ],
-  "updated_at": "2026-12-14T19:24:00+07:00"
+  "updated_at": "2026-12-14T21:30:00+07:00"
 }
