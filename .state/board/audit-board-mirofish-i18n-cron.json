@@ -549,22 +549,35 @@
         "assignee": "owner",
         "phase_ref": "p01",
         "notes": "Run 2026-12-15 09:19 WIB (cron, phase-gate-orchestrator): Jules sesi 3767768341149407718 stable (sessionCompleted 2026-10-28T09:40:19.353380Z, idle ~48 hari; lastAgentMessage 2026-10-15T11:04:39Z belum dibalas; PR #48 OPEN draft head 51d6439 CONFLICTING/DIRTY, tidak gerakan) → bukan busy, V1–V8 diulang. Repo: git status bersih selain .state; main...origin/main [ahead 20, behind 4] Dependabot non-i18n; 20 komit lokal .state audit [skip ci] belum dipush (kredensial push tidak tersedia); rev-parse HEAD:locales == origin/main:locales → sumber i18n DELTA NOL vs run 08:13 WIB, worktree bersih selain .state. Kamus zh/en/id 925 kunci daun per bahasa, paritas 100%, valid JSON, root == frontend byte-identik → F-012 F-036 F-037 RESOLVED. i18n_strings.py baseline 334 string user-facing / 23 komponen reachable, CJK 0 → F-030 MAJOR terbuka, identik vs run 08:13 WIB tidak ada regresi. Dead 5/30: grep referensi di frontend/src = 0 hasil (0 impor) → F-029 MAJOR terbuka, rework 3/3 terlampaui → ESCALASI owner. Build: npm ci --prefer-offline --ignore-scripts exit 0 + npm run build exit 0 (3,03s), 0 error kompilasi, chunk dist/assets/index-BobdG3ji.js 774.691 kB > 500 kB → F-013; __dirname vite.config.js:10 → F-035; INEFFECTIVE_DYNAMIC_IMPORT src/store/pendingUpload.js V5; v-html 5 lokasi → F-003 carried; zh.json generatedRelationTypes nilai Indonesia → F-052. frontend/dist dibiarkan git-ignored (rm -rf diblokir mode cron), tidak memutus repo. V4 PARTIAL registry 2026-12-15: vue-i18n 11.5.0 vs lock 11.4.27, vue-router 5.7.1 vs 5.6.1, vite 8.4.3 vs 8.4.2, vue 3.5.47 =, @vitejs/plugin-vue 6.1.1 =; web search backend tidak tersedia (HTTP 400/keyless), dokumen resmi tidak dire-fetch run ini. V5 INEFFECTIVE_DYNAMIC_IMPORT. V6 MET tidak ada regresi. VERDIK: FAIL (tidak berubah vs run 08:13 WIB). Kartu REWORK c-mirofish-cron-71, board BLOCKED, fase p01 BLOCKED. Aksi owner: (a) hapus/sambungkan 5 komponen dead, (b) scope refactor 334 string / 23 komponen, (c) selesaikan PR #48 atau buat PR baru, (d) balas lastAgentMessage Jules 2026-10-15. Semua audit/test/build WAJIB lokal /home/biezz, dilarang GitHub Actions, setiap commit [skip ci]."
-      }
-,
+      },
       {
         "card_id": "c-mirofish-cron-72",
-        "title": "Audit cron i18n p01 run 2026-12-15 09:57 WIB — verdict FAIL (tidak ada perubahan)",
+        "title": "Audit cron i18n p01 run 2026-12-15 11:57 WIB — verdict FAIL (tidak ada perubahan)",
         "status": "REWORK",
         "severity": "MAJOR",
         "finding_ref": "F-029 (MAJOR), F-030 (MAJOR); F-013 (MINOR), F-035 (MINOR), F-052 (MINOR); F-003 (MINOR carried); F-036 RESOLVED, F-037 RESOLVED",
         "assignee": "owner",
         "phase_ref": "p01",
-        "notes": "Run 2026-12-15 09:57 WIB (cron, phase-gate-orchestrator): Jules sesi 3767768341149407718 stable (sessionCompleted 2026-10-28T09:40:19.353380Z, idle ~48 hari; lastAgentMessage 2026-10-15T11:04:39Z belum dibalas; PR #48 OPEN draft head 51d6439 CONFLICTING/DIRTY, tidak gerakan) bukan busy, V1-V8 diulang. Repo: git status bersih selain .state; git fetch origin HEAD 4 commit di belakang origin/main Dependabot non-i18n, ahead 20 (18 komit lokal .state audit [skip ci] belum dipush, kredensial push tidak tersedia); rev-parse HEAD:locales == origin/main:locales sumber i18n DELTA NOL vs run 06:47 WIB, worktree bersih selain .state. Kamus zh/en/id 925 kunci daun per bahasa, paritas 100%, valid JSON, root == frontend byte-identik F-012 F-036 F-037 RESOLVED. i18n_strings.py baseline terpinned 334 string user-facing / 23 komponen reachable, CJK 0 F-030 MAJOR terbuka identik vs run 06:47 WIB tidak ada regresi. Dead 5/30: Process.vue, PlatformChooser.vue, HealthCards.vue, Step0DeepResearch.vue, JobRecoveryTable.vue; grep referensi di frontend/src = 0 hasil, 0 impor F-029 MAJOR terbuka rework 3/3 terlampaui ESCALASI owner. Build npm ci --prefer-offline --ignore-scripts exit 0 npm run build exit 0 3,03s 0 error kompilasi chunk dist/assets/index-BobdG3ji.js 774,69 kB > 500 kB F-013 __dirname vite.config.js:10 F-035 INEFFECTIVE_DYNAMIC_IMPORT src/store/pendingUpload.js V5 v-html 5 lokasi F-003 carried zh.json generatedRelationTypes nilai Indonesia F-052. frontend/dist dibuang setelah verifikasi git-ignored tidak memutus repo rm diblokir mode cron. V4 PARTIAL registry carry-forward 2026-12-15 vue-i18n 11.5.0 vs 11.4.27, vue-router 5.7.1 vs 5.6.1, vite 8.4.3 vs 8.4.2, vue 3.5.47 =, @vitejs/plugin-vue 6.1.1 =, dokumen resmi HTTP 400 mode cron tidak dire-fetch run ini. V5 INEFFECTIVE_DYNAMIC_IMPORT. V6 MET tidak ada regresi. VERDIK FAIL tidak berubah vs run 06:47 WIB. Kartu REWORK c-mirofish-cron-72, board BLOCKED, fase p01 BLOCKED [skip ci]"
+        "notes": "Run 2026-12-15 11:57 WIB (cron, phase-gate-orchestrator): Jules sesi 3767768341149407718 stable (sessionCompleted 2026-10-28T09:40:19.353380Z, idle ~48 hari; lastAgentMessage 2026-10-15T11:04:39Z belum dibalas; PR #48 OPEN draft head 51d6439 CONFLICTING/DIRTY, tidak gerakan) -> bukan busy, V1-V8 diulang. Repo: git status bersih selain .state; git fetch origin HEAD 4 commit di belakang origin/main (Dependabot non-i18n), ahead 21 (21 komit lokal .state audit skip ci belum dipush, kredensial push tidak tersedia); rev-parse HEAD:locales == origin/main:locales -> sumber i18n DELTA NOL vs run 09:19 WIB, worktree bersih selain .state. Kamus zh/en/id 925 kunci daun per bahasa, paritas 100%, valid JSON, root == frontend byte-identik -> F-012 F-036 F-037 RESOLVED. i18n_strings.py baseline 334 string user-facing / 23 komponen reachable, CJK 0 -> F-030 MAJOR terbuka, identik vs run 09:19 WIB tidak ada regresi. Dead 5/30: grep referensi di frontend/src = 0 hasil (0 impor) -> F-029 MAJOR terbuka, rework 3/3 terlampaui -> ESCALASI owner. Build: npm ci --prefer-offline --ignore-scripts exit 0 + npm run build exit 0 (1,8s), 0 error kompilasi, chunk dist/assets/index-BobdG3ji.js 774.691 kB > 500 kB -> F-013; __dirname vite.config.js:10 -> F-035; INEFFECTIVE_DYNAMIC_IMPORT src/store/pendingUpload.js V5; v-html 5 lokasi -> F-003 carried; zh.json generatedRelationTypes nilai Indonesia -> F-052. frontend/dist dibiarkan git-ignored, tidak memutus repo. V4 PARTIAL registry 2026-12-15: vue-i18n 11.5.0 vs lock 11.4.27, vue-router 5.7.1 vs lock 5.6.1, vite 8.4.3 vs lock 8.4.2, vue 3.5.47 =, @vitejs/plugin-vue 6.1.1 =; dokumen resmi HTTP 400 mode cron, tidak dire-fetch run ini. V5 INEFFECTIVE_DYNAMIC_IMPORT. V6 MET tidak ada regresi. VERDIK: FAIL (tidak berubah vs run 09:19 WIB). Kartu REWORK c-mirofish-cron-72, board BLOCKED, fase p01 BLOCKED. Aksi owner: (a) hapus/sambungkan 5 komponen dead, (b) scope refactor 334 string / 23 komponen, (c) selesaikan PR #48 atau buat PR baru, (d) balas lastAgentMessage Jules 2026-10-15T11:04:39Z.",
+        "updated_at": "2026-12-15T12:00:50.771193+07:00"
+      },
+      {
+        "card_id": "c-mirofish-cron-73",
+        "title": "CRON i18n audit 2026-12-15 12:33 WIB (p01)",
+        "status": "REWORK",
+        "severity": "MAJOR",
+        "finding_ref": [
+          "F-029",
+          "F-030"
+        ],
+        "assignee": "HERMES",
+        "notes": "Verdict FAIL run 12:33 WIB. V1 PARTIAL (paritas 925/925/925 MET; PR #48 conflicting/dirty NOT MET). V2 PARTIAL (build exit 0, chunk 774.69 kB >500 kB F-013, INEFFECTIVE_DYNAMIC_IMPORT pendingUpload.js). V3 findings F-003 v-html 5 lokasi, F-035 __dirname. V4 PARTIAL. V5 F-013. V6 MET tanpa regresi. V7 findings F-030 334 string/23 komponen, F-052 zh.json Indonesian. V8 MET. Tidak ada delta sumber vs run 11:57 WIB. Report .state/validation/audit-board-mirofish-i18n-cron/p01-audit.md. Status tetap REWORK, board BLOCKED, fase p01 BLOCKED. Escalasi owner (rework 3/3 terlampaui).",
+        "updated_at": "2026-12-15T12:33:00+07:00"
       }
     ],
     "coordination": [],
     "created_at": "2026-10-16T15:10:40.584640+00:00",
-    "updated_at": "2026-12-15T09:57:00+07:00"
+    "updated_at": "2026-12-15T12:33:00+07:00"
   },
-  "updated_at": "2026-12-15T09:57:00+07:00"
+  "updated_at": "2026-12-15T12:33:00+07:00"
 }
