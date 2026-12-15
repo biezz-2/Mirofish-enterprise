@@ -1622,7 +1622,22 @@
       "build_note": "npm run build exit 0 (1.73s), chunk index-BobdG3ji.js 774.69 kB > 500 kB (F-013); cleanup dist diblokir mode cron",
       "dist_size_kb": 774.69,
       "delta": "nol pada source vs run 21:33 WIB (HEAD afff8ce4 == origin/main, git fetch 0 behind/0 ahead, worktree bersih)"
+    },
+    {
+      "job_id": "cron-audit-mirofish-i18n-20261215-1855",
+      "job_name": "audit:m_i18n-cron p01",
+      "trigger": "cron",
+      "schedule": "2026-12-15 18:55 WIB (run tunggal)",
+      "last_run": "2026-12-15T18:55:00+07:00",
+      "next_run": null,
+      "status": "completed",
+      "verdict": "FAIL",
+      "board_ref": "audit-board-mirofish-i18n-cron",
+      "card_ref": "c-mirofish-cron-74",
+      "report_ref": "/home/biezz/Mirofish-enterprise/.state/validation/audit-board-mirofish-i18n-cron/p01-audit.md",
+      "notes": "Jules session 3767768341149407718 stable (selesai 2026-10-28, tidak busy); sumber i18n delta nol vs run 12:33 WIB (git status bersih, rev-list HEAD..origin/main = 0, HEAD:locales == origin/main:locales); kamus 925/925/925 paritas 100%, root == frontend byte-identik; hardcoded 334/23 (F-030 MAJOR), dead 5/30 (F-029 MAJOR), rework 3/3 escalasi owner; build exit 0 chunk 774,69 kB > 500 kB (F-013); __dirname vite.config.js:10 (F-035); zh.json main.generatedRelationTypes nilai Indonesia bukan Mandarin (F-052 MINOR); v-html 5 lokasi di 3 berkas (F-003 carried); PR #48 CONFLICTING/DIRTY tidak bisa merge via API (405). VERDIK FAIL. Board BLOCKED, kartu c-mirofish-cron-74 REWORK. Semua lokal, [skip ci], dist dibiarkan (git-ignored).",
+      "delta": "nol vs run card c-mirofish-cron-73 12:33 WIB / cron 2026-12-14 21:30 WIB"
     }
   ],
-  "updated_at": "2026-12-14T21:30:00+07:00"
+  "updated_at": "2026-12-15T18:55:00+07:00"
 }
