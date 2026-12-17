@@ -790,13 +790,36 @@
         "assignee": "owner",
         "phase_ref": "p01",
         "notes": "Verdict FAIL run 2026-12-17 04:06 WIB (cron, phase-gate-orchestrator, lokal /home/biezz, tanpa GitHub Actions; build artifact dihapus setelah selesai). Jules session 3767768341149407718 status stable (bukan busy): sessionCompleted 2026-10-28T09:40:19.353380Z, idle ~49 hari; lastAgentMessage 2026-10-15T11:04:39Z belum dibalas; PR #48 OPEN draft head fix-i18n-process-platform-3767768341149407718 CONFLICTING/DIRTY, tidak dapat di-merge via API (405). Repo: HEAD 22996355797a0729 vs origin/main fb809ff73d770d23, 6 behind / 29 ahead (divergen; 29 unjuk riwayat komit audit [skip ci] lokal, bukan sumber i18n); worktree bersih; git diff HEAD origin/main -- locales frontend/locales frontend/src kosong -> i18n sumber DELTA NOL vs run 02:53 WIB -> V6 TIDAK TERPENUHI (pohon divergen hanya dep-bump non-i18n). Kamus zh=en=id=925 kunci daun per bahasa, paritas 100%, 0 missing/0 empty, valid JSON, root == frontend byte-identik, languages.json valid 3 bahasa -> F-012/F-036/F-037 RESOLVED; zh.json main.generatedRelationTypes berisi teks Indonesia bukan Mandarin -> F-052 TERBUKA. i18n_strings.py pinned: 334 string user-facing / 23 komponen reachable, CJK 0 -> F-030 MAJOR, rework 3/3 terlampaui -> ESCALASI owner; scan_hardcoded.py 217 baris / 12 file (metode SFC-aware CJK, beda baseline). Dead 5 komponen: HealthCards.vue, JobRecoveryTable.vue, PlatformChooser.vue, Step0DeepResearch.vue, MainView.vue (0 impor, 0 referensi) -> F-029 MAJOR, rework 3/3 -> ESCALASI owner. Build npm ci --prefer-offline --ignore-scripts exit 0 + npm run build exit 0 (2,96s), 0 error kompilasi, chunk index-BobdG3ji.js 774.69 kB > 500 kB -> F-013; __dirname vite.config.js:10 -> F-035; INEFFECTIVE_DYNAMIC_IMPORT pendingUpload.js; v-html 5 lokasi (Step4Report.vue:51, Step5Interaction.vue:51/273/403, DocsView.vue:176) -> F-003 carried. V1 PARTIAL, V2 PARTIAL, V3 findings, V4 PARTIAL, V5 PARTIAL, V6 TIDAK TERPENUHI, V7 findings, V8 MET. Tidak ada temuan baru vs run 02:53 WIB. frontend/dist dibuang setelah verifikasi. VERDIK: FAIL (BLOCKER 0; MAJOR F-029+F-030 rework 3/3 -> ESCALASI owner; MINOR F-013, F-035, F-052, F-003 carried). Kartu REWORK, papan BLOCKED, fase p01 BLOCKED. Report: .state/validation/audit-board-mirofish-i18n-cron/p01-audit.md. Escalasi owner: selesaikan PR #48 conflict atau PR baru; git rm 5 komponen mati atau impor ke routing; scope refactor 334 string/23 komponen; santuni v-html; rebase local main ke origin/main; sinkronkan kedua pohon .state. [skip ci]."
+      },
+      {
+        "card_id": "c-mirofish-cron-87",
+        "title": "Audit cron i18n p01 run 2026-12-17 04:45 WIB — verdict FAIL",
+        "status": "REWORK",
+        "severity": "FAIL",
+        "finding_ref": [
+          "F-029",
+          "F-030"
+        ],
+        "assignee": "owner",
+        "phase_ref": "p01",
+        "notes": "Verdict FAIL run 04:45 WIB (cron, phase-gate-orchestrator, lokal /home/biezz, tanpa GitHub Actions; build artifact dibuang setelah selesai). Jules session 3767768341149407718 status stable (bukan busy): sessionCompleted 2026-10-28T09:40:19.353380Z, idle ~49 hari; lastAgentMessage 2026-10-15 belum dibalas (Jules menunggu izin pengguna — tidak tersedia dalam mode cron); PR #48 OPEN draft CONFLICTING/DIRTY, tidak dapat di-merge via API (405). Repo: HEAD 22996355797a0729 vs origin/main fb809ff73d770d23, 6 behind / 29 ahead (divergen; 29 = riwayat komit audit [skip ci] lokal; 6 = dep-bump non-i18n Dependabot); worktree bersih; git diff HEAD origin/main -- locales frontend/locales frontend/src kosong -> i18n sumber DELTA NOL. Kamus zh=en=id=925 kunci daun, paritas 100%, 0 missing/0 empty, valid JSON, root == frontend byte-identik, languages.json 3 bahasa (zh/en/id) -> F-012/F-036/F-037 RESOLVED; zh.json main.generatedRelationTypes teks Indonesia -> F-052 TERBUKA. i18n_strings.py pinned 334 string user-facing / 23 komponen reachable, CJK 0 -> F-030 MAJOR, rework 3/3 terlampaui -> ESCALASI owner; scan_hardcoded.py 217 baris / 12 file (SFC-aware CJK). Dead 5 komponen (HealthCards.vue, JobRecoveryTable.vue, PlatformChooser.vue, Step0DeepResearch.vue, MainView.vue; 0 impor/referensi) -> F-029 MAJOR, rework 3/3 -> ESCALASI owner. Build npm ci --prefer-offline --ignore-scripts exit 0 + npm run build exit 0, 0 error kompilasi, chunk index-BobdG3ji.js 774.69 kB > 500 kB -> F-013; __dirname vite.config.js:10 -> F-035; INEFFECTIVE_DYNAMIC_IMPORT pendingUpload.js; v-html 5 lokasi tanpa sanitasi -> F-003 carried. V1 PARTIAL, V2 PARTIAL, V3 findings, V4 PARTIAL, V5 PARTIAL, V6 MET (delta nol i18n), V7 findings, V8 MET. Tidak ada temuan baru vs run 04:06 WIB. Board BLOCKED, fase p01 BLOCKED, BLOCKER 0. Escalasi owner: selesaikan PR #48 conflict atau PR baru; git rm 5 komponen mati atau impor ke routing; scope refactor teks keras 334 string/23 komponen; santuni v-html; rebase local main ke origin/main; sinkronkan kedua pohon .state sebelum audit berikutnya. Setiap commit/push [skip ci]; audit/test/build lokal /home/biezz, dilarang GitHub Actions. Report: .state/validation/audit-board-mirofish-i18n-cron/p01-audit.md.",
+        "updated_at": "2026-12-17T04:45:00+07:00"
+      },
+      {
+        "card_id": "c-mirofish-cron-96",
+        "title": "Audit i18n cron 2026-12-17 07:23 WIB — FAIL",
+        "status": "REWORK",
+        "severity": "MAJOR",
+        "finding_ref": "F-056",
+        "assignee": "HERMES",
+        "notes": "Verdict FAIL: MAJOR F-029/F-030/F-056; MINOR F-003/F-013/F-035/F-052; V6 tidak terpenuhi (delta upstream konkret). dist/ retained (cron guard)."
       }
     ],
     "coordination": [],
     "created_at": "2026-10-16T15:10:40.584640+00:00",
-    "updated_at": "2026-12-17T04:06:00+07:00"
+    "updated_at": "2026-12-17T10:22:00+07:00"
   },
-  "updated_at": "2026-12-17T06:03:00+07:00",
+  "updated_at": "2026-12-17T10:22:00+07:00",
   "status": "BLOCKED",
   "cards": [
     {
@@ -816,6 +839,24 @@
       "notes": "Jules 3767768341149407718 stable (selesai 2026-10-28, idle ~49h, lastAgentMessage 2026-10-15 belum dibalas). PR #48 OPEN draft CONFLICTING (API 405). Kamus zh=en=id=925 kunci, paritas 100%, frontend/locales byte-identik root. Build exit 0, chunk 774.69 kB > 500 kB (F-013). v-html 5 lokasi tidak disaring (F-003). 5 komponen mati (F-029). 334 string keras / 23 komponen reachable (F-030). zh.json main.generatedRelationTypes nilai Indonesia (F-052). __dirname vite.config.js:10 (F-035). Lokasi /home/biezz, tanpa GitHub Actions, [skip ci]. Aksi owner: selesaikan PR #48, git rm/impor 5 komponen mati, scope refactor 334 string, santuni v-html, rebase main, sinkronkan .state.",
       "created_at": "2026-12-17T06:03:00+07:00",
       "updated_at": "2026-12-17T06:03:00+07:00"
+    },
+    {
+      "card_id": "c-mirofish-cron-97",
+      "title": "Audit i18n cron 2026-12-17 10:22 WIB — VERDIK FAIL",
+      "status": "REWORK",
+      "severity": "MAJOR",
+      "finding_ref": [
+        "F-003",
+        "F-013",
+        "F-029",
+        "F-030",
+        "F-035",
+        "F-052"
+      ],
+      "assignee": "owner",
+      "notes": "Verdict FAIL cron 10:22 WIB (lokal /home/biezz, tanpa GitHub Actions, [skip ci]). Laporan: .state/validation/audit-board-mirofish-i18n-cron/p01-audit.md. Jules 3767768341149407718 stable (selesai 2026-10-28, idle ~49 hari; lastAgentMessage 2026-10-15 belum dibalas — izin pengguna tidak tersedia mode cron). PR #48 OPEN draft CONFLICTING/DIRTY, API 405. Repo worktree bersih; HEAD 6 behind / 30 ahead origin/main (30 riwayat audit [skip ci], 6 dep-bump non-i18n Dependabot); git diff HEAD origin/main -- locales frontend/locales frontend/src = 0 -> i18n sumber DELTA NOL. Kamus zh=en=id=925 kunci daun, paritas 100%, valid JSON, root == frontend byte-identik, languages.json 3 bahasa -> F-012/F-036/F-037 RESOLVED. zh.json:96 generatedRelationTypes teks Indonesia -> F-052 TERBUKA. i18n_strings.py pinned 334 string user-facing / 23 komponen reachable, CJK 0 -> F-030 MAJOR, rework 3/3 terlampaui -> ESCALASI. scan_hardcoded.py 217 baris / 12 file (metode longgar; mayoritas komentar + console.error). Dead 5 komponen (HealthCards.vue, JobRecoveryTable.vue, PlatformChooser.vue, Step0DeepResearch.vue, MainView.vue; 0 impor/referensi) -> F-029 MAJOR, rework 3/3 -> ESCALASI. Build npm ci --prefer-offline --ignore-scripts exit 0 + npm run build exit 0, 0 error kompilasi, chunk index-BobdG3ji.js 774.69 kB > 500 kB -> F-013; __dirname vite.config.js:10 -> F-035; INEFFECTIVE_DYNAMIC_IMPORT pendingUpload.js; v-html 5 lokasi tanpa sanitasi -> F-003. V1 PARTIAL, V2 PARTIAL, V3 findings, V4 via lockfile, V5 PARTIAL, V6 MET (delta nol, chunk hash sama), V7 findings, V8 MET. Tidak ada temuan baru vs run 07:23 WIB. Board BLOCKED, fase p01 BLOCKED, BLOCKER 0. Escalasi owner: selesaikan PR #48 atau PR baru; git rm/impor 5 komponen mati; scope refactor 334 string/23 komponen; santuni v-html; perbaiki zh.json:96; turunkan chunk <= 500 kB; rebase main; sinkronkan .state.",
+      "created_at": "2026-12-17T10:22:00+07:00",
+      "updated_at": "2026-12-17T10:22:00+07:00"
     }
   ]
 }
