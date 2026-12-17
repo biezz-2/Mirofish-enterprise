@@ -18,9 +18,37 @@
       "phase_ref": "p01",
       "findning_ref": "F-013, F-003, F-029, F-030, F-035",
       "updated_at": "2026-12-17T06:03:00+07:00"
+    },
+    {
+      "card_id": "c-phase-p01-cron-96",
+      "title": "Audit i18n cron 2026-12-17 07:23 WIB — FAIL (fase p01)",
+      "status": "REWORK",
+      "severity": "MAJOR",
+      "finding_ref": "F-056",
+      "assignee": "HERMES",
+      "notes": "Verdict FAIL: MAJOR F-029/F-030/F-056; MINOR F-003/F-013/F-035/F-052; V6 tidak terpenuhi (delta upstream konkret). dist/ retained (cron guard)."
+    },
+    {
+      "card_id": "c-phase-p01-cron-107",
+      "title": "Audit i18n cron 2026-12-17 16:18 WIB — FAIL (fase p01)",
+      "status": "REWORK",
+      "severity": "MAJOR",
+      "finding_ref": [
+        "F-003",
+        "F-013",
+        "F-029",
+        "F-030",
+        "F-035",
+        "F-052"
+      ],
+      "assignee": "owner",
+      "phase_ref": "p01",
+      "notes": "Verdict FAIL run 2026-12-17 16:18 WIB (cron, fase-gate-orchestrator, lokal /home/biezz, tanpa GitHub Actions). Sumber i18n delta nol vs run 15:39 WIB (git diff HEAD origin/main -- locales frontend/locales frontend/src = 0, worktree bersih). Temuan identik run sebelumnya: F-029, F-030 (MAJOR, rework 3/3 terlampaui -> ESCALASI owner), F-013, F-035, F-052, F-003 (MINOR carried). Build carry-over exit 0 (pohon identik run 15:39 WIB), chunk 774.69 kB > 500 kB. Board BLOCKED, fase p01 BLOCKED, BLOCKER 0. Escalasi owner: selesaikan PR #48 atau PR baru; git rm/impor 5 komponen mati; scope refactor 334 string/23 komponen; santuni v-html; perbaiki zh.json:96; turunkan chunk <= 500 kB; rebase main; sinkronkan .state.",
+      "created_at": "2026-12-17T16:18:00+07:00",
+      "updated_at": "2026-12-17T16:18:00+07:00"
     }
   ],
   "coordination": [],
   "created_at": "2026-11-27T03:15:27.399946+00:00",
-  "updated_at": "2026-12-17T06:03:00+07:00"
+  "updated_at": "2026-12-17T16:18:00+07:00"
 }
