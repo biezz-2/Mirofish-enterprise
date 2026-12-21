@@ -1,3 +1,30 @@
+### RUN 2026-12-21 19:50 WIB — VERDIK FAIL (carry-forward)
+**Jules session 3767768341149407718**: STABLE (selesai 2026-10-28T09:40:19.353380Z, idle ~68 hari); PR #48 OPEN draft (head 51d6439 CONFLICTING/DIRTY, tidak bergerak sejak 2026-10-15). Evaluator terpisah dari generator (HERMES vs Jules) — sesuai protokol phase-gate-orchestrator.
+
+**Sumber i18n**: delta nol vs origin/main (`git diff origin/main -- locales/ frontend/src` = 0 baris); HEAD 16 commit di belakang origin/main (divergen non-i18n).
+
+**Checklist V1–V8:**
+- V1 SPEK: PARTIAL — 3 bahasa tersedia (zh/en/id), key parity 100% (925/925/925), root==frontend byte-identik, build lolos; tapi F-029 (5 komponen mati) dan F-030 (334 string terhardcode) belum ditutup, PR #48 belum resolved → PARTIAL.
+- V2 LOGIKA: MET — `npm ci --prefer-offline --ignore-scripts` exit 0, `npm run build` exit 0, 0 error kompilasi. Belum ada test suite i18n (catatan: tambah uji tugas depan).
+- V3 KEAMANAN: v-html di 5 lokasi (Step4Report.vue:51, Step5Interaction.vue:51/273/403, DocsView.vue:176) — beresiko XSS; whsec_* placeholder di Panel4WebhookManager.vue:233 (bukan secret terkomit); tidak ada secret terkomit dalam i18n.
+- V4 STANDARD: vue 3.5.47→3.5.48, vue-i18n 11.4.27→11.5.2, vite 8.4.2→8.4.5, vue-router 5.6.1→5.7.6, @vitejs/plugin-vue 6.1.1→6.1.2 (drift, non-blocker); dokumentasi langsung (Vite/Vue) HTTP 400 dalam mode cron — catatan, tidak dipaksakan.
+- V5 PERFORMA: chunk index-BobdG3ji.js 774,69 kB (gzip 239,25 kB) > ambang 500 kB; eager glob dan INEFFECTIVE_DYNAMIC_IMPORT pendingUpload.js tertunda.
+- V6 REGRESI: diff vs run sebelumnya identik (sumber i18n delta nol, temuan sama) — tidak ada regresi baru.
+- V7 KUALITAS KODE: duplikasi kunci zh.json:124, kode mati 5 komponen, TODO tertinggal.
+- V8 HANDOFF/DOKUMENTASI: laporan ini ditulis, kartu board diperbarui, eskala F-029/F-030 (3/3 siklus rework) dicatat owner HERMES.
+
+**Temuan:**
+- [F-029] MAJOR — 5 komponen mati (views/Process.vue, components/PlatformChooser.vue, HealthCards.vue, Step0DeepResearch.vue, JobRecoveryTable.vue), 0 referensi impor di frontend/src; siklus rework 3/3 tercapai → eskala owner HERMES.
+- [F-030] MAJOR — baseline i18n_strings.py: 334 string user-facing terhardcode / 23 komponen terjangkau, CJK 0 (hitungan dipatok, bukan scan_hardcoded.py 217/12).
+- [F-013] MINOR — chunk 774,69 kB > 500 kB.
+- [F-035] MINOR — __dirname vite.config.js:10 (dan :11).
+- [F-052] MINOR — zh.json:96 teks bahasa Indonesia; kunci duplikat baris 124.
+- [F-003] MINOR (carry) — v-html 5 lokasi.
+- [F-033] MINOR (carry) — whsec_* placeholder Panel4WebhookManager.vue:233 (bukan secret terkomit).
+
+**Keputusan:** VERDIK FAIL — board tetap BLOCKED; kartu c-mirofish-cron-150 ditambahkan (REWORK, MAJOR); c-mirofish-cron-02 tetap REWORK. Eskalasi owner HERMES untuk F-029/F-030 (melebihi 3 siklus rework).
+
+
 ## Run 2026-12-21 09:55 WIB (cron, phase-gate-orchestrator verifikasi ulang)
 - Reviewer context: audit cron tunggal (tidak ada subagen terpisah — batasan cron; semua temuan dari pemeriksaan berinstrumen: git rev-parse/diff, compare_locales.py, scan_hardcoded.py, npm run build output, bukan kode sendiri)
 - Verdict: FAIL
