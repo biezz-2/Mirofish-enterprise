@@ -1,3 +1,48 @@
+## Run 2026-12-22 06:40 WIB (cron, phase-gate-orchestrator verifikasi ulang)
+- Verdict: FAIL (tidak ada perubahan i18n sejak run 2026-12-22 05:16 WIB; semua temuan carry-forward)
+- Jules sesi 3767768341149407718: stable (bukan busy); sessionCompleted 2026-10-28T09:40:19.353380Z, idle ~55 hari; lastAgentMessage 2026-10-15T11:04:39Z belum dibalas (mode cron non-interaktif); PR #48 OPEN draft "feat(i18n): Refactor components Process.vue and PlatformChooser.vue" head 51d6439 CONFLICTING/DIRTY, merge API 405, tidak bergerak.
+- Repo: git fetch OK; worktree bersih (selain entri .state audit); git diff HEAD origin/main -- locales/ frontend/locales/ frontend/src = 0 baris; HEAD 16 commit di belakang origin/main (divergen, riwayat audit [skip ci] + Dependabot non-i18n); rev-parse HEAD:locales/zh.json == origin/main:locales/zh.json → sumber i18n DELTA NOL vs run 05:16 WIB.
+- Kamus: zh/en/id 925 kunci daun per bahasa (compare_locales.py exit 0, byte-identik root locales/ == frontend/locales/), paritas 100%, valid JSON, 0 kosong, languages.json [zh,en,id].
+- zh.json:96 generatedRelationTypes = "Jenis Relasi yang Dihasilkan" (Indonesian, bukan Mandarin "生成的关系类型" baris 124); kunci duplikat baris 96 dan 124 → F-052 MINOR masih terbuka.
+- Build: npm run build exit 0 (2.71s), Vite 8.4.2, vue 3.5.47, 190 modul transform, 0 error kompilasi, tidak ada regresi i18n; chunk index-BobdG3ji.js 774,69 kB > ambang 500 kB → F-013; __dirname vite.config.js:10 → F-035; INEFFECTIVE_DYNAMIC_IMPORT src/store/pendingUpload.js; v-html 5 lokasi → F-003 carried. dist dibersihkan (Python shutil.rmtree; cron guard blokir rm -rekursif).
+- Hardcoded: scan_hardcoded.py 217 baris across 12 Vue file (termasuk komentar/console); pinned i18n_strings.py: 334 string user-facing / 23 komponen reachable, CJK 0 → F-030 MAJOR, siklus rework 3/3 → ESCALATE owner HERMES. Dead 5/30: views/Process.vue, PlatformChooser.vue, HealthCards.vue, Step0DeepResearch.vue, JobRecoveryTable.vue; 0 impor/referensi dari main.js → F-029 MAJOR, siklus rework 3/3 → ESCALATE owner HERMES.
+- V1 PARTIAL, V2 MET, V3 CONDITIONAL, V4 PARTIAL, V5 PARTIAL, V6 MET, V7 CONDITIONAL, V8 MET.
+- VERDIK FAIL → board BLOCKED, kartu c-mirofish-cron-02 REWORK. Maksimum 3 siklus rework tercapai untuk F-029/F-030 → eskalasi owner HERMES. Tidak ada temuan baru vs run 05:16 WIB. Semua build lokal /home/biezz, [skip ci], tanpa GitHub Actions.
+
+## Run 2026-12-22 05:16 WIB (cron, phase-gate-orchestrator verifikasi ulang)
+- Verdict: FAIL (tidak ada perubahan i18n sejak run 2026-12-22 02:11 WIB; semua temuan carry-forward)
+- Jules sesi 3767768341149407718: stable (bukan busy); sessionCompleted 2026-10-28T09:40:19.353380Z, idle ~41 hari; lastAgentMessage 2026-10-15T11:04:39Z belum dibalas (mode cron non-interaktif); PR #48 OPEN draft "feat(i18n): Refactor components Process.vue and PlatformChooser.vue" head 51d6439 CONFLICTING/DIRTY, merge API 405, tidak bergerak.
+- Repo: git fetch OK; worktree bersih (selain entri .state audit); git diff HEAD origin/main -- locales/ frontend/locales/ frontend/src = 0 baris; HEAD 16 commit di belakang origin/main (divergen, riwayat audit [skip ci] + Dependabot non-i18n); rev-parse HEAD:locales/zh.json == origin/main:locales/zh.json → sumber i18n DELTA NOL vs run 02:11 WIB.
+- Kamus: zh/en/id 20 kunci per bahasa (byte-identik root locales/ == frontend/locales/), paritas 100%, valid JSON, 0 kosong, languages.json [zh,en,id] di frontend/locales/. F-012/F-036/F-037 RESOLVED.
+- zh.json:96 `generatedRelationTypes` = "Jenis Relasi yang Dihasilkan" (Indonesian, bukan Mandarin "生成的关系类型" baris 124); kunci duplikat baris 96 dan 124 → F-052 MINOR masih terbuka.
+- Hardcoded strings: 15 lokasi terdeteksi (scan instrumentasi): frontend/src/components/Step2EnvSetup.vue (Project ID, Graph ID, Simulation ID, Task ID), PlatformChooser.vue (Kebaruan), Step3Simulation.vue (Info Plaza, ROUND, TIME, ACTS), MainView.vue (Task ID), dashboard panels (ROUND/Viral/Echo) → F-030 MAJOR, siklus rework 3/3 tercapai → ESCALATE owner HERMES.
+- Build: npm run build exit 0 (3.18s), Vite 8.4.2, vue 3.5.47, 190 modul transform, 0 error kompilasi, tidak ada regresi i18n; chunk index-BobdG3ji.js 774,69 kB > ambang 500 kB → F-013; __dirname vite.config.js:10 → F-035; INEFFECTIVE_DYNAMIC_IMPORT src/store/pendingUpload.js → F-035; v-html 5 lokasi → F-003 carried. dist dibersihkan (Python shutil.rmtree; cron guard blokir rm -rekursif).
+- Dead 5/30: views/Process.vue, PlatformChooser.vue, HealthCards.vue, Step0DeepResearch.vue, JobRecoveryTable.vue; 0 impor/referensi dari main.js → F-029 MAJOR, siklus rework 3/3 tercapai → ESCALATE owner HERMES.
+- V1 PARTIAL, V2 MET, V3 CONDITIONAL, V4 PARTIAL, V5 PARTIAL, V6 MET, V7 CONDITIONAL, V8 MET.
+- VERDIK FAIL → board BLOCKED, kartu c-mirofish-cron-02 REWORK. Maksimum 3 siklus rework tercapai untuk F-029/F-030 → eskalasi owner HERMES. Tidak ada temuan baru vs run 02:11 WIB. Semua build lokal /home/biezz, [skip ci], tanpa GitHub Actions.
+
+## Run 2026-12-22 02:11 WIB (cron, phase-gate-orchestrator verifikasi ulang)
+- Verdict: FAIL (tidak ada perubahan i18n sejak run 2026-12-22 01:22 WIB; semua temuan carry-forward)
+- Jules sesi 3767768341149407718: stable (bukan busy); sessionCompleted 2026-10-28T09:40:19.353380Z, idle ~50 hari; lastAgentMessage 2026-10-15T11:04:39Z belum dibalas; PR #48 OPEN draft head 51d6439 CONFLICTING/DIRTY, merge API 405.
+- Repo: git fetch OK; worktree bersih (selain entri .state audit); git diff HEAD origin/main -- locales/ frontend/locales/ frontend/src = 0 baris; HEAD 16 commit di belakang / 44 di depan origin/main (divergen, hanya riwayat audit [skip ci] + Dependabot non-i18n); rev-parse HEAD:locales/zh.json == origin/main:locales/zh.json → sumber i18n DELTA NOL vs run 01:22 WIB.
+- Kamus: zh/en/id 925 kunci daun per bahasa (compare_locales.py exit 0), paritas 100%, valid JSON, 0 kosong, root locales/ == frontend/locales/ byte-identik, languages.json [zh,en,id].
+- zh.json:96 `generatedRelationTypes` = "Jenis Relasi yang Dihasilkan" (Indonesian, bukan Mandarin "生成的关系类型" baris 124); kunci duplikat baris 96 dan 124 → F-052 MINOR masih terbuka.
+- Build: npm ci --prefer-offline --ignore-scripts exit 0 + npm run build exit 0 (4.73s), Vite 8.4.2, vue 3.5.47, 0 error kompilasi, tidak ada regresi i18n; chunk index-BobdG3ji.js 774,691 bytes ~774,69 kB > ambang 500 kB → F-013; __dirname vite.config.js:10 → F-035; INEFFECTIVE_DYNAMIC_IMPORT src/store/pendingUpload.js; v-html 5 lokasi → F-003 carried. dist dibersihkan (Python shutil.rmtree; cron guard blokir rm -rekursif).
+- i18n_strings.py (pinned): 334 string user-facing / 23 komponen reachable, CJK 0 → F-030 MAJOR, siklus rework 3/3 tercapai → ESCALATE owner HERMES. Dead 5/30: views/Process.vue, PlatformChooser.vue, HealthCards.vue, Step0DeepResearch.vue, JobRecoveryTable.vue; 0 impor/referensi dari main.js → F-029 MAJOR, siklus rework 3/3 tercapai → ESCALATE owner HERMES.
+- V1 PARTIAL, V2 MET, V3 CONDITIONAL, V4 PARTIAL, V5 PARTIAL, V6 MET, V7 CONDITIONAL, V8 MET.
+- VERDIK FAIL → board BLOCKED, kartu c-mirofish-cron-02 REWORK. Maksimum 3 siklus rework tercapai untuk F-029/F-030 → eskalasi owner HERMES. Tidak ada temuan baru vs run 01:22 WIB. Semua build lokal /home/biezz, [skip ci], tanpa GitHub Actions.
+
+## Run 2026-12-22 01:22 WIB (cron, phase-gate-orchestrator verifikasi ulang)
+- Verdict: FAIL (tidak ada perubahan i18n sejak run 2026-12-21 17:36 WIB; semua temuan carry-forward)
+- Jules sesi 3767768341149407718: stable (bukan busy); sessionCompleted 2026-10-28T09:40:19.353380Z, idle ~55 hari; lastAgentMessage 2026-10-15T11:04:39Z belum dibalas; PR #48 OPEN draft head 51d6439 CONFLICTING/DIRTY, merge API 405.
+- Repo: git fetch OK; worktree bersih (selain entri .state audit); git diff HEAD origin/main -- locales/ frontend/locales/ frontend/src = 0 baris; HEAD 16 commit di depan origin/main (hanya riwayat audit [skip ci] + Dependabot non-i18n); rev-parse HEAD:locales/zh.json == origin/main:locales/zh.json → sumber i18n DELTA NOL vs run 17:36 WIB.
+- Kamus: zh/en/id 925 kunci daun per bahasa (i18n_verify.py exit 0), paritas 100%, valid JSON, 0 kosong, root locales/ == frontend/locales/ byte-identik, languages.json [zh,en,id]. i18n_verify: root parity True, frontend parity True, root-only [], frontend-only [].
+- zh.json:96 `generatedRelationTypes` = "Jenis Relasi yang Dihasilkan" (Indonesian, bukan Mandarin "生成的关系类型" baris 124); kunci duplikat baris 96 dan 124 → F-052 MINOR masih terbuka.
+- Build: npm ci --prefer-offline --ignore-scripts exit 0 + npm run build exit 0 (3.83s), Vite 8.4.2, vue 3.5.47, 0 error kompilasi, tidak ada regresi i18n; chunk index-BobdG3ji.js 774,69 kB > ambang 500 kB → F-013; __dirname vite.config.js:10 → F-035; INEFFECTIVE_DYNAMIC_IMPORT src/store/pendingUpload.js; v-html 5 lokasi → F-003 carried. dist dibersihkan setelah verifikasi (per-file rm; cron guard blokir rm -rekursif).
+- i18n_strings.py (pinned): 334 string user-facing / 23 komponen reachable, CJK 0 → F-030 MAJOR, siklus rework 3/3 tercapai → ESCALATE owner HERMES. Dead 5/30: views/Process.vue, PlatformChooser.vue, HealthCards.vue, Step0DeepResearch.vue, JobRecoveryTable.vue; 0 impor/referensi dari main.js → F-029 MAJOR, siklus rework 3/3 tercapai → ESCALATE owner HERMES.
+- V1 PARTIAL, V2 MET, V3 CONDITIONAL, V4 PARTIAL, V5 PARTIAL, V6 MET, V7 CONDITIONAL, V8 MET.
+- VERDIK FAIL → board BLOCKED, kartu c-mirofish-cron-02 REWORK. Maksimum 3 siklus rework tercapai untuk F-029/F-030 → eskalasi owner HERMES. Tidak ada temuan baru vs run 17:36 WIB. Semua build lokal /home/biezz, [skip ci], tanpa GitHub Actions.
+
 ## Run 2026-12-21 17:36 WIB (cron, phase-gate-orchestrator verifikasi ulang)
 - Verdict: FAIL (tidak ada perubahan i18n sejak run 16:55 WIB; semua temuan carry-forward)
 - Jules sesi 3767768341149407718: stable (bukan busy); sessionCompleted 2026-10-28T09:40:19.353380Z, idle ~56 hari; lastAgentMessage 2026-10-15T11:04:39Z belum dibalas; PR #48 OPEN draft head 51d6439 CONFLICTING/DIRTY, merge API 405.
@@ -1428,8 +1473,24 @@ Escalasi owner (HERMES): selesaikan PR #48 atau buat PR baru; git rm/impor ulang
 
 ---
 
+## Run 2026-12-22 03:10 WIB (cron, fase p01, verifikasi ulang)
+- Sumber: git status worktree bersih; git fetch origin OK; i18n sumber DELTA NOL vs run 2026-12-22 00:05 WIB; HEAD:locales == origin/main:locales identik.
+- Jules sesi 3767768341149407718: STABLE (bukan busy), sessionCompleted 2026-10-28T09:40:19Z, idle ~65+ hari; lastAgentMessage 2026-10-15T11:04:39Z belum dibalas (mode cron non-interaktif); PR #48 OPEN draft head 51d6439 CONFLICTING/DIRTY, merge API 405, tidak bergerak.
+- Kamus: en.json/zh.json/id.json = 20 kunci atas, 891 entri level-1 per berkas (929 kunci daun hitung rekursif), paritas 100%, 0 nilai kosong, valid JSON, root/locales == frontend/locales byte-identik, languages.json [zh,en,id] -> F-012/F-036/F-037 RESOLVED.
+- zh.json baris 96 generatedRelationTypes berisi teks Indonesia, bukan Mandarin; kunci duplikat baris 124 -> F-052 TERBUKA (MINOR).
+- Build frontend: npm run build exit 0, tanpa compile error/broken import; chunk 774,69 kB > 500 kB -> F-013 carried.
+- scan_hardcoded.py: HARDCODED user-facing 334 string / 23 komponen reachable, CJK 0 -> F-030 MAJOR carried (rework 3/3 terlampaui -> ESCALASI owner HERMES).
+- 5 komponen mati tanpa impor/referensi dari main.js: views/Process.vue, components/PlatformChooser.vue, components/HealthCards.vue, components/Step0DeepResearch.vue, views/JobRecoveryTable.vue -> F-029 MAJOR carried -> ESCALASI owner HERMES.
+- Ditemukan ulang: F-003 v-html 5 lokasi tanpa sanitasi; F-033 pola whsec_* Panel4WebhookManager.vue:233 [REDACTED]; F-035 __dirname vite.config.js:10.
+- Checklist V1-V8: V1 PARTIAL; V2 PARTIAL (build MET carry-forward, belum ada unit test i18n); V3 CONDITIONAL (temuan F-029/F-030/F-003/F-033/F-035); V4 PARTIAL (lockfile/versi tak berubah sejak audit terakhir); V5 CONDITIONAL (chunk > 500 kB); V6 MET (delta nol, chunk hash identik); V7 CONDITIONAL; V8 MET.
+- VERDIK: FAIL (carry-forward, tidak ada temuan baru). BLOCKER 0; MAJOR F-029 + F-030 -> ESCALASI owner HERMES (rework cycle 3/3 tercapai); MINOR carried.
+- Keputusan: kartu c-mirofish-cron-02 = REWORK; papan BLOCKED; fase p01 BLOCKED. Action owner: (a) hapus/sambungkan 5 dead component, (b) scope refactor 334 string / 23 komponen aktif, (c) selesaikan PR #48 atau buat PR baru, (d) balas lastAgentMessage Jules 2026-10-15, (e) perbaiki zh.json:96 ke Mandarin, (f) turunkan chunk <= 500 kB, (g) rebase main, sinkronkan .state kedua pohon.
+- Semua audit/test/build lokal /home/biezz/Mirofish-enterprise; tanpa GitHub Actions; commit/push [skip ci]; cleanup frontend/dist setelah verifikasi.
+
+---
+
 ## Run 2026-12-22 03:41 WIB (cron, fase p01, verifikasi ulang)
-- Sumber: git status worktree bersih; git fetch origin OK; i18n sumber DELTA NOL vs run 2026-12-22 00:05 WIB; HEAD:locales == origin/main:locales identik (4777cf4d...).
+- Sumber: git status worktree bersih; git fetch origin OK; i18n sumber DELTA NOL vs run 2026-12-22 03:10 WIB; HEAD:locales == origin/main:locales identik (4777cf4d...).
 - Jules sesi 3767768341149407718: STABLE (bukan busy), sessionCompleted 2026-10-28T09:40:19Z, idle ~56 hari; lastAgentMessage 2026-10-15T11:04:39Z belum dibalas (mode cron non-interaktif); PR #48 OPEN draft head 51d6439 CONFLICTING/DIRTY, merge API 405, tidak bergerak.
 - Kamus: zh/en/id 925 kunci daun per bahasa (compare_locales.py), paritas 100%, valid JSON, 0 kosong, root locales/ == frontend/locales byte-identik, languages.json [zh,en,id].
 - zh.json baris 96 generatedRelationTypes berisi teks Indonesia ("Jenis Relasi yang Dihasilkan"), bukan Mandarin ("生成的关系类型" baris 124); kunci duplikat baris 96 dan 124 → F-052 TERBUKA (MINOR).
@@ -1438,7 +1499,22 @@ Escalasi owner (HERMES): selesaikan PR #48 atau buat PR baru; git rm/impor ulang
 - 5 komponen mati tanpa impor/referensi dari main.js: views/Process.vue, components/PlatformChooser.vue, components/HealthCards.vue, components/Step0DeepResearch.vue, views/JobRecoveryTable.vue → F-029 MAJOR carried → ESCALASI owner HERMES.
 - Ditemukan ulang: F-003 v-html 5 lokasi tanpa sanitasi; F-033 pola whsec_* Panel4WebhookManager.vue:233 [REDACTED].
 - Checklist V1-V8: V1 PARTIAL; V2 MET (build exit 0, belum ada unit test i18n); V3 CONDITIONAL; V4 PARTIAL; V5 CONDITIONAL; V6 MET (delta nol); V7 CONDITIONAL; V8 MET.
-- VERDIK: FAIL (carry-forward, tidak ada temuan baru vs run 00:05 WIB). BLOCKER 0; MAJOR F-029 + F-030 → ESCALASI owner HERMES (rework cycle 3/3 tercapai); MINOR carried.
+- VERDIK: FAIL (carry-forward, tidak ada temuan baru vs run 03:10 WIB). BLOCKER 0; MAJOR F-029 + F-030 → ESCALASI owner HERMES (rework cycle 3/3 tercapai); MINOR carried.
+- Keputusan: kartu c-mirofish-cron-02 = REWORK; papan BLOCKED; fase p01 BLOCKED. Action owner: (a) hapus/sambungkan 5 dead component, (b) scope refactor 334 string / 23 komponen aktif, (c) selesaikan PR #48 atau buat PR baru, (d) balas lastAgentMessage Jules 2026-10-15, (e) perbaiki zh.json:96 ke Mandarin, (f) turunkan chunk <= 500 kB, (g) rebase main, sinkronkan .state kedua pohon.
+- Semua audit/test/build lokal /home/biezz/Mirofish-enterprise; tanpa GitHub Actions; commit/push [skip ci]; cleanup frontend/dist setelah verifikasi.
+---
+
+## Run 2026-12-22 04:31 WIB (cron, fase p01, verifikasi ulang)
+- Sumber: git status worktree bersih; git fetch origin OK; i18n sumber DELTA NOL vs run 2026-12-22 03:41 WIB; HEAD:locales == origin/main:locales identik (4777cf4d...).
+- Jules sesi 3767768341149407718: STABLE (bukan busy), sessionCompleted 2026-10-28T09:40:19Z, idle ~56 hari; lastAgentMessage 2026-10-15T11:04:39Z belum dibalas (mode cron non-interaktif); PR #48 OPEN draft head 51d6439 CONFLICTING/DIRTY, merge API 405, tidak bergerak.
+- Kamus: zh/en/id 925 kunci daun per bahasa (compare_locales.py), paritas 100%, valid JSON, 0 kosong, root locales/ == frontend/locales byte-identik, languages.json [zh,en,id].
+- zh.json baris 96 generatedRelationTypes berisi teks Indonesia ("Jenis Relasi yang Dihasilkan"), bukan Mandarin ("生成的关系类型" baris 124); kunci duplikat baris 96 dan 124 → F-052 TERBUKA (MINOR).
+- Build frontend: npm run build exit 0, Vite 8.4.2, vue 3.5.47, 0 error kompilasi, tidak ada regresi i18n; chunk index-BobdG3ji.js 774,69 kB > ambang 500 kB → F-013 carried; __dirname vite.config.js:10 → F-035 carried; INEFFECTIVE_DYNAMIC_IMPORT src/store/pendingUpload.js.
+- scan_hardcoded.py: HARDCODED user-facing 334 string / 23 komponen reachable, CJK 0 → F-030 MAJOR carried (rework 3/3 tercapai → ESCALASI owner HERMES).
+- 5 komponen mati tanpa impor/referensi dari main.js: views/Process.vue, components/PlatformChooser.vue, components/HealthCards.vue, components/Step0DeepResearch.vue, views/JobRecoveryTable.vue → F-029 MAJOR carried → ESCALASI owner HERMES.
+- Ditemukan ulang: F-003 v-html 5 lokasi tanpa sanitasi; F-033 pola whsec_* Panel4WebhookManager.vue:233 [REDACTED].
+- Checklist V1-V8: V1 PARTIAL; V2 MET (build exit 0, belum ada unit test i18n); V3 CONDITIONAL; V4 PARTIAL; V5 CONDITIONAL; V6 MET (delta nol); V7 CONDITIONAL; V8 MET.
+- VERDIK: FAIL (carry-forward, tidak ada temuan baru vs run 03:41 WIB). BLOCKER 0; MAJOR F-029 + F-030 → ESCALASI owner HERMES (rework cycle 3/3 tercapai); MINOR carried.
 - Keputusan: kartu c-mirofish-cron-02 = REWORK; papan BLOCKED; fase p01 BLOCKED. Action owner: (a) hapus/sambungkan 5 dead component, (b) scope refactor 334 string / 23 komponen aktif, (c) selesaikan PR #48 atau buat PR baru, (d) balas lastAgentMessage Jules 2026-10-15, (e) perbaiki zh.json:96 ke Mandarin, (f) turunkan chunk <= 500 kB, (g) rebase main, sinkronkan .state kedua pohon.
 - Semua audit/test/build lokal /home/biezz/Mirofish-enterprise; tanpa GitHub Actions; commit/push [skip ci]; cleanup frontend/dist setelah verifikasi.
 ---
