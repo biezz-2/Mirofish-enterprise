@@ -6,8 +6,12 @@ on:
   pull_request:
     branches: [ "main" ]
   schedule:
-    - cron: '0 8 * * *' # Daily at 08:00 UTC
+    - cron: '0 8 * * 1' # Weekly on Monday at 08:00 UTC
   workflow_dispatch:
+
+concurrency:
+  group: security-scan-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
@@ -17,6 +21,7 @@ jobs:
   python-security:
     name: "Python Vulnerability & SAST Audit"
     runs-on: [self-hosted, altare]
+    timeout-minutes: 20
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
@@ -37,9 +42,16 @@ jobs:
         run: |
           .venv-sec/bin/pip-audit -r backend/requirements.txt
 
+      - name: Cleanup virtualenv
+        if: always()
+        run: rm -rf .venv-sec
+
   npm-security:
     name: "Node.js Dependency Vulnerability Audit"
     runs-on: [self-hosted, altare]
+    timeout-minutes: 20
+    env:
+      NODE_OPTIONS: "--max-old-space-size=1536"
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
@@ -61,6 +73,7 @@ jobs:
   secret-scan:
     name: "Secret & Credential Leak Detection"
     runs-on: [self-hosted, altare]
+    timeout-minutes: 20
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
@@ -75,6 +88,7 @@ jobs:
   trivy-fs-scan:
     name: "Trivy Vulnerability Scanner (FS & Config)"
     runs-on: [self-hosted, local-biezz]
+    timeout-minutes: 20
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
@@ -87,3 +101,7 @@ jobs:
           severity: 'CRITICAL,HIGH'
           format: 'table'
           exit-code: '1'
+
+      - name: Cleanup Trivy temp downloads
+        if: always()
+        run: find /tmp -maxdepth 1 \( -name 'trivy-*' -o -name 'getter*' \) -exec rm -rf {} + 2>/dev/null || true
