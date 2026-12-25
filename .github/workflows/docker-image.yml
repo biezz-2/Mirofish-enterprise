@@ -20,7 +20,7 @@ permissions:
 
 jobs:
   build-and-push:
-    runs-on: [self-hosted, linux]
+    runs-on: [self-hosted, local-biezz]
     steps:
       - name: Checkout
         uses: actions/checkout@v4

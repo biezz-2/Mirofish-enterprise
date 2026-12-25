@@ -10,7 +10,7 @@ on:
 jobs:
   backend-tests:
     name: "Backend Tests"
-    runs-on: [self-hosted, linux]
+    runs-on: [self-hosted, altare]
     env:
       FLASK_DEBUG: "false"
       SECRET_KEY: "unit-test-secure-key-32-bytes-long-abc12345"
@@ -22,13 +22,15 @@ jobs:
 
       - name: Install backend dependencies & run tests
         run: |
-          python3 -m pip install --upgrade pip --break-system-packages 2>/dev/null || true
-          pip install -r backend/requirements.txt --break-system-packages 2>/dev/null || true
-          pytest backend/tests/ -k "not test_fastmcp_server and not test_local_graph_extract_and_build and not test_fastmcp_sse_streaming_endpoint" -v
+          set -euo pipefail
+          python3 -m venv .venv
+          .venv/bin/python -m pip install --upgrade pip
+          .venv/bin/pip install -r backend/requirements.txt
+          .venv/bin/pytest backend/tests/ -k "not test_fastmcp_server and not test_local_graph_extract_and_build and not test_fastmcp_sse_streaming_endpoint" -v
 
   frontend-build:
     name: "Frontend Build"
-    runs-on: [self-hosted, linux]
+    runs-on: [self-hosted, altare]
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
