@@ -7,10 +7,15 @@ on:
   pull_request:
     branches: [ "main" ]
 
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   backend-tests:
     name: "Backend Tests"
     runs-on: [self-hosted, altare]
+    timeout-minutes: 20
     env:
       FLASK_DEBUG: "false"
       SECRET_KEY: "unit-test-secure-key-32-bytes-long-abc12345"
@@ -28,9 +33,16 @@ jobs:
           .venv/bin/pip install -r backend/requirements.txt
           .venv/bin/pytest backend/tests/ -k "not test_fastmcp_server and not test_local_graph_extract_and_build and not test_fastmcp_sse_streaming_endpoint" -v
 
+      - name: Cleanup virtualenv
+        if: always()
+        run: rm -rf .venv
+
   frontend-build:
     name: "Frontend Build"
     runs-on: [self-hosted, altare]
+    timeout-minutes: 20
+    env:
+      NODE_OPTIONS: "--max-old-space-size=1536"
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
