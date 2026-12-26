@@ -25,13 +25,18 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v7
 
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+
       - name: Install backend dependencies & run tests
         run: |
           set -euo pipefail
-          python3 --version
-          python3 -m venv .venv
+          python --version
+          python -m venv .venv
           .venv/bin/python -m pip install --upgrade pip
-          .venv/bin/pip install -r backend/requirements.txt
+          .venv/bin/pip install -r backend/requirements.txt pytest
           .venv/bin/pytest backend/tests/ -k "not test_fastmcp_server and not test_local_graph_extract_and_build and not test_fastmcp_sse_streaming_endpoint" -v
 
       - name: Cleanup virtualenv
