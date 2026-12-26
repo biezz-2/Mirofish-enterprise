@@ -21,6 +21,7 @@ jobs:
       SECRET_KEY: "unit-test-secure-key-32-bytes-long-abc12345"
       DEVELOPMENT_MODE: "false"
       DATABASE_URI: "sqlite:///:memory:"
+      PIP_NO_CACHE_DIR: "1"
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
@@ -35,8 +36,10 @@ jobs:
           set -euo pipefail
           python --version
           python -m venv .venv
-          .venv/bin/python -m pip install --upgrade pip
-          .venv/bin/pip install -r backend/requirements.txt pytest
+          .venv/bin/python -m pip install --no-cache-dir --upgrade pip
+          .venv/bin/pip install --no-cache-dir torch --index-url https://download.pytorch.org/whl/cpu
+          .venv/bin/pip install --no-cache-dir -r backend/requirements.txt pytest
+          .venv/bin/python -c "import torch; print('torch:', torch.__version__, 'cuda:', torch.cuda.is_available())"
           .venv/bin/pytest backend/tests/ -k "not test_fastmcp_server and not test_local_graph_extract_and_build and not test_fastmcp_sse_streaming_endpoint" -v
 
       - name: Cleanup virtualenv
