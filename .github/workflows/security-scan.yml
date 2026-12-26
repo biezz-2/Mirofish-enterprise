@@ -17,9 +17,6 @@ permissions:
   contents: read
   security-events: write
 
-env:
-  TMPDIR: ${{ runner.temp }}
-
 jobs:
   python-security:
     name: "Python Vulnerability & SAST Audit"
