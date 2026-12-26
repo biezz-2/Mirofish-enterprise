@@ -11,9 +11,6 @@ concurrency:
   group: tests-${{ github.ref }}
   cancel-in-progress: true
 
-env:
-  TMPDIR: ${{ runner.temp }}
-
 jobs:
   backend-tests:
     name: "Backend Tests"
