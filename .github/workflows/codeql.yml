@@ -19,7 +19,7 @@ permissions:
 jobs:
   analyze:
     name: Analyze (${{ matrix.language }})
-    runs-on: [self-hosted, altare]
+    runs-on: [self-hosted, Linux, X64, sg8, plugged-host]
     timeout-minutes: 45
 
     strategy:
