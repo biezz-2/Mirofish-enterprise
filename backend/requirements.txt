@@ -20,7 +20,7 @@ httpx>=0.27.0
 # ============= OASIS 社交媒体模拟 =============
 # OASIS 社交模拟框架
 camel-oasis>=0.2.5
-camel-ai==0.2.78
+camel-ai>=0.2.78
 
 # ============= 文件处理 =============
 PyMuPDF>=1.24.0
@@ -43,7 +43,7 @@ cryptography>=51.0.1
 aiohttp>=3.14.5
 
 # ============= 安全更新 (Hardening) =============
-pillow>=10.3.0,<11.0.0
+pillow>=10.3.0
 sentence-transformers>=3.0.0
 unstructured>=0.13.7
 transformers>=4.40.0
