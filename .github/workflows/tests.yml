@@ -11,10 +11,13 @@ concurrency:
   group: tests-${{ github.ref }}
   cancel-in-progress: true
 
+env:
+  TMPDIR: ${{ runner.temp }}
+
 jobs:
   backend-tests:
     name: "Backend Tests"
-    runs-on: [self-hosted, altare]
+    runs-on: [self-hosted, Linux, X64, sg8, plugged-host]
     timeout-minutes: 20
     env:
       FLASK_DEBUG: "false"
@@ -28,6 +31,7 @@ jobs:
       - name: Install backend dependencies & run tests
         run: |
           set -euo pipefail
+          python3 --version
           python3 -m venv .venv
           .venv/bin/python -m pip install --upgrade pip
           .venv/bin/pip install -r backend/requirements.txt
@@ -39,7 +43,7 @@ jobs:
 
   frontend-build:
     name: "Frontend Build"
-    runs-on: [self-hosted, altare]
+    runs-on: [self-hosted, Linux, X64, sg8, plugged-host]
     timeout-minutes: 20
     env:
       NODE_OPTIONS: "--max-old-space-size=1536"
